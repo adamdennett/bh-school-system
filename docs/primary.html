@@ -238,7 +238,7 @@ window.Quarto = {
   <div>
     <div class="abstract">
       <div class="block-title">Abstract</div>
-      <p>A first, trial iteration. It fits the same kind of spatial interaction model as the secondary simulator to the city’s infant and primary schools, from published preferences for 2016 to 2026, and fits the ten city secondaries the same way so the two can be compared. The working hypothesis was that distance matters more at primary. The published data do not yet show that: the estimates are unstable, and the one independent check points to a similar decay for both phases. The page says why, and what data would settle it.</p>
+      <p>A first, trial iteration. It fits the same kind of spatial interaction model as the secondary simulator to the city’s infant and primary schools, from published preferences for 2016 to 2026, and fits the ten city secondaries the same way so the two can be compared. The working hypothesis was that distance matters more at primary. The published data do not show that. School totals alone leave the decay uncertain; adding the council’s published distance of the last child offered a place at oversubscribed schools, 2022 to 2026, pins it down, and it comes out about the same as the secondary decay on the same walking scale. The page says why, and what data would settle it further.</p>
     </div>
   </div>
   
@@ -255,9 +255,10 @@ window.Quarto = {
   <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">4</span> What the models say</a>
   <ul class="collapse">
   <li><a href="#sec-radius" id="toc-sec-radius" class="nav-link" data-scroll-target="#sec-radius"><span class="header-section-number">4.1</span> An independent check: the furthest child offered a place</a></li>
-  <li><a href="#how-well-the-totals-fit" id="toc-how-well-the-totals-fit" class="nav-link" data-scroll-target="#how-well-the-totals-fit"><span class="header-section-number">4.2</span> How well the totals fit</a></li>
+  <li><a href="#sec-joint" id="toc-sec-joint" class="nav-link" data-scroll-target="#sec-joint"><span class="header-section-number">4.2</span> Second iteration: both kinds of evidence together</a></li>
+  <li><a href="#how-well-the-totals-fit" id="toc-how-well-the-totals-fit" class="nav-link" data-scroll-target="#how-well-the-totals-fit"><span class="header-section-number">4.3</span> How well the totals fit</a></li>
   </ul></li>
-  <li><a href="#sec-why" id="toc-sec-why" class="nav-link" data-scroll-target="#sec-why"><span class="header-section-number">5</span> Why the data cannot yet settle it</a></li>
+  <li><a href="#sec-why" id="toc-sec-why" class="nav-link" data-scroll-target="#sec-why"><span class="header-section-number">5</span> Why school totals alone cannot settle it</a></li>
   <li><a href="#sec-next" id="toc-sec-next" class="nav-link" data-scroll-target="#sec-next"><span class="header-section-number">6</span> What would settle it</a></li>
   </ul>
 </nav>
@@ -334,8 +335,8 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>The furthest child offered a place</td>
-<td>For each oversubscribed community primary, 2025 and 2026: places offered under the distance rule, and how far away the last child offered one lives</td>
-<td>The council’s 2025 and 2026 Reception factsheets (<code>data-raw/primary_furthest_offer.csv</code>)</td>
+<td>For each oversubscribed community primary, 2022 to 2026 (46 school-years): applications and places offered under the distance rule, and how far away the last child offered one lives</td>
+<td>The council’s Reception factsheets for those years, each linked row by row in <code>data-raw/primary_furthest_offer.csv</code></td>
 </tr>
 </tbody>
 </table>
@@ -546,7 +547,7 @@ Figure&nbsp;2: How much worse the fit gets away from each model’s best decay (
 <section id="sec-radius" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-radius"><span class="header-section-number">4.1</span> An independent check: the furthest child offered a place</h2>
 <p>Community primaries ration places by distance: after looked-after children, exceptional need and siblings, places go to the children who live nearest. For each oversubscribed one, the council publishes how far away the last child offered a place lives. A model with the right decay should place applicants so that the places run out at about that distance. A model whose decay is too weak spreads applicants across the city, so the places run out further away; too strong, and they run out too close.</p>
-<p>For 21 school-years in 2025 and 2026, the model’s applicants (all preferences, scaled to the published number considered under the distance rule) were ranked by straight-line distance, the council’s measure, and the predicted radius read off where they reach the places offered under that rule.</p>
+<p>For 46 school-years from 2022 to 2026, the model’s applicants (all preferences, scaled to the published number considered under the distance rule) were ranked by straight-line distance, the council’s measure, and the predicted radius read off where they reach the places offered under that rule.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -568,28 +569,170 @@ Figure&nbsp;2: How much worse the fit gets away from each model’s best decay (
 <img src="primary_files/figure-html/fig-radius-1.png" class="img-fluid figure-img" width="1350">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-radius-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: How well each decay reproduces the furthest distance offered, across the 21 oversubscribed community primary school-years: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better).
+Figure&nbsp;3: How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>The published distances fit best at a decay of about 0.02 per minute</strong>, where the typical predicted radius is 96% of the published one. At the all-preferences estimate of 0.04, the model predicts radii about half what the council reports: families are travelling further than that decay allows. So this check sides with the weaker of the two dips, and puts primary decay close to the secondary one, not twice it.</p>
+<p><strong>The published distances fit best at a decay of about 0.02 per minute</strong>, where the typical predicted radius is 97% of the published one. At the all-preferences estimate of 0.04, the model predicts radii about two-thirds of what the council reports (65%): families are travelling further than that decay allows. So this check sides with the weaker of the two dips, and puts primary decay close to the secondary one, not twice it.</p>
 <p>The check is rough. It ignores children offered a higher preference elsewhere, who drop out of a school’s queue; applicants from outside the city; and the difference between straight-line and walking distance. But it uses information the school totals do not have, which is why it is worth more than its size suggests.</p>
 </section>
-<section id="how-well-the-totals-fit" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="how-well-the-totals-fit"><span class="header-section-number">4.2</span> How well the totals fit</h2>
+<section id="sec-joint" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-joint"><span class="header-section-number">4.2</span> Second iteration: both kinds of evidence together</h2>
+<p>The second iteration puts the two on one scale and fits the decay to both. Over the same grid of decays, with the rest of the model refitted at each value:</p>
+<ul>
+<li><strong>totals</strong> is the Poisson deviance of the all-preferences fit, divided by its Pearson dispersion (9.73), so that it behaves like a chi-squared;</li>
+<li><strong>distances</strong> is the sum of squared log errors in the furthest distance offered, divided by their variance at their own best decay;</li>
+<li><strong>together</strong> is the sum.</li>
+</ul>
+<p>Each is measured from its own minimum, and a 95% interval is every decay within 3.84 of it, interpolated between grid points 0.005 apart, so the ends are approximate to about that.</p>
+<p><span class="math display">\[D(\beta) = \frac{2\,[\ell(\hat\beta) - \ell(\beta)]}{\hat\phi} + \frac{\sum_k \left[\log \hat r_k(\beta) - \log r_k\right]^2}{\hat\sigma^2}\]</span></p>
+<p>where <span class="math inline">\(r_k\)</span> is the published furthest distance for school-year <span class="math inline">\(k\)</span> and <span class="math inline">\(\hat r_k(\beta)\)</span> the model’s.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lab <span class="ot">&lt;-</span> M<span class="sc">$</span>school_fit <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">r =</span> obs <span class="sc">/</span> pred) <span class="sc">|&gt;</span> <span class="fu">filter</span>(r <span class="sc">&gt;</span> <span class="fl">1.6</span> <span class="sc">|</span> r <span class="sc">&lt;</span> <span class="fl">0.6</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(M<span class="sc">$</span>school_fit, <span class="fu">aes</span>(pred, obs)) <span class="sc">+</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> PRI, <span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Modelled preferences"</span>, <span class="at">y =</span> <span class="st">"Published preferences"</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggrepel"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  p <span class="sc">+</span> ggrepel<span class="sc">::</span><span class="fu">geom_text_repel</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> p <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>joint_est <span class="sc">|&gt;</span> <span class="fu">transmute</span>(<span class="at">Evidence =</span> <span class="fu">paste</span>(<span class="st">"Primary:"</span>, evidence), est, lo, hi),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>fit <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"^Secondary, all"</span>, model)) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">Evidence =</span> model, <span class="at">est =</span> beta, <span class="at">lo =</span> beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se, <span class="at">hi =</span> beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se)) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(Evidence, <span class="st">`</span><span class="at">Decay β (95% interval)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%s (%s to %s)"</span>, <span class="fu">f3</span>(est), <span class="fu">f3</span>(lo), <span class="fu">f3</span>(hi)),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Demand halves every</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.0f min"</span>, <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> est)) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-joint" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-joint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Primary distance decay from each kind of evidence, and from both together, with 95% intervals from the profiles in the figure below. Secondary estimates from the table above, for comparison.
+</figcaption>
+<div aria-describedby="tbl-joint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 26%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evidence</th>
+<th style="text-align: right;">Decay β (95% interval)</th>
+<th style="text-align: right;">Demand halves every</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Primary: School totals (all preferences)</td>
+<td style="text-align: right;">0.040 (0.010 to 0.050)</td>
+<td style="text-align: right;">17 min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Primary: Furthest distance offered</td>
+<td style="text-align: right;">0.020 (0.016 to 0.021)</td>
+<td style="text-align: right;">35 min</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Primary: Both together</td>
+<td style="text-align: right;">0.015 (0.011 to 0.020)</td>
+<td style="text-align: right;">46 min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Secondary, all preferences</td>
+<td style="text-align: right;">0.021 (0.016 to 0.025)</td>
+<td style="text-align: right;">34 min</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Secondary, all preferences, with catchment</td>
+<td style="text-align: right;">0.015 (0.008 to 0.022)</td>
+<td style="text-align: right;">46 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>joint_est <span class="sc">|&gt;</span> <span class="fu">transmute</span>(<span class="at">lab =</span> <span class="fu">paste</span>(<span class="st">"Primary:"</span>, evidence), est, lo, hi, <span class="at">phase =</span> <span class="st">"Primary"</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>fit <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"^Secondary, all"</span>, model)) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">lab =</span> model, <span class="at">est =</span> beta, <span class="at">lo =</span> beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se, <span class="at">hi =</span> beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">phase =</span> <span class="st">"Secondary"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lab =</span> <span class="fu">factor</span>(lab, <span class="fu">rev</span>(lab))) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(est, lab, <span class="at">colour =</span> phase)) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lo, <span class="at">xmax =</span> hi), <span class="at">height =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Primary =</span> PRI, <span class="at">Secondary =</span> SEC), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-joint" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-joint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="primary_files/figure-html/fig-joint-1.png" class="img-fluid figure-img" width="1350">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-joint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The same estimates: distance decay with its 95% interval. Primary in blue, secondary in orange.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>joint <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(beta, <span class="st">`</span><span class="at">School totals</span><span class="st">`</span> <span class="ot">=</span> totals, <span class="st">`</span><span class="at">Furthest distance offered</span><span class="st">`</span> <span class="ot">=</span> distances,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Both together</span><span class="st">`</span> <span class="ot">=</span> combined) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>beta) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, value, <span class="at">colour =</span> name)) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">3.84</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.6</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">School totals</span><span class="st">`</span> <span class="ot">=</span> GREY, <span class="st">`</span><span class="at">Furthest distance offered</span><span class="st">`</span> <span class="ot">=</span> SEC,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">`</span><span class="at">Both together</span><span class="st">`</span> <span class="ot">=</span> PRI), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.08</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">120</span>)) <span class="sc">+</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="st">"Worse than the best (chi-squared scale)"</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-joint-profile" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-joint-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="primary_files/figure-html/fig-joint-profile-1.png" class="img-fluid figure-img" width="1350">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-joint-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The three primary profiles, each measured from its own minimum. The dashed line is 3.84, the 95% cut-off.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>The furthest distances pin the decay down; the totals do not.</strong> On their own, the totals allow decays from 0.010 to 0.050, in two separate ranges either side of a hump near 0.02. The distances allow 0.016 to 0.021.</li>
+<li><strong>Together, primary decay is 0.015 per walking minute</strong> (0.011 to 0.020): demand halves about every 46 minutes’ walk.</li>
+<li><strong>That is the secondary range.</strong> The secondary all-preferences estimate is 0.021, or 0.015 with the catchment term. On the evidence published so far, families choosing a primary school do not weigh walking distance more heavily than families choosing a secondary.</li>
+</ul>
+<p>That does not mean distance matters as little to a four-year-old’s family. Secondary pupils travel by bus, so a walking-minute decay for them partly measures how far the bus makes things. The like-for-like statement is narrower: in walking minutes, the fall-off in preferences is about the same.</p>
+<p><strong>Where the model still misses.</strong> At the joint estimate, the model’s radius is too large at small central schools with tight intakes, such as Carlton Hill (predicted nearly twice the published distance in four of its five years), and too small at schools that draw from a wide area, such as Westdene in 2026 and Goldstone. The east of the city is the hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors of about four and two and a half, while provision for Woodingdean was changing (the council added 15 places at Rudyard Kipling for Woodingdean families in 2026). A single decay for the whole city cannot fit both dense centres and the suburbs, which echoes what the secondary model found for Longhill and Portslade.</p>
+</section>
+<section id="how-well-the-totals-fit" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="how-well-the-totals-fit"><span class="header-section-number">4.3</span> How well the totals fit</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>lab <span class="ot">&lt;-</span> M<span class="sc">$</span>school_fit <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">r =</span> obs <span class="sc">/</span> pred) <span class="sc">|&gt;</span> <span class="fu">filter</span>(r <span class="sc">&gt;</span> <span class="fl">1.6</span> <span class="sc">|</span> r <span class="sc">&lt;</span> <span class="fl">0.6</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(M<span class="sc">$</span>school_fit, <span class="fu">aes</span>(pred, obs)) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> PRI, <span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Modelled preferences"</span>, <span class="at">y =</span> <span class="st">"Published preferences"</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggrepel"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  p <span class="sc">+</span> ggrepel<span class="sc">::</span><span class="fu">geom_text_repel</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> p <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-schools" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -598,7 +741,7 @@ Figure&nbsp;3: How well each decay reproduces the furthest distance offered, acr
 <img src="primary_files/figure-html/fig-schools-1.png" class="img-fluid figure-img" width="1350">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: All preferences for each primary school in 2026, published against modelled (all-preferences model). The line is a perfect fit.
+Figure&nbsp;6: All preferences for each primary school in 2026, published against modelled (all-preferences model). The line is a perfect fit.
 </figcaption>
 </figure>
 </div>
@@ -609,7 +752,7 @@ Figure&nbsp;4: All preferences for each primary school in 2026, published agains
 </section>
 </section>
 <section id="sec-why" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Why the data cannot yet settle it</h1>
+<h1 data-number="5"><span class="header-section-number">5</span> Why school totals alone cannot settle it</h1>
 <ol type="1">
 <li><strong>Admission numbers follow demand.</strong> The council sets places where children are, so a school’s size already carries much of the geography. Whatever the model learns about distance has to come from the part of demand that admission numbers do not already explain.</li>
 <li><strong>Totals hide where applicants come from.</strong> Two very different geographies of demand can produce the same total for every school.</li>
@@ -621,10 +764,11 @@ Figure&nbsp;4: All preferences for each primary school in 2026, published agains
 <h1 data-number="6"><span class="header-section-number">6</span> What would settle it</h1>
 <ul>
 <li><strong>Applications by home area.</strong> Preferences for each school counted by where applicants live (postcode sector, LSOA or ward). The secondary model’s catchment-level preference table, from the council’s evidence to the Schools Adjudicator, is exactly this kind of table, and it is what lets the secondary model fit catchment terms. A primary version would let both the decay and each school’s attractiveness be fitted properly.</li>
-<li><strong>More years of furthest-distance figures.</strong> The factsheets from 2016 onwards publish them for each oversubscribed community school. Adding them would turn the check in <a href="#sec-radius" class="quarto-xref">Section&nbsp;4.1</a> into a fitted constraint.</li>
+<li><strong>More years of furthest-distance figures.</strong> The 2016 to 2021 factsheets publish them too, but only as PDFs or archived pages, so they are not in this iteration. Adding them would more than double the evidence in <a href="#sec-joint" class="quarto-xref">Section&nbsp;4.2</a>.</li>
+<li><strong>A better model of the queue.</strong> The furthest-distance check treats every applicant as still in the queue. Modelling who is offered a higher preference first would make it sharper.</li>
 <li><strong>Births and Reception cohorts by small area.</strong> The model uses Census 2021 children aged 0 to 4 for every year; the cohorts have shifted since.</li>
 </ul>
-<p>Then: a second iteration that fits decay and attractiveness jointly to totals, furthest distances and, if it can be obtained, applications by area, and only then a primary tab in the simulator.</p>
+<p>Then: a third iteration with the earlier years and, if it can be obtained, applications by area, with decay allowed to differ between the centre and the suburbs, and only then a primary tab in the simulator.</p>
 
 
 <!-- -->
@@ -1088,312 +1232,430 @@ Figure&nbsp;4: All preferences for each primary school in 2026, published agains
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Primary school demand: a first model"</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Can the secondary model's spatial interaction approach predict Reception demand, and does distance matter more for four-year-olds?"</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Adam Dennett, UCL Centre for Advanced Spatial Analysis"</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> today</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="an">abstract:</span><span class="co"> |</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">  A first, trial iteration. It fits the same kind of spatial interaction</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">  model as the secondary simulator to the city's infant and primary</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">  schools, from published preferences for 2016 to 2026, and fits the ten</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">  city secondaries the same way so the two can be compared. The working</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">  hypothesis was that distance matters more at primary. The published</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">  data do not yet show that: the estimates are unstable, and the one</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">  independent check points to a similar decay for both phases. The page</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">  says why, and what data would settle it.</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"R"</span>, <span class="st">"00_core.R"</span>))</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"ragg_png"</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>I <span class="ot">&lt;-</span> <span class="fu">bh_data</span>(<span class="st">"primary_inputs.rds"</span>)</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">bh_data</span>(<span class="st">"primary_model.rds"</span>)</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>f2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, x)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>f3 <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, x)</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="cf">function</span>(m) M<span class="sc">$</span>fit[M<span class="sc">$</span>fit<span class="sc">$</span>model <span class="sc">==</span> m, ]</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> <span class="cf">function</span>(key) M<span class="sc">$</span>fits[[key]]</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>best_r <span class="ot">&lt;-</span> M<span class="sc">$</span>radius_fit <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(rmse_log, <span class="at">n =</span> <span class="dv">1</span>)</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>INK <span class="ot">&lt;-</span> <span class="st">"#1f3b57"</span>; PRI <span class="ot">&lt;-</span> <span class="st">"#2a78d6"</span>; SEC <span class="ot">&lt;-</span> <span class="st">"#e0892b"</span>; GREY <span class="ot">&lt;-</span> <span class="st">"#9aa5b1"</span></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## A trial, not a planning tool</span></span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>This is a first iteration, built to see whether the approach works on the</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>data that exist. Nothing here should be used to plan places yet.</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># What was tried</span></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>The secondary simulator predicts where each neighbourhood's children want</span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>to go from how far away each school is and how attractive it is. The same</span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>approach for primaries would let the simulator test primary questions:</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>closures, amalgamations, admission numbers. The question here is whether</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>it can be fitted, and whether families of four-year-olds weigh distance</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>more heavily than families of eleven-year-olds, as one would expect.</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="fu"># The data {#sec-data}</span></span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>Everything is published.</span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> What <span class="pp">|</span> Detail <span class="pp">|</span> Source <span class="pp">|</span></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preferences for each primary school <span class="pp">|</span> First, second, third (and from 2026 fourth) preferences and offers, <span class="in">`r I$years[1]`</span> to <span class="in">`r max(I$years)`</span>; <span class="in">`r n_distinct(I$prim$urn)`</span> schools, <span class="in">`r nrow(I$prim)`</span> school-years <span class="pp">|</span> The council's Reception allocation factsheets, transcribed in BH_Schools_2 (<span class="in">`brighton_and_hove_allocations.qmd`</span>) <span class="pp">|</span></span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preferences for each secondary school <span class="pp">|</span> The same for the ten city secondaries, <span class="in">`r nrow(I$sec)`</span> school-years <span class="pp">|</span> The council's Year 7 allocation factsheets (<span class="in">`data/factsheet_panel.rds`</span>) <span class="pp">|</span></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Where children live <span class="pp">|</span> Children aged 0 to 4 (for Reception) and 10 to 14 (for Year 7) in each of <span class="in">`r nrow(I$origins)`</span> Output Areas <span class="pp">|</span> Census 2021, via the School active travel data <span class="pp">|</span></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> How far each school is <span class="pp">|</span> Routed walking minutes from every Output Area to every school, at 4.8 km/h <span class="pp">|</span> School active travel data, doi:10.5281/zenodo.24188820; routes © OpenStreetMap contributors (ODbL) <span class="pp">|</span></span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> School characteristics <span class="pp">|</span> Faith, whether infant-only, share of pupils eligible for free school meals <span class="pp">|</span> GIAS <span class="pp">|</span></span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The furthest child offered a place <span class="pp">|</span> For each oversubscribed community primary, 2025 and 2026: places offered under the distance rule, and how far away the last child offered one lives <span class="pp">|</span> The council's 2025 and 2026 Reception factsheets (<span class="in">`data-raw/primary_furthest_offer.csv`</span>) <span class="pp">|</span></span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>Some details matter:</span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No published data says where any school's applicants live.** The</span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>  model is fitted to school totals, which is its main weakness</span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>  (@sec-why).</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Schools that re-registered on the same site** (Benfield, Hangleton,</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>  Moulsecoomb, Woodingdean) are treated as one school throughout.</span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>  **West Hove Infant's two sites** share one URN and one location, so</span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>  they are counted together.</span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Three schools closed** between 2024 and 2025 (St Bartholomew's, St</span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>  Joseph's, St Peter's) and are not in the walking data. Their walking</span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>  times are straight-line distance times the city's median route</span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>  circuity (<span class="in">`r f2(I$circuity)`</span>), at the same speed. So are pairs beyond</span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>  the 120-minute walking search: <span class="in">`r format(I$n_imputed, big.mark = ",")`</span></span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>  of <span class="in">`r format(I$n_pairs, big.mark = ",")`</span> pairs, almost all to distant</span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>  secondaries.</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Free school meal shares** are missing for <span class="in">`r sum(I$schools$fsm_imputed)`</span></span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>  schools, which take their phase's median.</span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The factsheets count applicants from outside the city**, while the</span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>  model's children all live in it.</span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**There is no split by disadvantage.** The factsheets do not publish</span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>  preferences by free school meal eligibility, so this page cannot show</span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>  disadvantaged and non-disadvantaged families separately.</span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a><span class="fu"># The model {#sec-model}</span></span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>For school $j$ in year $t$, the model's preferences are</span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>$$\hat{y}_{jt} = T_t \sum_i o_i \, \frac{W_{jt}\, e^{-\beta c_{ij}}}{\sum_{k \in t} W_{kt}\, e^{-\beta c_{ik}}}$$</span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>$$W_{jt} = \exp\left(\alpha \log \mathrm{PAN}_{jt} + \delta_1 \,\mathrm{Catholic}_j + \delta_2 \,\mathrm{CofE}_j + \delta_3 \,\mathrm{Infant}_j + \delta_4 \,\mathrm{FSM}_j\right)$$</span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Term <span class="pp">|</span> Meaning <span class="pp">|</span></span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\hat{y}_{jt}$ <span class="pp">|</span> preferences for school $j$: first preferences, or all preferences <span class="pp">|</span></span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $T_t$ <span class="pp">|</span> the preferences families made to city schools that year (observed) <span class="pp">|</span></span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $o_i$ <span class="pp">|</span> Output Area $i$'s share of the city's children of the age <span class="pp">|</span></span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $c_{ij}$ <span class="pp">|</span> walking minutes from $i$ to $j$ <span class="pp">|</span></span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\beta$ <span class="pp">|</span> distance decay: demand halves every $\ln 2 / \beta$ minutes <span class="pp">|</span></span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $W_{jt}$ <span class="pp">|</span> attractiveness, from the admission number and a few characteristics <span class="pp">|</span></span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $k \in t$ <span class="pp">|</span> the schools open in year $t$ <span class="pp">|</span></span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>For the secondaries the faith terms are Catholic only (GIAS codes no city</span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>secondary as Church of England), and one version adds the catchment term</span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>from the simulator, $e^{\gamma}$ when $i$ is in $j$'s catchment.</span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>**Why attractiveness is not free for every school.** In the secondary</span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>model each school's attractiveness is balanced to its own total. With</span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>only totals to fit, that would fit any distance decay perfectly, so here</span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>attractiveness is a function of a few characteristics and the decay is</span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>identified by where children live: a school ringed by young children</span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>should draw more than its size and character predict.</span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>**Estimation.** Poisson maximum likelihood in R (<span class="in">`optim`</span>, BFGS). The</span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>likelihood has more than one local optimum, so $\beta$ is profiled over a</span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>grid with everything else refitted at each value, and the best point is</span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a>then polished. Standard errors come from the Hessian, scaled by the</span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>Pearson dispersion. The code is <span class="in">`R/30_primary_inputs.R`</span> and</span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="in">`R/31_primary_model.R`</span>; the core call is</span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a><span class="fu">fit_sim</span>(P, <span class="st">"exp"</span>, <span class="fu">c</span>(<span class="st">"catholic"</span>, <span class="st">"cofe"</span>, <span class="st">"infant"</span>, <span class="st">"fsm10"</span>),</span>
-<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"pref_total"</span>, <span class="at">grid =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.005</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>, ..., <span class="fl">0.2</span>))</span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a><span class="fu"># What the models say {#sec-results}</span></span>
-<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-beta</span></span>
-<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Distance decay for each model: the estimate, its 95% interval (Hessian, dispersion-scaled), the walking minutes over which demand halves, and the fit to school totals."</span></span>
-<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>fit <span class="sc">|&gt;</span></span>
-<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Model =</span> model,</span>
-<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Decay β (95% CI)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%s (%s to %s)"</span>, <span class="fu">f3</span>(beta),</span>
-<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>                                         <span class="fu">f3</span>(beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se), <span class="fu">f3</span>(beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se)),</span>
-<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Demand halves every</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ifelse</span>(halving_min <span class="sc">&gt;</span> <span class="dv">120</span>, <span class="st">"over 2 hours"</span>,</span>
-<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>                                           <span class="fu">sprintf</span>(<span class="st">"%.0f min"</span>, halving_min)),</span>
-<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">R² (school totals)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(r2), <span class="st">`</span><span class="at">School-years</span><span class="st">`</span> <span class="ot">=</span> n) <span class="sc">|&gt;</span></span>
-<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrrrr"</span>)</span>
-<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-beta</span></span>
-<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The same estimates as the table: distance decay with its 95% interval, per walking minute. Zero is no distance effect."</span></span>
-<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.2</span></span>
-<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>fit <span class="sc">|&gt;</span></span>
-<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">factor</span>(model, <span class="fu">rev</span>(model)),</span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>         <span class="at">phase =</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">"^Primary"</span>, model), <span class="st">"Primary"</span>, <span class="st">"Secondary"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, model, <span class="at">colour =</span> phase)) <span class="sc">+</span></span>
-<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se, <span class="at">xmax =</span> beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se), <span class="at">height =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
-<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Primary =</span> PRI, <span class="at">Secondary =</span> SEC), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**First preferences barely identify a decay at all**, for either</span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>  phase: β is <span class="in">`r f3(fit("Primary, first preferences")$beta)`</span> for</span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>  primaries and <span class="in">`r f3(fit("Secondary, first preferences")$beta)`</span> for</span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>  secondaries. Taken at face value, that says families do not weigh</span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>  distance, which nobody believes. What it really says is that the</span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a>  school totals are explained by the admission numbers and the schools'</span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>  intakes, and give little extra information about distance.</span>
-<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**All preferences do identify one.** Each family names up to three or</span>
-<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a>  four schools, and the nearer ones are named more often. Primary decay</span>
-<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>  is then <span class="in">`r f3(fit("Primary, all preferences")$beta)`</span> per minute</span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a>  (demand halves every <span class="in">`r round(fit("Primary, all preferences")$halving_min)`</span></span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a>  minutes), against <span class="in">`r f3(fit("Secondary, all preferences")$beta)`</span> for</span>
-<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a>  secondaries (<span class="in">`r round(fit("Secondary, all preferences")$halving_min)`</span> minutes),</span>
-<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a>  or <span class="in">`r f3(fit("Secondary, all preferences, with catchment")$beta)`</span> once</span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>  the catchment term is in. On that comparison, primary decay is about</span>
-<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>  twice the secondary one, as the hypothesis expects.</span>
-<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**But the primary estimate is not stable.** Its likelihood profile</span>
-<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>  (@fig-profile) has two dips, at about 0.01 and 0.04. Fitted to</span>
-<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>  2016 to 2023 only, it lands at</span>
-<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r f3(M$oos$beta_train[M$oos$phase == "primary"])`</span>. The standard error</span>
-<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>  in the table understates the uncertainty.</span>
-<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-profile</span></span>
-<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "How much worse the fit gets away from each model's best decay (twice the log-likelihood difference). A narrow single dip means the data pin the decay down; several dips mean they do not."</span></span>
-<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.4</span></span>
-<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>profiles <span class="sc">|&gt;</span></span>
-<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"all preferences"</span>, model)) <span class="sc">|&gt;</span></span>
-<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, dev, <span class="at">colour =</span> model)) <span class="sc">+</span></span>
-<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.6</span>) <span class="sc">+</span></span>
-<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(PRI, SEC, <span class="st">"#7b61c9"</span>), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1500</span>)) <span class="sc">+</span></span>
-<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="st">"Worse than the best fit"</span>) <span class="sc">+</span></span>
-<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">legend.direction =</span> <span class="st">"vertical"</span>)</span>
-<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a><span class="fu">## An independent check: the furthest child offered a place {#sec-radius}</span></span>
-<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>Community primaries ration places by distance: after looked-after</span>
-<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a>children, exceptional need and siblings, places go to the children who</span>
-<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a>live nearest. For each oversubscribed one, the council publishes how far</span>
-<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a>away the last child offered a place lives. A model with the right decay</span>
-<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a>should place applicants so that the places run out at about that</span>
-<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a>distance. A model whose decay is too weak spreads applicants across the</span>
-<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a>city, so the places run out further away; too strong, and they run out</span>
-<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a>too close.</span>
-<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a>For <span class="in">`r nrow(M$far)`</span> school-years in 2025 and 2026, the model's</span>
-<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a>applicants (all preferences, scaled to the published number considered</span>
-<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a>under the distance rule) were ranked by straight-line distance, the</span>
-<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a>council's measure, and the predicted radius read off where they reach the</span>
-<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a>places offered under that rule.</span>
-<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-radius</span></span>
-<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 21 oversubscribed community primary school-years: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."</span></span>
-<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.6</span></span>
-<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>radius_fit <span class="sc">|&gt;</span></span>
-<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(median_ratio, rmse_log)) <span class="sc">|&gt;</span></span>
-<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">recode</span>(name, <span class="at">median_ratio =</span> <span class="st">"Typical ratio, predicted to published"</span>,</span>
-<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a>                       <span class="at">rmse_log =</span> <span class="st">"Typical error (log scale)"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, value)) <span class="sc">+</span></span>
-<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">name =</span> <span class="st">"Typical ratio, predicted to published"</span>, <span class="at">y =</span> <span class="dv">1</span>),</span>
-<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">yintercept =</span> y), <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
-<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> PRI, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">colour =</span> PRI, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> name, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
-<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>**The published distances fit best at a decay of about</span>
-<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a><span class="in">`r f2(best_r$beta)`</span> per minute**, where the typical predicted radius is</span>
-<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a><span class="in">`r sprintf("%.0f%%", 100 * best_r$median_ratio)`</span> of the published one. At</span>
-<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>the all-preferences estimate of <span class="in">`r f2(fit("Primary, all preferences")$beta)`</span>,</span>
-<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>the model predicts radii about half what the council reports: families</span>
-<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a>are travelling further than that decay allows. So this check sides with</span>
-<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a>the weaker of the two dips, and puts primary decay close to the secondary</span>
-<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a>one, not twice it.</span>
-<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a>The check is rough. It ignores children offered a higher preference</span>
-<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a>elsewhere, who drop out of a school's queue; applicants from outside the</span>
-<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a>city; and the difference between straight-line and walking distance.</span>
-<span id="cb7-246"><a href="#cb7-246" aria-hidden="true" tabindex="-1"></a>But it uses information the school totals do not have, which is why it</span>
-<span id="cb7-247"><a href="#cb7-247" aria-hidden="true" tabindex="-1"></a>is worth more than its size suggests.</span>
-<span id="cb7-248"><a href="#cb7-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a><span class="fu">## How well the totals fit</span></span>
-<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb7-254"><a href="#cb7-254" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-schools</span></span>
-<span id="cb7-255"><a href="#cb7-255" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: !expr paste0("All preferences for each primary school in ", max(M$fits$prim_all$pred$year), ", published against modelled (all-preferences model). The line is a perfect fit.")</span></span>
-<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
-<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a>lab <span class="ot">&lt;-</span> M<span class="sc">$</span>school_fit <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">r =</span> obs <span class="sc">/</span> pred) <span class="sc">|&gt;</span> <span class="fu">filter</span>(r <span class="sc">&gt;</span> <span class="fl">1.6</span> <span class="sc">|</span> r <span class="sc">&lt;</span> <span class="fl">0.6</span>)</span>
-<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(M<span class="sc">$</span>school_fit, <span class="fu">aes</span>(pred, obs)) <span class="sc">+</span></span>
-<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
-<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> PRI, <span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Modelled preferences"</span>, <span class="at">y =</span> <span class="st">"Published preferences"</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
-<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggrepel"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
-<span id="cb7-263"><a href="#cb7-263" aria-hidden="true" tabindex="-1"></a>  p <span class="sc">+</span> ggrepel<span class="sc">::</span><span class="fu">geom_text_repel</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK)</span>
-<span id="cb7-264"><a href="#cb7-264" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> p <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.8</span>)</span>
-<span id="cb7-265"><a href="#cb7-265" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-266"><a href="#cb7-266" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-267"><a href="#cb7-267" aria-hidden="true" tabindex="-1"></a>The model reproduces school totals reasonably well (R² about</span>
-<span id="cb7-268"><a href="#cb7-268" aria-hidden="true" tabindex="-1"></a><span class="in">`r f2(fit("Primary, all preferences")$r2)`</span> across all school-years), but</span>
-<span id="cb7-269"><a href="#cb7-269" aria-hidden="true" tabindex="-1"></a>most of that comes from admission numbers and intakes, not from geography.</span>
-<span id="cb7-270"><a href="#cb7-270" aria-hidden="true" tabindex="-1"></a>Out of sample, trained on 2016 to 2023 and predicting 2024 to 2026,</span>
-<span id="cb7-271"><a href="#cb7-271" aria-hidden="true" tabindex="-1"></a>across closures and re-registrations, R² is</span>
-<span id="cb7-272"><a href="#cb7-272" aria-hidden="true" tabindex="-1"></a><span class="in">`r f2(M$oos$r2_test[M$oos$phase == "primary"])`</span> for primaries.</span>
-<span id="cb7-273"><a href="#cb7-273" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-274"><a href="#cb7-274" aria-hidden="true" tabindex="-1"></a>**Attractiveness.** In the all-preferences model, schools with more pupils</span>
-<span id="cb7-275"><a href="#cb7-275" aria-hidden="true" tabindex="-1"></a>eligible for free school meals draw fewer preferences (each 10 points of</span>
-<span id="cb7-276"><a href="#cb7-276" aria-hidden="true" tabindex="-1"></a>FSM share, <span class="in">`r f2(ft("prim_all")$par[["fsm10"]])`</span> on the log scale), and so</span>
-<span id="cb7-277"><a href="#cb7-277" aria-hidden="true" tabindex="-1"></a>do faith schools once their intake is allowed for. These are associations</span>
-<span id="cb7-278"><a href="#cb7-278" aria-hidden="true" tabindex="-1"></a>with whatever the FSM share stands in for, and not measures of quality.</span>
-<span id="cb7-279"><a href="#cb7-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-280"><a href="#cb7-280" aria-hidden="true" tabindex="-1"></a><span class="fu"># Why the data cannot yet settle it {#sec-why}</span></span>
-<span id="cb7-281"><a href="#cb7-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-282"><a href="#cb7-282" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Admission numbers follow demand.** The council sets places where</span>
-<span id="cb7-283"><a href="#cb7-283" aria-hidden="true" tabindex="-1"></a>   children are, so a school's size already carries much of the</span>
-<span id="cb7-284"><a href="#cb7-284" aria-hidden="true" tabindex="-1"></a>   geography. Whatever the model learns about distance has to come from</span>
-<span id="cb7-285"><a href="#cb7-285" aria-hidden="true" tabindex="-1"></a>   the part of demand that admission numbers do not already explain.</span>
-<span id="cb7-286"><a href="#cb7-286" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Totals hide where applicants come from.** Two very different</span>
-<span id="cb7-287"><a href="#cb7-287" aria-hidden="true" tabindex="-1"></a>   geographies of demand can produce the same total for every school.</span>
-<span id="cb7-288"><a href="#cb7-288" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Primary rationing is by distance, not catchment.** In this city,</span>
-<span id="cb7-289"><a href="#cb7-289" aria-hidden="true" tabindex="-1"></a>   community primaries give the remaining places to the nearest</span>
-<span id="cb7-290"><a href="#cb7-290" aria-hidden="true" tabindex="-1"></a>   applicants, so offers are spatial by rule. That is a different thing</span>
-<span id="cb7-291"><a href="#cb7-291" aria-hidden="true" tabindex="-1"></a>   from families preferring nearby schools, and the model of preferences</span>
-<span id="cb7-292"><a href="#cb7-292" aria-hidden="true" tabindex="-1"></a>   should not be confused with it.</span>
-<span id="cb7-293"><a href="#cb7-293" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Walking time is a fair common yardstick, but not how secondary</span>
-<span id="cb7-294"><a href="#cb7-294" aria-hidden="true" tabindex="-1"></a>   pupils travel.** On the walk-and-bus times the simulator uses, the</span>
-<span id="cb7-295"><a href="#cb7-295" aria-hidden="true" tabindex="-1"></a>   secondary decay is set rather than fitted, so the two cannot yet be</span>
-<span id="cb7-296"><a href="#cb7-296" aria-hidden="true" tabindex="-1"></a>   compared on that scale.</span>
-<span id="cb7-297"><a href="#cb7-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-298"><a href="#cb7-298" aria-hidden="true" tabindex="-1"></a><span class="fu"># What would settle it {#sec-next}</span></span>
-<span id="cb7-299"><a href="#cb7-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-300"><a href="#cb7-300" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applications by home area.** Preferences for each school counted by</span>
-<span id="cb7-301"><a href="#cb7-301" aria-hidden="true" tabindex="-1"></a>  where applicants live (postcode sector, LSOA or ward). The secondary</span>
-<span id="cb7-302"><a href="#cb7-302" aria-hidden="true" tabindex="-1"></a>  model's catchment-level preference table, from the council's evidence</span>
-<span id="cb7-303"><a href="#cb7-303" aria-hidden="true" tabindex="-1"></a>  to the Schools Adjudicator, is exactly this kind of table, and it is</span>
-<span id="cb7-304"><a href="#cb7-304" aria-hidden="true" tabindex="-1"></a>  what lets the secondary model fit catchment terms. A primary version</span>
-<span id="cb7-305"><a href="#cb7-305" aria-hidden="true" tabindex="-1"></a>  would let both the decay and each school's attractiveness be fitted</span>
-<span id="cb7-306"><a href="#cb7-306" aria-hidden="true" tabindex="-1"></a>  properly.</span>
-<span id="cb7-307"><a href="#cb7-307" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**More years of furthest-distance figures.** The factsheets from 2016</span>
-<span id="cb7-308"><a href="#cb7-308" aria-hidden="true" tabindex="-1"></a>  onwards publish them for each oversubscribed community school. Adding</span>
-<span id="cb7-309"><a href="#cb7-309" aria-hidden="true" tabindex="-1"></a>  them would turn the check in @sec-radius into a fitted constraint.</span>
-<span id="cb7-310"><a href="#cb7-310" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Births and Reception cohorts by small area.** The model uses Census</span>
-<span id="cb7-311"><a href="#cb7-311" aria-hidden="true" tabindex="-1"></a>  2021 children aged 0 to 4 for every year; the cohorts have shifted</span>
-<span id="cb7-312"><a href="#cb7-312" aria-hidden="true" tabindex="-1"></a>  since.</span>
-<span id="cb7-313"><a href="#cb7-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-314"><a href="#cb7-314" aria-hidden="true" tabindex="-1"></a>Then: a second iteration that fits decay and attractiveness jointly to</span>
-<span id="cb7-315"><a href="#cb7-315" aria-hidden="true" tabindex="-1"></a>totals, furthest distances and, if it can be obtained, applications by</span>
-<span id="cb7-316"><a href="#cb7-316" aria-hidden="true" tabindex="-1"></a>area, and only then a primary tab in the simulator.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Primary school demand: a first model"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Can the secondary model's spatial interaction approach predict Reception demand, and does distance matter more for four-year-olds?"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Adam Dennett, UCL Centre for Advanced Spatial Analysis"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> today</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="an">abstract:</span><span class="co"> |</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">  A first, trial iteration. It fits the same kind of spatial interaction</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">  model as the secondary simulator to the city's infant and primary</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">  schools, from published preferences for 2016 to 2026, and fits the ten</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">  city secondaries the same way so the two can be compared. The working</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">  hypothesis was that distance matters more at primary. The published</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">  data do not show that. School totals alone leave the decay uncertain;</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">  adding the council's published distance of the last child offered a</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">  place at oversubscribed schools, 2022 to 2026, pins it down, and it</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">  comes out about the same as the secondary decay on the same walking</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co">  scale. The page says why, and what data would settle it further.</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"R"</span>, <span class="st">"00_core.R"</span>))</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">dev =</span> <span class="st">"ragg_png"</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>I <span class="ot">&lt;-</span> <span class="fu">bh_data</span>(<span class="st">"primary_inputs.rds"</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">bh_data</span>(<span class="st">"primary_model.rds"</span>)</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>f2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, x)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>f3 <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, x)</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="cf">function</span>(m) M<span class="sc">$</span>fit[M<span class="sc">$</span>fit<span class="sc">$</span>model <span class="sc">==</span> m, ]</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> <span class="cf">function</span>(key) M<span class="sc">$</span>fits[[key]]</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>best_r <span class="ot">&lt;-</span> M<span class="sc">$</span>radius_fit <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(rmse_log, <span class="at">n =</span> <span class="dv">1</span>)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>INK <span class="ot">&lt;-</span> <span class="st">"#1f3b57"</span>; PRI <span class="ot">&lt;-</span> <span class="st">"#2a78d6"</span>; SEC <span class="ot">&lt;-</span> <span class="st">"#e0892b"</span>; GREY <span class="ot">&lt;-</span> <span class="st">"#9aa5b1"</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## A trial, not a planning tool</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>This is a first iteration, built to see whether the approach works on the</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>data that exist. Nothing here should be used to plan places yet.</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a><span class="fu"># What was tried</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>The secondary simulator predicts where each neighbourhood's children want</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>to go from how far away each school is and how attractive it is. The same</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>approach for primaries would let the simulator test primary questions:</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>closures, amalgamations, admission numbers. The question here is whether</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>it can be fitted, and whether families of four-year-olds weigh distance</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>more heavily than families of eleven-year-olds, as one would expect.</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a><span class="fu"># The data {#sec-data}</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>Everything is published.</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> What <span class="pp">|</span> Detail <span class="pp">|</span> Source <span class="pp">|</span></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preferences for each primary school <span class="pp">|</span> First, second, third (and from 2026 fourth) preferences and offers, <span class="in">`r I$years[1]`</span> to <span class="in">`r max(I$years)`</span>; <span class="in">`r n_distinct(I$prim$urn)`</span> schools, <span class="in">`r nrow(I$prim)`</span> school-years <span class="pp">|</span> The council's Reception allocation factsheets, transcribed in BH_Schools_2 (<span class="in">`brighton_and_hove_allocations.qmd`</span>) <span class="pp">|</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preferences for each secondary school <span class="pp">|</span> The same for the ten city secondaries, <span class="in">`r nrow(I$sec)`</span> school-years <span class="pp">|</span> The council's Year 7 allocation factsheets (<span class="in">`data/factsheet_panel.rds`</span>) <span class="pp">|</span></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Where children live <span class="pp">|</span> Children aged 0 to 4 (for Reception) and 10 to 14 (for Year 7) in each of <span class="in">`r nrow(I$origins)`</span> Output Areas <span class="pp">|</span> Census 2021, via the School active travel data <span class="pp">|</span></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> How far each school is <span class="pp">|</span> Routed walking minutes from every Output Area to every school, at 4.8 km/h <span class="pp">|</span> School active travel data, doi:10.5281/zenodo.24188820; routes © OpenStreetMap contributors (ODbL) <span class="pp">|</span></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> School characteristics <span class="pp">|</span> Faith, whether infant-only, share of pupils eligible for free school meals <span class="pp">|</span> GIAS <span class="pp">|</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The furthest child offered a place <span class="pp">|</span> For each oversubscribed community primary, 2022 to 2026 (<span class="in">`r nrow(M$far)`</span> school-years): applications and places offered under the distance rule, and how far away the last child offered one lives <span class="pp">|</span> The council's Reception factsheets for those years, each linked row by row in <span class="in">`data-raw/primary_furthest_offer.csv`</span> <span class="pp">|</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>Some details matter:</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No published data says where any school's applicants live.** The</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>  model is fitted to school totals, which is its main weakness</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>  (@sec-why).</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Schools that re-registered on the same site** (Benfield, Hangleton,</span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>  Moulsecoomb, Woodingdean) are treated as one school throughout.</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>  **West Hove Infant's two sites** share one URN and one location, so</span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>  they are counted together.</span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Three schools closed** between 2024 and 2025 (St Bartholomew's, St</span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>  Joseph's, St Peter's) and are not in the walking data. Their walking</span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>  times are straight-line distance times the city's median route</span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>  circuity (<span class="in">`r f2(I$circuity)`</span>), at the same speed. So are pairs beyond</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>  the 120-minute walking search: <span class="in">`r format(I$n_imputed, big.mark = ",")`</span></span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>  of <span class="in">`r format(I$n_pairs, big.mark = ",")`</span> pairs, almost all to distant</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>  secondaries.</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Free school meal shares** are missing for <span class="in">`r sum(I$schools$fsm_imputed)`</span></span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a>  schools, which take their phase's median.</span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The factsheets count applicants from outside the city**, while the</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a>  model's children all live in it.</span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**There is no split by disadvantage.** The factsheets do not publish</span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a>  preferences by free school meal eligibility, so this page cannot show</span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>  disadvantaged and non-disadvantaged families separately.</span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a><span class="fu"># The model {#sec-model}</span></span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a>For school $j$ in year $t$, the model's preferences are</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>$$\hat{y}_{jt} = T_t \sum_i o_i \, \frac{W_{jt}\, e^{-\beta c_{ij}}}{\sum_{k \in t} W_{kt}\, e^{-\beta c_{ik}}}$$</span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a>$$W_{jt} = \exp\left(\alpha \log \mathrm{PAN}_{jt} + \delta_1 \,\mathrm{Catholic}_j + \delta_2 \,\mathrm{CofE}_j + \delta_3 \,\mathrm{Infant}_j + \delta_4 \,\mathrm{FSM}_j\right)$$</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Term <span class="pp">|</span> Meaning <span class="pp">|</span></span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb10-97"><a href="#cb10-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\hat{y}_{jt}$ <span class="pp">|</span> preferences for school $j$: first preferences, or all preferences <span class="pp">|</span></span>
+<span id="cb10-98"><a href="#cb10-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $T_t$ <span class="pp">|</span> the preferences families made to city schools that year (observed) <span class="pp">|</span></span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $o_i$ <span class="pp">|</span> Output Area $i$'s share of the city's children of the age <span class="pp">|</span></span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $c_{ij}$ <span class="pp">|</span> walking minutes from $i$ to $j$ <span class="pp">|</span></span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $\beta$ <span class="pp">|</span> distance decay: demand halves every $\ln 2 / \beta$ minutes <span class="pp">|</span></span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $W_{jt}$ <span class="pp">|</span> attractiveness, from the admission number and a few characteristics <span class="pp">|</span></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> $k \in t$ <span class="pp">|</span> the schools open in year $t$ <span class="pp">|</span></span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a>For the secondaries the faith terms are Catholic only (GIAS codes no city</span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a>secondary as Church of England), and one version adds the catchment term</span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a>from the simulator, $e^{\gamma}$ when $i$ is in $j$'s catchment.</span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>**Why attractiveness is not free for every school.** In the secondary</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a>model each school's attractiveness is balanced to its own total. With</span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>only totals to fit, that would fit any distance decay perfectly, so here</span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>attractiveness is a function of a few characteristics and the decay is</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a>identified by where children live: a school ringed by young children</span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a>should draw more than its size and character predict.</span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a>**Estimation.** Poisson maximum likelihood in R (<span class="in">`optim`</span>, BFGS). The</span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>likelihood has more than one local optimum, so $\beta$ is profiled over a</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>grid with everything else refitted at each value, and the best point is</span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>then polished. Standard errors come from the Hessian, scaled by the</span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a>Pearson dispersion. The code is <span class="in">`R/30_primary_inputs.R`</span> and</span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a><span class="in">`R/31_primary_model.R`</span>; the core call is</span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a><span class="fu">fit_sim</span>(P, <span class="st">"exp"</span>, <span class="fu">c</span>(<span class="st">"catholic"</span>, <span class="st">"cofe"</span>, <span class="st">"infant"</span>, <span class="st">"fsm10"</span>),</span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"pref_total"</span>, <span class="at">grid =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.005</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>, ..., <span class="fl">0.2</span>))</span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a><span class="fu"># What the models say {#sec-results}</span></span>
+<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-beta</span></span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Distance decay for each model: the estimate, its 95% interval (Hessian, dispersion-scaled), the walking minutes over which demand halves, and the fit to school totals."</span></span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>fit <span class="sc">|&gt;</span></span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Model =</span> model,</span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Decay β (95% CI)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%s (%s to %s)"</span>, <span class="fu">f3</span>(beta),</span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a>                                         <span class="fu">f3</span>(beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se), <span class="fu">f3</span>(beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se)),</span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Demand halves every</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">ifelse</span>(halving_min <span class="sc">&gt;</span> <span class="dv">120</span>, <span class="st">"over 2 hours"</span>,</span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a>                                           <span class="fu">sprintf</span>(<span class="st">"%.0f min"</span>, halving_min)),</span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">R² (school totals)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(r2), <span class="st">`</span><span class="at">School-years</span><span class="st">`</span> <span class="ot">=</span> n) <span class="sc">|&gt;</span></span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrrrr"</span>)</span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-beta</span></span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The same estimates as the table: distance decay with its 95% interval, per walking minute. Zero is no distance effect."</span></span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.2</span></span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>fit <span class="sc">|&gt;</span></span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">factor</span>(model, <span class="fu">rev</span>(model)),</span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>         <span class="at">phase =</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">"^Primary"</span>, model), <span class="st">"Primary"</span>, <span class="st">"Secondary"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, model, <span class="at">colour =</span> phase)) <span class="sc">+</span></span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se, <span class="at">xmax =</span> beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se), <span class="at">height =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Primary =</span> PRI, <span class="at">Secondary =</span> SEC), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb10-160"><a href="#cb10-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span>
+<span id="cb10-161"><a href="#cb10-161" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**First preferences barely identify a decay at all**, for either</span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a>  phase: β is <span class="in">`r f3(fit("Primary, first preferences")$beta)`</span> for</span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a>  primaries and <span class="in">`r f3(fit("Secondary, first preferences")$beta)`</span> for</span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a>  secondaries. Taken at face value, that says families do not weigh</span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a>  distance, which nobody believes. What it really says is that the</span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a>  school totals are explained by the admission numbers and the schools'</span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a>  intakes, and give little extra information about distance.</span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**All preferences do identify one.** Each family names up to three or</span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a>  four schools, and the nearer ones are named more often. Primary decay</span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a>  is then <span class="in">`r f3(fit("Primary, all preferences")$beta)`</span> per minute</span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a>  (demand halves every <span class="in">`r round(fit("Primary, all preferences")$halving_min)`</span></span>
+<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a>  minutes), against <span class="in">`r f3(fit("Secondary, all preferences")$beta)`</span> for</span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>  secondaries (<span class="in">`r round(fit("Secondary, all preferences")$halving_min)`</span> minutes),</span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a>  or <span class="in">`r f3(fit("Secondary, all preferences, with catchment")$beta)`</span> once</span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>  the catchment term is in. On that comparison, primary decay is about</span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>  twice the secondary one, as the hypothesis expects.</span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**But the primary estimate is not stable.** Its likelihood profile</span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a>  (@fig-profile) has two dips, at about 0.01 and 0.04. Fitted to</span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>  2016 to 2023 only, it lands at</span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r f3(M$oos$beta_train[M$oos$phase == "primary"])`</span>. The standard error</span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a>  in the table understates the uncertainty.</span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-profile</span></span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "How much worse the fit gets away from each model's best decay (twice the log-likelihood difference). A narrow single dip means the data pin the decay down; several dips mean they do not."</span></span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.4</span></span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>profiles <span class="sc">|&gt;</span></span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"all preferences"</span>, model)) <span class="sc">|&gt;</span></span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, dev, <span class="at">colour =</span> model)) <span class="sc">+</span></span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.6</span>) <span class="sc">+</span></span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(PRI, SEC, <span class="st">"#7b61c9"</span>), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1500</span>)) <span class="sc">+</span></span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="st">"Worse than the best fit"</span>) <span class="sc">+</span></span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">legend.direction =</span> <span class="st">"vertical"</span>)</span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a><span class="fu">## An independent check: the furthest child offered a place {#sec-radius}</span></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a>Community primaries ration places by distance: after looked-after</span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a>children, exceptional need and siblings, places go to the children who</span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a>live nearest. For each oversubscribed one, the council publishes how far</span>
+<span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a>away the last child offered a place lives. A model with the right decay</span>
+<span id="cb10-207"><a href="#cb10-207" aria-hidden="true" tabindex="-1"></a>should place applicants so that the places run out at about that</span>
+<span id="cb10-208"><a href="#cb10-208" aria-hidden="true" tabindex="-1"></a>distance. A model whose decay is too weak spreads applicants across the</span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a>city, so the places run out further away; too strong, and they run out</span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a>too close.</span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a>For <span class="in">`r nrow(M$far)`</span> school-years from 2022 to 2026, the model's</span>
+<span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a>applicants (all preferences, scaled to the published number considered</span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a>under the distance rule) were ranked by straight-line distance, the</span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a>council's measure, and the predicted radius read off where they reach the</span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a>places offered under that rule.</span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-radius</span></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."</span></span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.6</span></span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>radius_fit <span class="sc">|&gt;</span></span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(median_ratio, rmse_log)) <span class="sc">|&gt;</span></span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">recode</span>(name, <span class="at">median_ratio =</span> <span class="st">"Typical ratio, predicted to published"</span>,</span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a>                       <span class="at">rmse_log =</span> <span class="st">"Typical error (log scale)"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, value)) <span class="sc">+</span></span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">name =</span> <span class="st">"Typical ratio, predicted to published"</span>, <span class="at">y =</span> <span class="dv">1</span>),</span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">yintercept =</span> y), <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> PRI, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">colour =</span> PRI, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> name, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
+<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a>**The published distances fit best at a decay of about</span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a><span class="in">`r f2(best_r$beta)`</span> per minute**, where the typical predicted radius is</span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a><span class="in">`r sprintf("%.0f%%", 100 * best_r$median_ratio)`</span> of the published one. At</span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a>the all-preferences estimate of <span class="in">`r f2(fit("Primary, all preferences")$beta)`</span>,</span>
+<span id="cb10-240"><a href="#cb10-240" aria-hidden="true" tabindex="-1"></a>the model predicts radii about two-thirds of what the council reports</span>
+<span id="cb10-241"><a href="#cb10-241" aria-hidden="true" tabindex="-1"></a>(<span class="in">`r sprintf("%.0f%%", 100 * M$radius_fit$median_ratio[M$radius_fit$beta == 0.04])`</span>):</span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a>families are travelling further than that decay allows. So this check</span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a>sides with the weaker of the two dips, and puts primary decay close to</span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a>the secondary one, not twice it.</span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a>The check is rough. It ignores children offered a higher preference</span>
+<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a>elsewhere, who drop out of a school's queue; applicants from outside the</span>
+<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a>city; and the difference between straight-line and walking distance.</span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a>But it uses information the school totals do not have, which is why it</span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a>is worth more than its size suggests.</span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a><span class="fu">## Second iteration: both kinds of evidence together {#sec-joint}</span></span>
+<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a>The second iteration puts the two on one scale and fits the decay to</span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a>both. Over the same grid of decays, with the rest of the model refitted at</span>
+<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a>each value:</span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**totals** is the Poisson deviance of the all-preferences fit, divided</span>
+<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a>  by its Pearson dispersion (<span class="in">`r f2(ft("prim_all")$phi)`</span>), so that it</span>
+<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a>  behaves like a chi-squared;</span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**distances** is the sum of squared log errors in the furthest distance</span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a>  offered, divided by their variance at their own best decay;</span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**together** is the sum.</span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>Each is measured from its own minimum, and a 95% interval is every decay</span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>within 3.84 of it, interpolated between grid points 0.005 apart, so the</span>
+<span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a>ends are approximate to about that.</span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a>$$D(\beta) = \frac{2\,<span class="co">[</span><span class="ot">\ell(\hat\beta) - \ell(\beta)</span><span class="co">]</span>}{\hat\phi} + \frac{\sum_k \left<span class="co">[</span><span class="ot">\log \hat r_k(\beta) - \log r_k\right</span><span class="co">]</span>^2}{\hat\sigma^2}$$</span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a>where $r_k$ is the published furthest distance for school-year $k$ and</span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a>$\hat r_k(\beta)$ the model's.</span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-joint</span></span>
+<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Primary distance decay from each kind of evidence, and from both together, with 95% intervals from the profiles in the figure below. Secondary estimates from the table above, for comparison."</span></span>
+<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>joint_est <span class="sc">|&gt;</span> <span class="fu">transmute</span>(<span class="at">Evidence =</span> <span class="fu">paste</span>(<span class="st">"Primary:"</span>, evidence), est, lo, hi),</span>
+<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>fit <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"^Secondary, all"</span>, model)) <span class="sc">|&gt;</span></span>
+<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">Evidence =</span> model, <span class="at">est =</span> beta, <span class="at">lo =</span> beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se, <span class="at">hi =</span> beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se)) <span class="sc">|&gt;</span></span>
+<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(Evidence, <span class="st">`</span><span class="at">Decay β (95% interval)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%s (%s to %s)"</span>, <span class="fu">f3</span>(est), <span class="fu">f3</span>(lo), <span class="fu">f3</span>(hi)),</span>
+<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Demand halves every</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.0f min"</span>, <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> est)) <span class="sc">|&gt;</span></span>
+<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrr"</span>)</span>
+<span id="cb10-286"><a href="#cb10-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-287"><a href="#cb10-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-290"><a href="#cb10-290" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-291"><a href="#cb10-291" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-joint</span></span>
+<span id="cb10-292"><a href="#cb10-292" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The same estimates: distance decay with its 95% interval. Primary in blue, secondary in orange."</span></span>
+<span id="cb10-293"><a href="#cb10-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.2</span></span>
+<span id="cb10-294"><a href="#cb10-294" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb10-295"><a href="#cb10-295" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>joint_est <span class="sc">|&gt;</span> <span class="fu">transmute</span>(<span class="at">lab =</span> <span class="fu">paste</span>(<span class="st">"Primary:"</span>, evidence), est, lo, hi, <span class="at">phase =</span> <span class="st">"Primary"</span>),</span>
+<span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a>  M<span class="sc">$</span>fit <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"^Secondary, all"</span>, model)) <span class="sc">|&gt;</span></span>
+<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">lab =</span> model, <span class="at">est =</span> beta, <span class="at">lo =</span> beta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se, <span class="at">hi =</span> beta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> beta_se,</span>
+<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a>              <span class="at">phase =</span> <span class="st">"Secondary"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lab =</span> <span class="fu">factor</span>(lab, <span class="fu">rev</span>(lab))) <span class="sc">|&gt;</span></span>
+<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(est, lab, <span class="at">colour =</span> phase)) <span class="sc">+</span></span>
+<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lo, <span class="at">xmax =</span> hi), <span class="at">height =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Primary =</span> PRI, <span class="at">Secondary =</span> SEC), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
+<span id="cb10-307"><a href="#cb10-307" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-311"><a href="#cb10-311" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-312"><a href="#cb10-312" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-joint-profile</span></span>
+<span id="cb10-313"><a href="#cb10-313" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The three primary profiles, each measured from its own minimum. The dashed line is 3.84, the 95% cut-off."</span></span>
+<span id="cb10-314"><a href="#cb10-314" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb10-315"><a href="#cb10-315" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>joint <span class="sc">|&gt;</span></span>
+<span id="cb10-316"><a href="#cb10-316" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(beta, <span class="st">`</span><span class="at">School totals</span><span class="st">`</span> <span class="ot">=</span> totals, <span class="st">`</span><span class="at">Furthest distance offered</span><span class="st">`</span> <span class="ot">=</span> distances,</span>
+<span id="cb10-317"><a href="#cb10-317" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Both together</span><span class="st">`</span> <span class="ot">=</span> combined) <span class="sc">|&gt;</span></span>
+<span id="cb10-318"><a href="#cb10-318" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>beta) <span class="sc">|&gt;</span></span>
+<span id="cb10-319"><a href="#cb10-319" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(beta, value, <span class="at">colour =</span> name)) <span class="sc">+</span></span>
+<span id="cb10-320"><a href="#cb10-320" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">3.84</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
+<span id="cb10-321"><a href="#cb10-321" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.6</span>) <span class="sc">+</span></span>
+<span id="cb10-322"><a href="#cb10-322" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">School totals</span><span class="st">`</span> <span class="ot">=</span> GREY, <span class="st">`</span><span class="at">Furthest distance offered</span><span class="st">`</span> <span class="ot">=</span> SEC,</span>
+<span id="cb10-323"><a href="#cb10-323" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">`</span><span class="at">Both together</span><span class="st">`</span> <span class="ot">=</span> PRI), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb10-324"><a href="#cb10-324" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.08</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">120</span>)) <span class="sc">+</span></span>
+<span id="cb10-325"><a href="#cb10-325" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance decay β (per walking minute)"</span>, <span class="at">y =</span> <span class="st">"Worse than the best (chi-squared scale)"</span>) <span class="sc">+</span></span>
+<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span>
+<span id="cb10-327"><a href="#cb10-327" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-328"><a href="#cb10-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-331"><a href="#cb10-331" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-332"><a href="#cb10-332" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-333"><a href="#cb10-333" aria-hidden="true" tabindex="-1"></a>je <span class="ot">&lt;-</span> <span class="cf">function</span>(e, col) M<span class="sc">$</span>joint_est[[col]][M<span class="sc">$</span>joint_est<span class="sc">$</span>evidence <span class="sc">==</span> e]</span>
+<span id="cb10-334"><a href="#cb10-334" aria-hidden="true" tabindex="-1"></a>both <span class="ot">&lt;-</span> <span class="st">"Both together"</span></span>
+<span id="cb10-335"><a href="#cb10-335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-336"><a href="#cb10-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-337"><a href="#cb10-337" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The furthest distances pin the decay down; the totals do not.** On</span>
+<span id="cb10-338"><a href="#cb10-338" aria-hidden="true" tabindex="-1"></a>  their own, the totals allow decays from <span class="in">`r f3(je("School totals (all preferences)", "lo"))`</span></span>
+<span id="cb10-339"><a href="#cb10-339" aria-hidden="true" tabindex="-1"></a>  to <span class="in">`r f3(je("School totals (all preferences)", "hi"))`</span>, in two separate</span>
+<span id="cb10-340"><a href="#cb10-340" aria-hidden="true" tabindex="-1"></a>  ranges either side of a hump near 0.02. The distances</span>
+<span id="cb10-341"><a href="#cb10-341" aria-hidden="true" tabindex="-1"></a>  allow <span class="in">`r f3(je("Furthest distance offered", "lo"))`</span> to</span>
+<span id="cb10-342"><a href="#cb10-342" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r f3(je("Furthest distance offered", "hi"))`</span>.</span>
+<span id="cb10-343"><a href="#cb10-343" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Together, primary decay is <span class="in">`r f3(je(both, "est"))`</span> per walking</span>
+<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a>  minute** (<span class="in">`r f3(je(both, "lo"))`</span> to <span class="in">`r f3(je(both, "hi"))`</span>): demand</span>
+<span id="cb10-345"><a href="#cb10-345" aria-hidden="true" tabindex="-1"></a>  halves about every <span class="in">`r round(je(both, "halving_min"))`</span> minutes' walk.</span>
+<span id="cb10-346"><a href="#cb10-346" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**That is the secondary range.** The secondary all-preferences estimate</span>
+<span id="cb10-347"><a href="#cb10-347" aria-hidden="true" tabindex="-1"></a>  is <span class="in">`r f3(fit("Secondary, all preferences")$beta)`</span>, or</span>
+<span id="cb10-348"><a href="#cb10-348" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r f3(fit("Secondary, all preferences, with catchment")$beta)`</span> with the</span>
+<span id="cb10-349"><a href="#cb10-349" aria-hidden="true" tabindex="-1"></a>  catchment term. On the evidence published so far, families choosing a</span>
+<span id="cb10-350"><a href="#cb10-350" aria-hidden="true" tabindex="-1"></a>  primary school do not weigh walking distance more heavily than families</span>
+<span id="cb10-351"><a href="#cb10-351" aria-hidden="true" tabindex="-1"></a>  choosing a secondary.</span>
+<span id="cb10-352"><a href="#cb10-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-353"><a href="#cb10-353" aria-hidden="true" tabindex="-1"></a>That does not mean distance matters as little to a four-year-old's family.</span>
+<span id="cb10-354"><a href="#cb10-354" aria-hidden="true" tabindex="-1"></a>Secondary pupils travel by bus, so a walking-minute decay for them</span>
+<span id="cb10-355"><a href="#cb10-355" aria-hidden="true" tabindex="-1"></a>partly measures how far the bus makes things. The like-for-like</span>
+<span id="cb10-356"><a href="#cb10-356" aria-hidden="true" tabindex="-1"></a>statement is narrower: in walking minutes, the fall-off in preferences</span>
+<span id="cb10-357"><a href="#cb10-357" aria-hidden="true" tabindex="-1"></a>is about the same.</span>
+<span id="cb10-358"><a href="#cb10-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-359"><a href="#cb10-359" aria-hidden="true" tabindex="-1"></a>**Where the model still misses.** At the joint estimate, the model's</span>
+<span id="cb10-360"><a href="#cb10-360" aria-hidden="true" tabindex="-1"></a>radius is too large at small central schools with tight intakes, such as</span>
+<span id="cb10-361"><a href="#cb10-361" aria-hidden="true" tabindex="-1"></a>Carlton Hill (predicted nearly twice the published distance in four of</span>
+<span id="cb10-362"><a href="#cb10-362" aria-hidden="true" tabindex="-1"></a>its five years), and too small at schools that draw from a wide area,</span>
+<span id="cb10-363"><a href="#cb10-363" aria-hidden="true" tabindex="-1"></a>such as Westdene in 2026 and Goldstone. The east of the city is the</span>
+<span id="cb10-364"><a href="#cb10-364" aria-hidden="true" tabindex="-1"></a>hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors</span>
+<span id="cb10-365"><a href="#cb10-365" aria-hidden="true" tabindex="-1"></a>of about four and two and a half, while provision for Woodingdean was</span>
+<span id="cb10-366"><a href="#cb10-366" aria-hidden="true" tabindex="-1"></a>changing (the council added 15 places at Rudyard Kipling for Woodingdean</span>
+<span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>families in 2026). A single decay for the whole city cannot fit both</span>
+<span id="cb10-368"><a href="#cb10-368" aria-hidden="true" tabindex="-1"></a>dense centres and the suburbs, which echoes what the secondary model</span>
+<span id="cb10-369"><a href="#cb10-369" aria-hidden="true" tabindex="-1"></a>found for Longhill and Portslade.</span>
+<span id="cb10-370"><a href="#cb10-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-371"><a href="#cb10-371" aria-hidden="true" tabindex="-1"></a><span class="fu">## How well the totals fit</span></span>
+<span id="cb10-372"><a href="#cb10-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-375"><a href="#cb10-375" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-376"><a href="#cb10-376" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-schools</span></span>
+<span id="cb10-377"><a href="#cb10-377" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: !expr paste0("All preferences for each primary school in ", max(M$fits$prim_all$pred$year), ", published against modelled (all-preferences model). The line is a perfect fit.")</span></span>
+<span id="cb10-378"><a href="#cb10-378" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5.5</span></span>
+<span id="cb10-379"><a href="#cb10-379" aria-hidden="true" tabindex="-1"></a>lab <span class="ot">&lt;-</span> M<span class="sc">$</span>school_fit <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">r =</span> obs <span class="sc">/</span> pred) <span class="sc">|&gt;</span> <span class="fu">filter</span>(r <span class="sc">&gt;</span> <span class="fl">1.6</span> <span class="sc">|</span> r <span class="sc">&lt;</span> <span class="fl">0.6</span>)</span>
+<span id="cb10-380"><a href="#cb10-380" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(M<span class="sc">$</span>school_fit, <span class="fu">aes</span>(pred, obs)) <span class="sc">+</span></span>
+<span id="cb10-381"><a href="#cb10-381" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linetype =</span> <span class="st">"31"</span>) <span class="sc">+</span></span>
+<span id="cb10-382"><a href="#cb10-382" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> PRI, <span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb10-383"><a href="#cb10-383" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Modelled preferences"</span>, <span class="at">y =</span> <span class="st">"Published preferences"</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
+<span id="cb10-384"><a href="#cb10-384" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">"ggrepel"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb10-385"><a href="#cb10-385" aria-hidden="true" tabindex="-1"></a>  p <span class="sc">+</span> ggrepel<span class="sc">::</span><span class="fu">geom_text_repel</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK)</span>
+<span id="cb10-386"><a href="#cb10-386" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> p <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="at">data =</span> lab, <span class="fu">aes</span>(<span class="at">label =</span> School), <span class="at">size =</span> <span class="dv">3</span>, <span class="at">colour =</span> INK, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.8</span>)</span>
+<span id="cb10-387"><a href="#cb10-387" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-388"><a href="#cb10-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-389"><a href="#cb10-389" aria-hidden="true" tabindex="-1"></a>The model reproduces school totals reasonably well (R² about</span>
+<span id="cb10-390"><a href="#cb10-390" aria-hidden="true" tabindex="-1"></a><span class="in">`r f2(fit("Primary, all preferences")$r2)`</span> across all school-years), but</span>
+<span id="cb10-391"><a href="#cb10-391" aria-hidden="true" tabindex="-1"></a>most of that comes from admission numbers and intakes, not from geography.</span>
+<span id="cb10-392"><a href="#cb10-392" aria-hidden="true" tabindex="-1"></a>Out of sample, trained on 2016 to 2023 and predicting 2024 to 2026,</span>
+<span id="cb10-393"><a href="#cb10-393" aria-hidden="true" tabindex="-1"></a>across closures and re-registrations, R² is</span>
+<span id="cb10-394"><a href="#cb10-394" aria-hidden="true" tabindex="-1"></a><span class="in">`r f2(M$oos$r2_test[M$oos$phase == "primary"])`</span> for primaries.</span>
+<span id="cb10-395"><a href="#cb10-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-396"><a href="#cb10-396" aria-hidden="true" tabindex="-1"></a>**Attractiveness.** In the all-preferences model, schools with more pupils</span>
+<span id="cb10-397"><a href="#cb10-397" aria-hidden="true" tabindex="-1"></a>eligible for free school meals draw fewer preferences (each 10 points of</span>
+<span id="cb10-398"><a href="#cb10-398" aria-hidden="true" tabindex="-1"></a>FSM share, <span class="in">`r f2(ft("prim_all")$par[["fsm10"]])`</span> on the log scale), and so</span>
+<span id="cb10-399"><a href="#cb10-399" aria-hidden="true" tabindex="-1"></a>do faith schools once their intake is allowed for. These are associations</span>
+<span id="cb10-400"><a href="#cb10-400" aria-hidden="true" tabindex="-1"></a>with whatever the FSM share stands in for, and not measures of quality.</span>
+<span id="cb10-401"><a href="#cb10-401" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-402"><a href="#cb10-402" aria-hidden="true" tabindex="-1"></a><span class="fu"># Why school totals alone cannot settle it {#sec-why}</span></span>
+<span id="cb10-403"><a href="#cb10-403" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-404"><a href="#cb10-404" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Admission numbers follow demand.** The council sets places where</span>
+<span id="cb10-405"><a href="#cb10-405" aria-hidden="true" tabindex="-1"></a>   children are, so a school's size already carries much of the</span>
+<span id="cb10-406"><a href="#cb10-406" aria-hidden="true" tabindex="-1"></a>   geography. Whatever the model learns about distance has to come from</span>
+<span id="cb10-407"><a href="#cb10-407" aria-hidden="true" tabindex="-1"></a>   the part of demand that admission numbers do not already explain.</span>
+<span id="cb10-408"><a href="#cb10-408" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Totals hide where applicants come from.** Two very different</span>
+<span id="cb10-409"><a href="#cb10-409" aria-hidden="true" tabindex="-1"></a>   geographies of demand can produce the same total for every school.</span>
+<span id="cb10-410"><a href="#cb10-410" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Primary rationing is by distance, not catchment.** In this city,</span>
+<span id="cb10-411"><a href="#cb10-411" aria-hidden="true" tabindex="-1"></a>   community primaries give the remaining places to the nearest</span>
+<span id="cb10-412"><a href="#cb10-412" aria-hidden="true" tabindex="-1"></a>   applicants, so offers are spatial by rule. That is a different thing</span>
+<span id="cb10-413"><a href="#cb10-413" aria-hidden="true" tabindex="-1"></a>   from families preferring nearby schools, and the model of preferences</span>
+<span id="cb10-414"><a href="#cb10-414" aria-hidden="true" tabindex="-1"></a>   should not be confused with it.</span>
+<span id="cb10-415"><a href="#cb10-415" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Walking time is a fair common yardstick, but not how secondary</span>
+<span id="cb10-416"><a href="#cb10-416" aria-hidden="true" tabindex="-1"></a>   pupils travel.** On the walk-and-bus times the simulator uses, the</span>
+<span id="cb10-417"><a href="#cb10-417" aria-hidden="true" tabindex="-1"></a>   secondary decay is set rather than fitted, so the two cannot yet be</span>
+<span id="cb10-418"><a href="#cb10-418" aria-hidden="true" tabindex="-1"></a>   compared on that scale.</span>
+<span id="cb10-419"><a href="#cb10-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-420"><a href="#cb10-420" aria-hidden="true" tabindex="-1"></a><span class="fu"># What would settle it {#sec-next}</span></span>
+<span id="cb10-421"><a href="#cb10-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-422"><a href="#cb10-422" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applications by home area.** Preferences for each school counted by</span>
+<span id="cb10-423"><a href="#cb10-423" aria-hidden="true" tabindex="-1"></a>  where applicants live (postcode sector, LSOA or ward). The secondary</span>
+<span id="cb10-424"><a href="#cb10-424" aria-hidden="true" tabindex="-1"></a>  model's catchment-level preference table, from the council's evidence</span>
+<span id="cb10-425"><a href="#cb10-425" aria-hidden="true" tabindex="-1"></a>  to the Schools Adjudicator, is exactly this kind of table, and it is</span>
+<span id="cb10-426"><a href="#cb10-426" aria-hidden="true" tabindex="-1"></a>  what lets the secondary model fit catchment terms. A primary version</span>
+<span id="cb10-427"><a href="#cb10-427" aria-hidden="true" tabindex="-1"></a>  would let both the decay and each school's attractiveness be fitted</span>
+<span id="cb10-428"><a href="#cb10-428" aria-hidden="true" tabindex="-1"></a>  properly.</span>
+<span id="cb10-429"><a href="#cb10-429" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**More years of furthest-distance figures.** The 2016 to 2021</span>
+<span id="cb10-430"><a href="#cb10-430" aria-hidden="true" tabindex="-1"></a>  factsheets publish them too, but only as PDFs or archived pages, so</span>
+<span id="cb10-431"><a href="#cb10-431" aria-hidden="true" tabindex="-1"></a>  they are not in this iteration. Adding them would more than double the</span>
+<span id="cb10-432"><a href="#cb10-432" aria-hidden="true" tabindex="-1"></a>  evidence in @sec-joint.</span>
+<span id="cb10-433"><a href="#cb10-433" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A better model of the queue.** The furthest-distance check treats</span>
+<span id="cb10-434"><a href="#cb10-434" aria-hidden="true" tabindex="-1"></a>  every applicant as still in the queue. Modelling who is offered a</span>
+<span id="cb10-435"><a href="#cb10-435" aria-hidden="true" tabindex="-1"></a>  higher preference first would make it sharper.</span>
+<span id="cb10-436"><a href="#cb10-436" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Births and Reception cohorts by small area.** The model uses Census</span>
+<span id="cb10-437"><a href="#cb10-437" aria-hidden="true" tabindex="-1"></a>  2021 children aged 0 to 4 for every year; the cohorts have shifted</span>
+<span id="cb10-438"><a href="#cb10-438" aria-hidden="true" tabindex="-1"></a>  since.</span>
+<span id="cb10-439"><a href="#cb10-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-440"><a href="#cb10-440" aria-hidden="true" tabindex="-1"></a>Then: a third iteration with the earlier years and, if it can be obtained,</span>
+<span id="cb10-441"><a href="#cb10-441" aria-hidden="true" tabindex="-1"></a>applications by area, with decay allowed to differ between the centre and</span>
+<span id="cb10-442"><a href="#cb10-442" aria-hidden="true" tabindex="-1"></a>the suburbs, and only then a primary tab in the simulator.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

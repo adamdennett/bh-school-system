@@ -9,9 +9,11 @@ abstract: |
   schools, from published preferences for 2016 to 2026, and fits the ten
   city secondaries the same way so the two can be compared. The working
   hypothesis was that distance matters more at primary. The published
-  data do not yet show that: the estimates are unstable, and the one
-  independent check points to a similar decay for both phases. The page
-  says why, and what data would settle it.
+  data do not show that. School totals alone leave the decay uncertain;
+  adding the council's published distance of the last child offered a
+  place at oversubscribed schools, 2022 to 2026, pins it down, and it
+  comes out about the same as the secondary decay on the same walking
+  scale. The page says why, and what data would settle it further.
 ---
 
 ```{r setup}
@@ -56,7 +58,7 @@ Everything is published.
 | Where children live | Children aged 0 to 4 (for Reception) and 10 to 14 (for Year 7) in each of `r nrow(I$origins)` Output Areas | Census 2021, via the School active travel data |
 | How far each school is | Routed walking minutes from every Output Area to every school, at 4.8 km/h | School active travel data, doi:10.5281/zenodo.24188820; routes © OpenStreetMap contributors (ODbL) |
 | School characteristics | Faith, whether infant-only, share of pupils eligible for free school meals | GIAS |
-| The furthest child offered a place | For each oversubscribed community primary, 2025 and 2026: places offered under the distance rule, and how far away the last child offered one lives | The council's 2025 and 2026 Reception factsheets (`data-raw/primary_furthest_offer.csv`) |
+| The furthest child offered a place | For each oversubscribed community primary, 2022 to 2026 (`r nrow(M$far)` school-years): applications and places offered under the distance rule, and how far away the last child offered one lives | The council's Reception factsheets for those years, each linked row by row in `data-raw/primary_furthest_offer.csv` |
 
 Some details matter:
 
@@ -201,7 +203,7 @@ distance. A model whose decay is too weak spreads applicants across the
 city, so the places run out further away; too strong, and they run out
 too close.
 
-For `r nrow(M$far)` school-years in 2025 and 2026, the model's
+For `r nrow(M$far)` school-years from 2022 to 2026, the model's
 applicants (all preferences, scaled to the published number considered
 under the distance rule) were ranked by straight-line distance, the
 council's measure, and the predicted radius read off where they reach the
@@ -209,7 +211,7 @@ places offered under that rule.
 
 ```{r}
 #| label: fig-radius
-#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 21 oversubscribed community primary school-years: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."
+#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."
 #| fig-height: 3.6
 M$radius_fit |>
   tidyr::pivot_longer(c(median_ratio, rmse_log)) |>
@@ -227,16 +229,128 @@ M$radius_fit |>
 `r f2(best_r$beta)` per minute**, where the typical predicted radius is
 `r sprintf("%.0f%%", 100 * best_r$median_ratio)` of the published one. At
 the all-preferences estimate of `r f2(fit("Primary, all preferences")$beta)`,
-the model predicts radii about half what the council reports: families
-are travelling further than that decay allows. So this check sides with
-the weaker of the two dips, and puts primary decay close to the secondary
-one, not twice it.
+the model predicts radii about two-thirds of what the council reports
+(`r sprintf("%.0f%%", 100 * M$radius_fit$median_ratio[M$radius_fit$beta == 0.04])`):
+families are travelling further than that decay allows. So this check
+sides with the weaker of the two dips, and puts primary decay close to
+the secondary one, not twice it.
 
 The check is rough. It ignores children offered a higher preference
 elsewhere, who drop out of a school's queue; applicants from outside the
 city; and the difference between straight-line and walking distance.
 But it uses information the school totals do not have, which is why it
 is worth more than its size suggests.
+
+## Second iteration: both kinds of evidence together {#sec-joint}
+
+The second iteration puts the two on one scale and fits the decay to
+both. Over the same grid of decays, with the rest of the model refitted at
+each value:
+
+- **totals** is the Poisson deviance of the all-preferences fit, divided
+  by its Pearson dispersion (`r f2(ft("prim_all")$phi)`), so that it
+  behaves like a chi-squared;
+- **distances** is the sum of squared log errors in the furthest distance
+  offered, divided by their variance at their own best decay;
+- **together** is the sum.
+
+Each is measured from its own minimum, and a 95% interval is every decay
+within 3.84 of it, interpolated between grid points 0.005 apart, so the
+ends are approximate to about that.
+
+$$D(\beta) = \frac{2\,[\ell(\hat\beta) - \ell(\beta)]}{\hat\phi} + \frac{\sum_k \left[\log \hat r_k(\beta) - \log r_k\right]^2}{\hat\sigma^2}$$
+
+where $r_k$ is the published furthest distance for school-year $k$ and
+$\hat r_k(\beta)$ the model's.
+
+```{r}
+#| label: tbl-joint
+#| tbl-cap: "Primary distance decay from each kind of evidence, and from both together, with 95% intervals from the profiles in the figure below. Secondary estimates from the table above, for comparison."
+bind_rows(
+  M$joint_est |> transmute(Evidence = paste("Primary:", evidence), est, lo, hi),
+  M$fit |> filter(grepl("^Secondary, all", model)) |>
+    transmute(Evidence = model, est = beta, lo = beta - 1.96 * beta_se, hi = beta + 1.96 * beta_se)) |>
+  transmute(Evidence, `Decay β (95% interval)` = sprintf("%s (%s to %s)", f3(est), f3(lo), f3(hi)),
+            `Demand halves every` = sprintf("%.0f min", log(2) / est)) |>
+  knitr::kable(align = "lrr")
+```
+
+```{r}
+#| label: fig-joint
+#| fig-cap: "The same estimates: distance decay with its 95% interval. Primary in blue, secondary in orange."
+#| fig-height: 3.2
+bind_rows(
+  M$joint_est |> transmute(lab = paste("Primary:", evidence), est, lo, hi, phase = "Primary"),
+  M$fit |> filter(grepl("^Secondary, all", model)) |>
+    transmute(lab = model, est = beta, lo = beta - 1.96 * beta_se, hi = beta + 1.96 * beta_se,
+              phase = "Secondary")) |>
+  mutate(lab = factor(lab, rev(lab))) |>
+  ggplot(aes(est, lab, colour = phase)) +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2) +
+  geom_point(size = 2.8) +
+  scale_colour_manual(values = c(Primary = PRI, Secondary = SEC), guide = "none") +
+  scale_x_continuous(limits = c(0, NA)) +
+  labs(x = "Distance decay β (per walking minute)", y = NULL) + theme_bh()
+```
+
+```{r}
+#| label: fig-joint-profile
+#| fig-cap: "The three primary profiles, each measured from its own minimum. The dashed line is 3.84, the 95% cut-off."
+#| fig-height: 4
+M$joint |>
+  select(beta, `School totals` = totals, `Furthest distance offered` = distances,
+         `Both together` = combined) |>
+  tidyr::pivot_longer(-beta) |>
+  ggplot(aes(beta, value, colour = name)) +
+  geom_hline(yintercept = 3.84, colour = "grey60", linetype = "31") +
+  geom_line(linewidth = 0.9) + geom_point(size = 1.6) +
+  scale_colour_manual(values = c(`School totals` = GREY, `Furthest distance offered` = SEC,
+                                 `Both together` = PRI), name = NULL) +
+  coord_cartesian(xlim = c(0, 0.08), ylim = c(0, 120)) +
+  labs(x = "Distance decay β (per walking minute)", y = "Worse than the best (chi-squared scale)") +
+  theme_bh() + theme(legend.position = "top")
+```
+
+```{r}
+#| include: false
+je <- function(e, col) M$joint_est[[col]][M$joint_est$evidence == e]
+both <- "Both together"
+```
+
+- **The furthest distances pin the decay down; the totals do not.** On
+  their own, the totals allow decays from `r f3(je("School totals (all preferences)", "lo"))`
+  to `r f3(je("School totals (all preferences)", "hi"))`, in two separate
+  ranges either side of a hump near 0.02. The distances
+  allow `r f3(je("Furthest distance offered", "lo"))` to
+  `r f3(je("Furthest distance offered", "hi"))`.
+- **Together, primary decay is `r f3(je(both, "est"))` per walking
+  minute** (`r f3(je(both, "lo"))` to `r f3(je(both, "hi"))`): demand
+  halves about every `r round(je(both, "halving_min"))` minutes' walk.
+- **That is the secondary range.** The secondary all-preferences estimate
+  is `r f3(fit("Secondary, all preferences")$beta)`, or
+  `r f3(fit("Secondary, all preferences, with catchment")$beta)` with the
+  catchment term. On the evidence published so far, families choosing a
+  primary school do not weigh walking distance more heavily than families
+  choosing a secondary.
+
+That does not mean distance matters as little to a four-year-old's family.
+Secondary pupils travel by bus, so a walking-minute decay for them
+partly measures how far the bus makes things. The like-for-like
+statement is narrower: in walking minutes, the fall-off in preferences
+is about the same.
+
+**Where the model still misses.** At the joint estimate, the model's
+radius is too large at small central schools with tight intakes, such as
+Carlton Hill (predicted nearly twice the published distance in four of
+its five years), and too small at schools that draw from a wide area,
+such as Westdene in 2026 and Goldstone. The east of the city is the
+hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors
+of about four and two and a half, while provision for Woodingdean was
+changing (the council added 15 places at Rudyard Kipling for Woodingdean
+families in 2026). A single decay for the whole city cannot fit both
+dense centres and the suburbs, which echoes what the secondary model
+found for Longhill and Portslade.
 
 ## How well the totals fit
 
@@ -267,7 +381,7 @@ FSM share, `r f2(ft("prim_all")$par[["fsm10"]])` on the log scale), and so
 do faith schools once their intake is allowed for. These are associations
 with whatever the FSM share stands in for, and not measures of quality.
 
-# Why the data cannot yet settle it {#sec-why}
+# Why school totals alone cannot settle it {#sec-why}
 
 1. **Admission numbers follow demand.** The council sets places where
    children are, so a school's size already carries much of the
@@ -294,13 +408,17 @@ with whatever the FSM share stands in for, and not measures of quality.
   what lets the secondary model fit catchment terms. A primary version
   would let both the decay and each school's attractiveness be fitted
   properly.
-- **More years of furthest-distance figures.** The factsheets from 2016
-  onwards publish them for each oversubscribed community school. Adding
-  them would turn the check in @sec-radius into a fitted constraint.
+- **More years of furthest-distance figures.** The 2016 to 2021
+  factsheets publish them too, but only as PDFs or archived pages, so
+  they are not in this iteration. Adding them would more than double the
+  evidence in @sec-joint.
+- **A better model of the queue.** The furthest-distance check treats
+  every applicant as still in the queue. Modelling who is offered a
+  higher preference first would make it sharper.
 - **Births and Reception cohorts by small area.** The model uses Census
   2021 children aged 0 to 4 for every year; the cohorts have shifted
   since.
 
-Then: a second iteration that fits decay and attractiveness jointly to
-totals, furthest distances and, if it can be obtained, applications by
-area, and only then a primary tab in the simulator.
+Then: a third iteration with the earlier years and, if it can be obtained,
+applications by area, with decay allowed to differ between the centre and
+the suburbs, and only then a primary tab in the simulator.

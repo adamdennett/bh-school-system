@@ -148,8 +148,8 @@ fits <- list(
 far <- read_csv(file.path(ROOT, "data-raw", "primary_furthest_offer.csv"), show_col_types = FALSE)
 radius_check <- function(beta) {
   fn <- function(q) negll(c(beta, q), P, "exp", PT, FALSE, "pref_total")
-  q <- optim(c(1, rep(0, length(PT))), fn, method = "BFGS")$par
-  p <- c(beta, q)
+  oq <- optim(c(1, rep(0, length(PT))), fn, method = "BFGS")
+  p <- c(beta, oq$par)
   bind_rows(lapply(split(far, far$year), function(fy) {
     py <- P$panel |> filter(year == fy$year[1])
     Pm <- pmat(p, P, "exp", PT, FALSE, py)
@@ -160,15 +160,45 @@ radius_check <- function(beta) {
       o <- order(d); cum <- cumsum(a[o])
       k <- which(cum >= fy$p5_offers[r])[1]
       tibble(year = fy$year[r], school = fy$school[r], obs_m = fy$furthest_m[r],
-             pred_m = d[o][k], beta = beta)
+             pred_m = d[o][k], beta = beta, negll = oq$value)
     }))
   }))
 }
-radius <- bind_rows(lapply(c(0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.15, 0.2, 0.3), radius_check)) |>
+GR <- c(0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.05, 0.06, 0.08, 0.1, 0.15)
+radius <- bind_rows(lapply(GR, radius_check)) |>
   mutate(log_ratio = log(pred_m / obs_m))
 radius_fit <- radius |> group_by(beta) |>
   summarise(median_ratio = exp(median(log_ratio)), rmse_log = sqrt(mean(log_ratio^2)),
-            .groups = "drop")
+            ss = sum(log_ratio^2), negll = first(negll), n = n(), .groups = "drop")
+
+# ---- Second iteration: decay fitted to both kinds of evidence ------------
+# Two profiles over the same grid, each on a chi-squared scale, added:
+#   totals     2 * (negll - min) / phi, the Poisson deviance of the
+#              all-preferences fit, scaled by its Pearson dispersion
+#   distances  sum of squared log errors in the furthest distance offered,
+#              over sigma^2, their variance at their own best decay
+# The decay is where the sum is lowest; the interval is where it is within
+# 3.84 of that, read off the grid by linear interpolation.
+phi_all <- fits$prim_all$phi
+s2 <- min(radius_fit$ss) / (radius_fit$n[1] - 1)
+joint <- radius_fit |>
+  mutate(totals = 2 * (negll - min(negll)) / phi_all,
+         distances = (ss - min(ss)) / s2,
+         combined = totals + distances,
+         combined = combined - min(combined))
+# The totals profile has two dips, so the interval is every decay whose
+# interpolated value is within 3.84 of the best, not the two crossings
+# either side of the best point.
+interval_of <- function(b, v) {
+  fine <- approx(b, v, xout = seq(min(b), max(b), by = 0.0005))
+  ok <- fine$x[fine$y <= 3.84]
+  c(est = b[which.min(v)], lo = min(ok), hi = max(ok))
+}
+joint_est <- bind_rows(
+  tibble(evidence = "School totals (all preferences)", !!!as.list(interval_of(joint$beta, joint$totals))),
+  tibble(evidence = "Furthest distance offered", !!!as.list(interval_of(joint$beta, joint$distances))),
+  tibble(evidence = "Both together", !!!as.list(interval_of(joint$beta, joint$combined)))) |>
+  mutate(halving_min = log(2) / est)
 
 # ---- Out of sample: fit to 2016-2023, predict 2024-2026 ---------------
 holdout <- function(D, terms, y, grid) {
@@ -201,7 +231,7 @@ school_fit <- fits$prim_all$pred |> filter(year == max(year)) |>
   select(School, urn, pan, obs, pred, mean_min, faith, pct_fsm)
 
 saveRDS(list(fits = fits, coef = coef_tbl, fit = fit_tbl, profiles = profiles,
-             curves = curves, radius = radius, radius_fit = radius_fit, oos = oos,
+             curves = curves, radius = radius, radius_fit = radius_fit, joint = joint, joint_est = joint_est, oos = oos,
              school_fit = school_fit, far = far, n_oa = nrow(P$C),
              n_prim_schools = nrow(P$sch), years = range(I$years), built_at = Sys.time()),
         file.path(DATA, "primary_model.rds"))
@@ -211,3 +241,4 @@ print(as.data.frame(coef_tbl |> mutate(across(c(est, se, lo, hi), ~ round(.x, 3)
 print(as.data.frame(radius_fit |> mutate(across(where(is.double), ~ round(.x, 3)))))
 print(as.data.frame(oos |> mutate(across(where(is.double), ~ round(.x, 3)))))
 print(as.data.frame(profiles |> mutate(dev = round(dev))) |> tidyr::pivot_wider(names_from = model, values_from = dev))
+print(as.data.frame(joint_est), digits = 3); print(as.data.frame(joint |> select(beta, median_ratio, rmse_log, totals, distances, combined)), digits = 3)
