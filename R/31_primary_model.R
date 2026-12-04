@@ -164,7 +164,7 @@ radius_check <- function(beta) {
     }))
   }))
 }
-GR <- c(0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.05, 0.06, 0.08, 0.1, 0.15)
+GR <- c(0, 0.005, 0.01, 0.0125, 0.015, 0.0175, 0.02, 0.0225, 0.025, 0.0275, 0.03, 0.035, 0.04, 0.05, 0.06, 0.08, 0.1, 0.15)
 radius <- bind_rows(lapply(GR, radius_check)) |>
   mutate(log_ratio = log(pred_m / obs_m))
 radius_fit <- radius |> group_by(beta) |>

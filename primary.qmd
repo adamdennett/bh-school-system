@@ -11,7 +11,7 @@ abstract: |
   hypothesis was that distance matters more at primary. The published
   data do not show that. School totals alone leave the decay uncertain;
   adding the council's published distance of the last child offered a
-  place at oversubscribed schools, 2022 to 2026, pins it down, and it
+  place at oversubscribed schools, 2016 to 2026, pins it down, and it
   comes out about the same as the secondary decay on the same walking
   scale. The page says why, and what data would settle it further.
 ---
@@ -58,7 +58,7 @@ Everything is published.
 | Where children live | Children aged 0 to 4 (for Reception) and 10 to 14 (for Year 7) in each of `r nrow(I$origins)` Output Areas | Census 2021, via the School active travel data |
 | How far each school is | Routed walking minutes from every Output Area to every school, at 4.8 km/h | School active travel data, doi:10.5281/zenodo.24188820; routes © OpenStreetMap contributors (ODbL) |
 | School characteristics | Faith, whether infant-only, share of pupils eligible for free school meals | GIAS |
-| The furthest child offered a place | For each oversubscribed community primary, 2022 to 2026 (`r nrow(M$far)` school-years): applications and places offered under the distance rule, and how far away the last child offered one lives | The council's Reception factsheets for those years, each linked row by row in `data-raw/primary_furthest_offer.csv` |
+| The furthest child offered a place | For each oversubscribed community primary, 2016 to 2026 (`r nrow(M$far)` school-years; West Hove's Connaught Road site in 2016 is left out, as the model has one location for the school): applications and places offered under the distance rule, and how far away the last child offered one lives | The council's Reception factsheets for those years, each linked row by row in `data-raw/primary_furthest_offer.csv` |
 
 Some details matter:
 
@@ -203,7 +203,7 @@ distance. A model whose decay is too weak spreads applicants across the
 city, so the places run out further away; too strong, and they run out
 too close.
 
-For `r nrow(M$far)` school-years from 2022 to 2026, the model's
+For `r nrow(M$far)` school-years from 2016 to 2026, the model's
 applicants (all preferences, scaled to the published number considered
 under the distance rule) were ranked by straight-line distance, the
 council's measure, and the predicted radius read off where they reach the
@@ -211,7 +211,7 @@ places offered under that rule.
 
 ```{r}
 #| label: fig-radius
-#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."
+#| fig-cap: "How well each decay reproduces the furthest distance offered, across the oversubscribed community primary school-years, 2016 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."
 #| fig-height: 3.6
 M$radius_fit |>
   tidyr::pivot_longer(c(median_ratio, rmse_log)) |>
@@ -255,7 +255,7 @@ each value:
 - **together** is the sum.
 
 Each is measured from its own minimum, and a 95% interval is every decay
-within 3.84 of it, interpolated between grid points 0.005 apart, so the
+within 3.84 of it, interpolated between grid points 0.0025 apart near the best value, so the
 ends are approximate to about that.
 
 $$D(\beta) = \frac{2\,[\ell(\hat\beta) - \ell(\beta)]}{\hat\phi} + \frac{\sum_k \left[\log \hat r_k(\beta) - \log r_k\right]^2}{\hat\sigma^2}$$
@@ -341,14 +341,14 @@ statement is narrower: in walking minutes, the fall-off in preferences
 is about the same.
 
 **Where the model still misses.** At the joint estimate, the model's
-radius is too large at small central schools with tight intakes, such as
-Carlton Hill (predicted nearly twice the published distance in four of
-its five years), and too small at schools that draw from a wide area,
-such as Westdene in 2026 and Goldstone. The east of the city is the
-hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors
-of about four and two and a half, while provision for Woodingdean was
-changing (the council added 15 places at Rudyard Kipling for Woodingdean
-families in 2026). A single decay for the whole city cannot fit both
+radius is too large at small central schools with tight intakes, most
+of all Carlton Hill (about 1.8 times the published distance, typically,
+across its eleven years), and too small at schools that draw from a wide
+area, such as Goldstone (about 0.6, across seven years), Coombe Road and
+Westdene in 2026. Rudyard Kipling in 2025 is the largest single miss,
+nearly three times too wide, in a period when provision for Woodingdean
+was changing (the council added 15 places there for Woodingdean families
+in 2026). A single decay for the whole city cannot fit both
 dense centres and the suburbs, which echoes what the secondary model
 found for Longhill and Portslade.
 
@@ -408,10 +408,6 @@ with whatever the FSM share stands in for, and not measures of quality.
   what lets the secondary model fit catchment terms. A primary version
   would let both the decay and each school's attractiveness be fitted
   properly.
-- **More years of furthest-distance figures.** The 2016 to 2021
-  factsheets publish them too, but only as PDFs or archived pages, so
-  they are not in this iteration. Adding them would more than double the
-  evidence in @sec-joint.
 - **A better model of the queue.** The furthest-distance check treats
   every applicant as still in the queue. Modelling who is offered a
   higher preference first would make it sharper.
@@ -419,6 +415,11 @@ with whatever the FSM share stands in for, and not measures of quality.
   2021 children aged 0 to 4 for every year; the cohorts have shifted
   since.
 
-Then: a third iteration with the earlier years and, if it can be obtained,
-applications by area, with decay allowed to differ between the centre and
-the suburbs, and only then a primary tab in the simulator.
+Then: a further iteration with, if it can be obtained, applications by
+area, with decay allowed to differ between the centre and the suburbs,
+and only then a primary tab in the simulator.
+
+The furthest distances come from every factsheet from 2016 to 2026. The
+2016, 2017, 2018 and 2021 ones survive only on the Internet Archive; the
+2019 and 2020 ones are PDFs on the council's site. Each row of
+`data-raw/primary_furthest_offer.csv` links its source.

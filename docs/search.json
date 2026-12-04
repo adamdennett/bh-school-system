@@ -1305,281 +1305,281 @@
     "objectID": "slides.html#before-anything-else",
     "href": "slides.html#before-anything-else",
     "title": "Brighton & Hove secondary schools",
-    "section": "Before anything else",
-    "text": "Before anything else\n\n\n\n\n\n\nWarning\n\n\nBeta. Every number in these slides is modelled from published data, not a record of what happened or a forecast to plan on. The model has not been fully validated.\n\n\n\n\nBuilt from published data only — no pupil-level records.\nThe full working, every source and every caveat: The Brighton Secondary School System: a strategic view\nEvery stage of the model, opened up for checking: The model, stage by stage\nTry any option yourself: the policy simulator"
+    "section": "",
+    "text": "Warning\n\n\n\nBeta. Every number in these slides is modelled from published data, not a record of what happened or a forecast to plan on. The model has not been fully validated.\n\n\n\nBuilt from published data only — no pupil-level records.\nThe full working, every source and every caveat: The Brighton Secondary School System: a strategic view\nEvery stage of the model, opened up for checking: The model, stage by stage\nTry any option yourself: the policy simulator"
   },
   {
     "objectID": "slides.html#a-system-built-for-more-children-than-it-has",
     "href": "slides.html#a-system-built-for-more-children-than-it-has",
     "title": "Brighton & Hove secondary schools",
-    "section": "A system built for more children than it has",
-    "text": "A system built for more children than it has\n\n\n\nThe city publishes 2,515 Year 7 places across its ten secondary schools.\nThe modelled cohort is 2,267 in 2026 and 1,835 by 2035 — those children are already in primary school.\nBy 2035 that is about 720 empty Year 7 places a year.\nNine of the ten schools have been spending their reserves. The money is a city problem, not only a Longhill problem.\n\n\nLonghill\n\nTakes about 89 children in 2026 and 70 in 2030, on 210 places.\nAbout £0.9m a year short of break-even in 2030.\nSits at the far edge of the city, at Ovingdean."
+    "section": "1.1 A system built for more children than it has",
+    "text": "1.1 A system built for more children than it has\n\n\n\nThe city publishes 2,515 Year 7 places across its ten secondary schools.\nThe modelled cohort is 2,267 in 2026 and 1,835 by 2035 — those children are already in primary school.\nBy 2035 that is about 720 empty Year 7 places a year.\nNine of the ten schools have been spending their reserves. The money is a city problem, not only a Longhill problem.\n\n\nLonghill\n\nTakes about 89 children in 2026 and 70 in 2030, on 210 places.\nAbout £0.9m a year short of break-even in 2030.\nSits at the far edge of the city, at Ovingdean."
   },
   {
     "objectID": "slides.html#ten-schools-six-catchments-and-where-the-children-are",
     "href": "slides.html#ten-schools-six-catchments-and-where-the-children-are",
     "title": "Brighton & Hove secondary schools",
-    "section": "Ten schools, six catchments, and where the children are",
-    "text": "Ten schools, six catchments, and where the children are\n\n\nFigure 1"
+    "section": "1.2 Ten schools, six catchments, and where the children are",
+    "text": "1.2 Ten schools, six catchments, and where the children are\n\n\n\n\n\n\n\n\nFigure 1"
   },
   {
     "objectID": "slides.html#the-cohort-is-already-falling",
     "href": "slides.html#the-cohort-is-already-falling",
     "title": "Brighton & Hove secondary schools",
-    "section": "The cohort is already falling",
-    "text": "The cohort is already falling\n\n\nFigure 2"
+    "section": "1.3 The cohort is already falling",
+    "text": "1.3 The cohort is already falling\n\n\n\n\n\n\n\n\nFigure 2"
   },
   {
     "objectID": "slides.html#who-can-reach-a-school-within-30-minutes",
     "href": "slides.html#who-can-reach-a-school-within-30-minutes",
     "title": "Brighton & Hove secondary schools",
-    "section": "Who can reach a school within 30 minutes",
-    "text": "Who can reach a school within 30 minutes\n\n\nFigure 3"
+    "section": "1.4 Who can reach a school within 30 minutes",
+    "text": "1.4 Who can reach a school within 30 minutes\n\n\n\n\n\n\n\n\nFigure 3"
   },
   {
     "objectID": "slides.html#poor-access-and-child-poverty-in-the-same-places",
     "href": "slides.html#poor-access-and-child-poverty-in-the-same-places",
     "title": "Brighton & Hove secondary schools",
-    "section": "Poor access and child poverty in the same places",
-    "text": "Poor access and child poverty in the same places\n\n\nFigure 4"
+    "section": "1.5 Poor access and child poverty in the same places",
+    "text": "1.5 Poor access and child poverty in the same places\n\n\n\n\n\n\n\n\nFigure 4"
   },
   {
     "objectID": "slides.html#nine-of-the-ten-schools-are-spending-their-reserves",
     "href": "slides.html#nine-of-the-ten-schools-are-spending-their-reserves",
     "title": "Brighton & Hove secondary schools",
-    "section": "Nine of the ten schools are spending their reserves",
-    "text": "Nine of the ten schools are spending their reserves\n\n\nFigure 5"
+    "section": "1.6 Nine of the ten schools are spending their reserves",
+    "text": "1.6 Nine of the ten schools are spending their reserves\n\n\n\n\n\n\n\n\nFigure 5"
   },
   {
     "objectID": "slides.html#what-the-evidence-says",
     "href": "slides.html#what-the-evidence-says",
     "title": "Brighton & Hove secondary schools",
-    "section": "What the evidence says",
-    "text": "What the evidence says\n\nThis is not mainly a school quality problem. Most of what separates schools’ headline results arrives with the children; the part a school can reach runs mostly through attendance.\nFamilies choose on the headline score, which largely describes the intake — so choice is self-fulfilling.\nAdmissions criteria only bind at some schools. Several schools offer a place to every first-preference applicant.\nPhysical access is unequal, in the worst direction. 29 neighbourhoods can reach no school place within 30 minutes by walking and bus, and access and child poverty go together.\nConcentrated disadvantage is not the harm it is assumed to be. Nationally, disadvantaged pupils do slightly better in schools with more of them, once absence and prior attainment are allowed for. Brighton Aldridge is the local example: its disadvantaged pupils leave with about 3 GCSE points more than comparable pupils elsewhere (four-year average; 5.7 in 2024-25).\nChildren from the most deprived neighbourhoods travel 3.5 minutes further each way than everyone else, under the map in force."
+    "section": "1.7 What the evidence says",
+    "text": "1.7 What the evidence says\n\nThis is not mainly a school quality problem. Most of what separates schools’ headline results arrives with the children; the part a school can reach runs mostly through attendance.\nFamilies choose on the headline score, which largely describes the intake — so choice is self-fulfilling.\nAdmissions criteria only bind at some schools. Several schools offer a place to every first-preference applicant.\nPhysical access is unequal, in the worst direction. 29 neighbourhoods can reach no school place within 30 minutes by walking and bus, and access and child poverty go together.\nConcentrated disadvantage is not the harm it is assumed to be. Nationally, disadvantaged pupils do slightly better in schools with more of them, once absence and prior attainment are allowed for. Brighton Aldridge is the local example: its disadvantaged pupils leave with about 3 GCSE points more than comparable pupils elsewhere (four-year average; 5.7 in 2024-25).\nChildren from the most deprived neighbourhoods travel 3.5 minutes further each way than everyone else, under the map in force."
   },
   {
     "objectID": "slides.html#brighton-secondary-school-system-simulator",
     "href": "slides.html#brighton-secondary-school-system-simulator",
     "title": "Brighton & Hove secondary schools",
-    "section": "Brighton Secondary School System Simulator",
-    "text": "Brighton Secondary School System Simulator\n\nEvery option in this deck is a run of this, in a browser, with no login. Try your own."
+    "section": "2.1 Brighton Secondary School System Simulator",
+    "text": "2.1 Brighton Secondary School System Simulator\n\n\n\n\n\nEvery option in this deck is a run of this, in a browser, with no login. Try your own."
   },
   {
     "objectID": "slides.html#why-a-simulator",
     "href": "slides.html#why-a-simulator",
     "title": "Brighton & Hove secondary schools",
-    "section": "Why a simulator",
-    "text": "Why a simulator\n\n\nYou can try a policy before you try it on children.\nIn 2024 the city argued for months about options whose effects nobody — council, schools or parents — could see in advance. Decisions were taken on assertion, and trust was spent that has not come back.\nA model does not settle what the city should want. It answers a narrower question: if you did this, what would follow? Journeys, intakes, the social mix, budgets, who gets displaced.\nIt also makes the trade-offs visible. Almost nothing here is free.\n\nAnd it is accurate enough to be worth using.\n\nAgainst the places the city’s schools actually offered for September 2026: R² = 0.95 (next section).\nAgainst the council’s own count of pupils by home ward, a source the model never saw: correlation 0.96.\n\nIt is fitted to what families ask for, not to the offers it is then tested against — so reproducing the offers is a check, not a circularity.\nEvery input is published. Every line of code is open."
+    "section": "2.2 Why a simulator",
+    "text": "2.2 Why a simulator\n\n\nYou can try a policy before you try it on children.\nIn 2024 the city argued for months about options whose effects nobody — council, schools or parents — could see in advance. Decisions were taken on assertion, and trust was spent that has not come back.\nA model does not settle what the city should want. It answers a narrower question: if you did this, what would follow? Journeys, intakes, the social mix, budgets, who gets displaced.\nIt also makes the trade-offs visible. Almost nothing here is free.\n\nAnd it is accurate enough to be worth using.\n\nAgainst the places the city’s schools actually offered for September 2026: R² = 0.95 (next section).\nAgainst the council’s own count of pupils by home ward, a source the model never saw: correlation 0.96.\n\nIt is fitted to what families ask for, not to the offers it is then tested against — so reproducing the offers is a check, not a circularity.\nEvery input is published. Every line of code is open."
   },
   {
     "objectID": "slides.html#from-published-data-to-options",
     "href": "slides.html#from-published-data-to-options",
     "title": "Brighton & Hove secondary schools",
-    "section": "From published data to options",
-    "text": "From published data to options\n\n\n\n\n\nflowchart LR\n  d1[\"&lt;b&gt;Children&lt;/b&gt;&lt;br/&gt;census, postcodes,&lt;br/&gt;council projection\"]\n  d2[\"&lt;b&gt;Journeys&lt;/b&gt;&lt;br/&gt;walk and bus,&lt;br/&gt;routed\"]\n  d3[\"&lt;b&gt;What families ask for&lt;/b&gt;&lt;br/&gt;factsheets, catchment&lt;br/&gt;preference table\"]\n  d4[\"&lt;b&gt;Places and rules&lt;/b&gt;&lt;br/&gt;admission numbers,&lt;br/&gt;council priorities\"]\n  m[\"&lt;b&gt;Demand&lt;/b&gt;&lt;br/&gt;children shared by distance,&lt;br/&gt;attractiveness, catchment,&lt;br/&gt;competition&lt;br/&gt;⚙ year · map · site · appeal\"]\n  c{\"&lt;b&gt;Full?&lt;/b&gt;&lt;br/&gt;⚙ places\"}\n  p[\"&lt;b&gt;Priorities&lt;/b&gt; decide&lt;br/&gt;who is admitted&lt;br/&gt;⚙ rules\"]\n  r[\"&lt;b&gt;Refused&lt;/b&gt; re-offered:&lt;br/&gt;partner school,&lt;br/&gt;then 2nd preferences\"]\n  f[\"&lt;b&gt;Intakes&lt;/b&gt; →&lt;br/&gt;journeys&lt;br/&gt;disadvantaged mix&lt;br/&gt;budgets\"]\n  s[\"&lt;b&gt;29 options&lt;br/&gt;× 3 years&lt;/b&gt;&lt;br/&gt;and the&lt;br/&gt;simulator\"]\n  d1 & d2 & d3 --&gt; m --&gt; c\n  d4 --&gt; c\n  c -- yes --&gt; p --&gt; r --&gt; c\n  c -- no --&gt; f --&gt; s\n  classDef data fill:#f3f5f8,stroke:#9aa7b4,color:#1f3b57;\n  classDef ctl fill:#fdecd9,stroke:#d95f02,stroke-width:2px,color:#3d1c00;\n  classDef run fill:#eef4fb,stroke:#1f3b57,color:#102a43;\n  classDef out fill:#edf6ef,stroke:#2b7a4b,color:#102a43;\n  class d1,d2,d3,d4 data;\n  class m,c,p ctl;\n  class r run;\n  class f,s out;\n\n\n\n\n\n\nOrange steps are the ones the simulator lets you change (⚙). Moving any control re-runs everything from the start — about a twentieth of a second. Every step, opened up."
+    "section": "2.3 From published data to options",
+    "text": "2.3 From published data to options\n\n\n\n\n\nflowchart LR\n  d1[\"&lt;b&gt;Children&lt;/b&gt;&lt;br/&gt;census, postcodes,&lt;br/&gt;council projection\"]\n  d2[\"&lt;b&gt;Journeys&lt;/b&gt;&lt;br/&gt;walk and bus,&lt;br/&gt;routed\"]\n  d3[\"&lt;b&gt;What families ask for&lt;/b&gt;&lt;br/&gt;factsheets, catchment&lt;br/&gt;preference table\"]\n  d4[\"&lt;b&gt;Places and rules&lt;/b&gt;&lt;br/&gt;admission numbers,&lt;br/&gt;council priorities\"]\n  m[\"&lt;b&gt;Demand&lt;/b&gt;&lt;br/&gt;children shared by distance,&lt;br/&gt;attractiveness, catchment,&lt;br/&gt;competition&lt;br/&gt;⚙ year · map · site · appeal\"]\n  c{\"&lt;b&gt;Full?&lt;/b&gt;&lt;br/&gt;⚙ places\"}\n  p[\"&lt;b&gt;Priorities&lt;/b&gt; decide&lt;br/&gt;who is admitted&lt;br/&gt;⚙ rules\"]\n  r[\"&lt;b&gt;Refused&lt;/b&gt; re-offered:&lt;br/&gt;partner school,&lt;br/&gt;then 2nd preferences\"]\n  f[\"&lt;b&gt;Intakes&lt;/b&gt; →&lt;br/&gt;journeys&lt;br/&gt;disadvantaged mix&lt;br/&gt;budgets\"]\n  s[\"&lt;b&gt;29 options&lt;br/&gt;× 3 years&lt;/b&gt;&lt;br/&gt;and the&lt;br/&gt;simulator\"]\n  d1 & d2 & d3 --&gt; m --&gt; c\n  d4 --&gt; c\n  c -- yes --&gt; p --&gt; r --&gt; c\n  c -- no --&gt; f --&gt; s\n  classDef data fill:#f3f5f8,stroke:#9aa7b4,color:#1f3b57;\n  classDef ctl fill:#fdecd9,stroke:#d95f02,stroke-width:2px,color:#3d1c00;\n  classDef run fill:#eef4fb,stroke:#1f3b57,color:#102a43;\n  classDef out fill:#edf6ef,stroke:#2b7a4b,color:#102a43;\n  class d1,d2,d3,d4 data;\n  class m,c,p ctl;\n  class r run;\n  class f,s out;\n\n\n\n\n\n\nOrange steps are the ones the simulator lets you change (⚙). Moving any control re-runs everything from the start — about a twentieth of a second. Every step, opened up."
   },
   {
     "objectID": "slides.html#a-spatial-interaction-model",
     "href": "slides.html#a-spatial-interaction-model",
     "title": "Brighton & Hove secondary schools",
-    "section": "A spatial interaction model",
-    "text": "A spatial interaction model\n\n\n\\[T_{ij} = A_i\\, O_i\\, W_j\\, c_{ij}^{-\\beta}\\, e^{\\gamma_h\\, \\text{in catchment}}\\, C_j^{\\delta}\\]\n\n\\(T_{ij}\\) — children from neighbourhood \\(i\\) choosing school \\(j\\)\n\\(O_i\\) — children living in \\(i\\)\n\\(W_j\\) — how attractive school \\(j\\) is\n\\(c_{ij}\\) — walk-and-bus minutes; \\(\\beta\\) how fast demand falls with them\n\\(\\gamma_h\\) — how strongly each catchment follows its map\n\\(C_j\\) — rival schools nearby\n\\(A_i\\) — makes every neighbourhood place all its children\n\n\nFour neighbourhoods and four schools, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNeighbourhood \\(i\\)\nStringer\nVarndean\nLonghill\nC. Newman\n\\(A_i\\)\n\\(O_i\\)\n\n\n\n\nE01016901Varndean–Dorothy Stringer catchment\n7.6 (11.4)\n20.7 (16.8)\n0.0 (0.0)\n0.8 (0.6)\n2.6\n29.8\n\n\nE01016880Hove Park–Blatchington Mill catchment\n0.2 (0.2)\n0.3 (0.1)\n0.0 (0.0)\n2.0 (1.6)\n7.4\n27.1\n\n\nE01016979Hove Park–Blatchington Mill catchment\n0.4 (0.3)\n0.5 (0.1)\n0.0 (0.0)\n4.5 (3.7)\n11.8\n25.5\n\n\nE01016997Hove Park–Blatchington Mill catchment\n0.4 (0.4)\n0.9 (0.2)\n0.0 (0.0)\n4.3 (3.5)\n18.6\n24.3\n\n\n\\(W_j\\)\n0.55\n1.03\n0.10\n3.27\n\n\n\n\n\n\n\n\nEach cell is \\(T_{ij}\\): children wanting that school, with the number offered once the admission ceiling applies in brackets. Six other destinations sit off the right-hand side, so the rows do not sum to \\(O_i\\). The worked matrix in the model guide."
+    "section": "2.4 A spatial interaction model",
+    "text": "2.4 A spatial interaction model\n\n\n\\[T_{ij} = A_i\\, O_i\\, W_j\\, c_{ij}^{-\\beta}\\, e^{\\gamma_h\\, \\text{in catchment}}\\, C_j^{\\delta}\\]\n\n\\(T_{ij}\\) — children from neighbourhood \\(i\\) choosing school \\(j\\)\n\\(O_i\\) — children living in \\(i\\)\n\\(W_j\\) — how attractive school \\(j\\) is\n\\(c_{ij}\\) — walk-and-bus minutes; \\(\\beta\\) how fast demand falls with them\n\\(\\gamma_h\\) — how strongly each catchment follows its map\n\\(C_j\\) — rival schools nearby\n\\(A_i\\) — makes every neighbourhood place all its children\n\n\nFour neighbourhoods and four schools, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNeighbourhood \\(i\\)\nStringer\nVarndean\nLonghill\nC. Newman\n\\(A_i\\)\n\\(O_i\\)\n\n\n\n\nE01016901Varndean–Dorothy Stringer catchment\n7.6 (11.4)\n20.7 (16.8)\n0.0 (0.0)\n0.8 (0.6)\n2.6\n29.8\n\n\nE01016880Hove Park–Blatchington Mill catchment\n0.2 (0.2)\n0.3 (0.1)\n0.0 (0.0)\n2.0 (1.6)\n7.4\n27.1\n\n\nE01016979Hove Park–Blatchington Mill catchment\n0.4 (0.3)\n0.5 (0.1)\n0.0 (0.0)\n4.5 (3.7)\n11.8\n25.5\n\n\nE01016997Hove Park–Blatchington Mill catchment\n0.4 (0.4)\n0.9 (0.2)\n0.0 (0.0)\n4.3 (3.5)\n18.6\n24.3\n\n\n\\(W_j\\)\n0.55\n1.03\n0.10\n3.27\n\n\n\n\n\n\n\n\nEach cell is \\(T_{ij}\\): children wanting that school, with the number offered once the admission ceiling applies in brackets. Six other destinations sit off the right-hand side, so the rows do not sum to \\(O_i\\). The worked matrix in the model guide."
   },
   {
     "objectID": "slides.html#the-map-alone-every-school-equally-attractive",
     "href": "slides.html#the-map-alone-every-school-equally-attractive",
     "title": "Brighton & Hove secondary schools",
-    "section": "The map alone: every school equally attractive",
-    "text": "The map alone: every school equally attractive\n\n\nFigure 6"
+    "section": "2.5 The map alone: every school equally attractive",
+    "text": "2.5 The map alone: every school equally attractive\n\n\n\n\n\n\n\n\nFigure 6"
   },
   {
     "objectID": "slides.html#adding-one-thing-at-a-time",
     "href": "slides.html#adding-one-thing-at-a-time",
     "title": "Brighton & Hove secondary schools",
-    "section": "Adding one thing at a time",
-    "text": "Adding one thing at a time\n\n\nFigure 7"
+    "section": "2.6 Adding one thing at a time",
+    "text": "2.6 Adding one thing at a time\n\n\n\n\n\n\n\n\nFigure 7"
   },
   {
     "objectID": "slides.html#some-schools-have-company-longhill-has-none",
     "href": "slides.html#some-schools-have-company-longhill-has-none",
     "title": "Brighton & Hove secondary schools",
-    "section": "Some schools have company; Longhill has none",
-    "text": "Some schools have company; Longhill has none\n\n\nFigure 8"
+    "section": "2.7 Some schools have company; Longhill has none",
+    "text": "2.7 Some schools have company; Longhill has none\n\n\n\n\n\n\n\n\nFigure 8"
   },
   {
     "objectID": "slides.html#what-each-neighbourhood-has-within-reach",
     "href": "slides.html#what-each-neighbourhood-has-within-reach",
     "title": "Brighton & Hove secondary schools",
-    "section": "What each neighbourhood has within reach",
-    "text": "What each neighbourhood has within reach\n\n\nFigure 9"
+    "section": "2.8 What each neighbourhood has within reach",
+    "text": "2.8 What each neighbourhood has within reach\n\n\n\n\n\n\n\n\nFigure 9"
   },
   {
     "objectID": "slides.html#longhills-modelled-catchment-as-the-model-gets-more-realistic",
     "href": "slides.html#longhills-modelled-catchment-as-the-model-gets-more-realistic",
     "title": "Brighton & Hove secondary schools",
-    "section": "Longhill’s modelled catchment, as the model gets more realistic",
-    "text": "Longhill’s modelled catchment, as the model gets more realistic\n\n\nFigure 10"
+    "section": "2.9 Longhill’s modelled catchment, as the model gets more realistic",
+    "text": "2.9 Longhill’s modelled catchment, as the model gets more realistic\n\n\n\n\n\n\n\n\nFigure 10"
   },
   {
     "objectID": "slides.html#when-a-school-is-full",
     "href": "slides.html#when-a-school-is-full",
     "title": "Brighton & Hove secondary schools",
-    "section": "When a school is full",
-    "text": "When a school is full\n\n\nFigure 11"
+    "section": "2.10 When a school is full",
+    "text": "2.10 When a school is full\n\n\n\n\n\n\n\n\nFigure 11"
   },
   {
     "objectID": "slides.html#where-the-refused-children-go",
     "href": "slides.html#where-the-refused-children-go",
     "title": "Brighton & Hove secondary schools",
-    "section": "Where the refused children go",
-    "text": "Where the refused children go\n\n\nFigure 12"
+    "section": "2.11 Where the refused children go",
+    "text": "2.11 Where the refused children go\n\n\n\n\n\n\n\n\nFigure 12"
   },
   {
     "objectID": "slides.html#faith-schools-draw-from-the-whole-city",
     "href": "slides.html#faith-schools-draw-from-the-whole-city",
     "title": "Brighton & Hove secondary schools",
-    "section": "Faith schools draw from the whole city",
-    "text": "Faith schools draw from the whole city\n\n\nFigure 13"
+    "section": "2.12 Faith schools draw from the whole city",
+    "text": "2.12 Faith schools draw from the whole city\n\n\n\n\n\n\n\n\nFigure 13"
   },
   {
     "objectID": "slides.html#it-reproduces-the-2026-offers-which-it-was-not-fitted-to",
     "href": "slides.html#it-reproduces-the-2026-offers-which-it-was-not-fitted-to",
     "title": "Brighton & Hove secondary schools",
-    "section": "It reproduces the 2026 offers, which it was not fitted to",
-    "text": "It reproduces the 2026 offers, which it was not fitted to\n\n\nFigure 14"
+    "section": "3.1 It reproduces the 2026 offers, which it was not fitted to",
+    "text": "3.1 It reproduces the 2026 offers, which it was not fitted to\n\n\n\n\n\n\n\n\nFigure 14"
   },
   {
     "objectID": "slides.html#it-reproduces-where-each-catchments-families-want-to-go",
     "href": "slides.html#it-reproduces-where-each-catchments-families-want-to-go",
     "title": "Brighton & Hove secondary schools",
-    "section": "It reproduces where each catchment’s families want to go",
-    "text": "It reproduces where each catchment’s families want to go\n\n\nFigure 15"
+    "section": "3.2 It reproduces where each catchment’s families want to go",
+    "text": "3.2 It reproduces where each catchment’s families want to go\n\n\n\n\n\n\n\n\nFigure 15"
   },
   {
     "objectID": "slides.html#it-reproduces-who-the-council-admitted-and-why",
     "href": "slides.html#it-reproduces-who-the-council-admitted-and-why",
     "title": "Brighton & Hove secondary schools",
-    "section": "It reproduces who the council admitted, and why",
-    "text": "It reproduces who the council admitted, and why\n\n\nFigure 16"
+    "section": "3.3 It reproduces who the council admitted, and why",
+    "text": "3.3 It reproduces who the council admitted, and why\n\n\n\n\n\n\n\n\nFigure 16"
   },
   {
     "objectID": "slides.html#counting-disadvantage-by-neighbourhood-got-the-schools-in-the-wrong-order",
     "href": "slides.html#counting-disadvantage-by-neighbourhood-got-the-schools-in-the-wrong-order",
     "title": "Brighton & Hove secondary schools",
-    "section": "Counting disadvantage by neighbourhood got the schools in the wrong order",
-    "text": "Counting disadvantage by neighbourhood got the schools in the wrong order\n\n\nFigure 17"
+    "section": "3.4 Counting disadvantage by neighbourhood got the schools in the wrong order",
+    "text": "3.4 Counting disadvantage by neighbourhood got the schools in the wrong order\n\n\n\n\n\n\n\n\nFigure 17"
   },
   {
     "objectID": "slides.html#the-same-system-year-by-year",
     "href": "slides.html#the-same-system-year-by-year",
     "title": "Brighton & Hove secondary schools",
-    "section": "The same system, year by year",
-    "text": "The same system, year by year\n\n\nFigure 18"
+    "section": "4.1 The same system, year by year",
+    "text": "4.1 The same system, year by year\n\n\n\n\n\n\n\n\nFigure 18"
   },
   {
     "objectID": "slides.html#the-same-lever-works-in-one-year-and-not-the-next",
     "href": "slides.html#the-same-lever-works-in-one-year-and-not-the-next",
     "title": "Brighton & Hove secondary schools",
-    "section": "The same lever works in one year and not the next",
-    "text": "The same lever works in one year and not the next\n\n\nFigure 19"
+    "section": "4.2 The same lever works in one year and not the next",
+    "text": "4.2 The same lever works in one year and not the next\n\n\n\n\n\n\n\n\nFigure 19"
   },
   {
     "objectID": "slides.html#what-the-falling-cohort-does-to-budgets",
     "href": "slides.html#what-the-falling-cohort-does-to-budgets",
     "title": "Brighton & Hove secondary schools",
-    "section": "What the falling cohort does to budgets",
-    "text": "What the falling cohort does to budgets\n\n\nFigure 20"
+    "section": "4.3 What the falling cohort does to budgets",
+    "text": "4.3 What the falling cohort does to budgets\n\n\n\n\n\n\n\n\nFigure 20"
   },
   {
     "objectID": "slides.html#pull-one-lever-and-the-effect-turns-up-somewhere-else",
     "href": "slides.html#pull-one-lever-and-the-effect-turns-up-somewhere-else",
     "title": "Brighton & Hove secondary schools",
-    "section": "Pull one lever, and the effect turns up somewhere else",
-    "text": "Pull one lever, and the effect turns up somewhere else\n\n\nFigure 21"
+    "section": "5.1 Pull one lever, and the effect turns up somewhere else",
+    "text": "5.1 Pull one lever, and the effect turns up somewhere else\n\n\n\n\n\n\n\n\nFigure 21"
   },
   {
     "objectID": "slides.html#open-admissions-barely-changes-segregation",
     "href": "slides.html#open-admissions-barely-changes-segregation",
     "title": "Brighton & Hove secondary schools",
-    "section": "Open admissions barely changes segregation",
-    "text": "Open admissions barely changes segregation\n\n\nFigure 22"
+    "section": "5.2 Open admissions barely changes segregation",
+    "text": "5.2 Open admissions barely changes segregation\n\n\n\n\n\n\n\n\nFigure 22"
   },
   {
     "objectID": "slides.html#measuring-disadvantage-better-changed-one-answer",
     "href": "slides.html#measuring-disadvantage-better-changed-one-answer",
     "title": "Brighton & Hove secondary schools",
-    "section": "Measuring disadvantage better changed one answer",
-    "text": "Measuring disadvantage better changed one answer\n\n\nFigure 23"
+    "section": "5.3 Measuring disadvantage better changed one answer",
+    "text": "5.3 Measuring disadvantage better changed one answer\n\n\n\n\n\n\n\n\nFigure 23"
   },
   {
     "objectID": "slides.html#how-to-read-an-option",
     "href": "slides.html#how-to-read-an-option",
     "title": "Brighton & Hove secondary schools",
-    "section": "How to read an option",
-    "text": "How to read an option\n\n\nCompare in the same year. The cohort falls by a fifth by 2035. Read an option against doing nothing in that year.\nA cap that is never reached does nothing. Cutting Longhill to 150 changes only the count of empty places.\n\nSmall segregation differences are not findings. Anything under about 0.01 is within what re-measuring moved it.\nSome results lean on held assumptions. Journeys are measured directly; segregation after a move assumes a school keeps its draw on disadvantaged families at a new site.\n\n29 options, each run for 2026, 2030 and 2035 on every measure at once. How they were chosen, and seven rules for reading them."
+    "section": "6.1 How to read an option",
+    "text": "6.1 How to read an option\n\n\nCompare in the same year. The cohort falls by a fifth by 2035. Read an option against doing nothing in that year.\nA cap that is never reached does nothing. Cutting Longhill to 150 changes only the count of empty places.\n\nSmall segregation differences are not findings. Anything under about 0.01 is within what re-measuring moved it.\nSome results lean on held assumptions. Journeys are measured directly; segregation after a move assumes a school keeps its draw on disadvantaged families at a new site.\n\n\n29 options, each run for 2026, 2030 and 2035 on every measure at once. How they were chosen, and seven rules for reading them."
   },
   {
     "objectID": "slides.html#eight-options-four-priorities",
     "href": "slides.html#eight-options-four-priorities",
     "title": "Brighton & Hove secondary schools",
-    "section": "Eight options, four priorities",
-    "text": "Eight options, four priorities\n\n\nFigure 24\n“Package without a move”: Whitehawk back, Longhill 150, central trims, no priority 6, Cardinal Newman 300, Brighton Aldridge 150. “Elm Grove package”: the move, with Cardinal Newman 300, King’s 150, Brighton Aldridge 150."
+    "section": "6.2 Eight options, four priorities",
+    "text": "6.2 Eight options, four priorities\n\n\n\n\n\n\n\n\nFigure 24\n\n\n\n\n\n“Package without a move”: Whitehawk back, Longhill 150, central trims, no priority 6, Cardinal Newman 300, Brighton Aldridge 150. “Elm Grove package”: the move, with Cardinal Newman 300, King’s 150, Brighton Aldridge 150."
   },
   {
     "objectID": "slides.html#only-a-nearer-school-closes-the-access-gap",
     "href": "slides.html#only-a-nearer-school-closes-the-access-gap",
     "title": "Brighton & Hove secondary schools",
-    "section": "Only a nearer school closes the access gap",
-    "text": "Only a nearer school closes the access gap\n\n\nFigure 25"
+    "section": "6.3 Only a nearer school closes the access gap",
+    "text": "6.3 Only a nearer school closes the access gap\n\n\n\n\n\n\n\n\nFigure 25"
   },
   {
     "objectID": "slides.html#access-or-mixing-no-option-does-both",
     "href": "slides.html#access-or-mixing-no-option-does-both",
     "title": "Brighton & Hove secondary schools",
-    "section": "Access or mixing? No option does both",
-    "text": "Access or mixing? No option does both\n\n\nFigure 26\nThe evidence leans towards access. A more mixed intake is a weak lever on results, and for disadvantaged pupils the national evidence runs the other way: they do slightly better where they are concentrated in a school organised for them, as at Brighton Aldridge. The higher index counts against an option under the council’s aim, not on the evidence about results. Whether shorter journeys raise attendance is what the council’s own records could settle."
+    "section": "6.4 Access or mixing? No option does both",
+    "text": "6.4 Access or mixing? No option does both\n\n\n\n\n\n\n\n\nFigure 26\n\n\n\n\n\nThe evidence leans towards access. A more mixed intake is a weak lever on results, and for disadvantaged pupils the national evidence runs the other way: they do slightly better where they are concentrated in a school organised for them, as at Brighton Aldridge. The higher index counts against an option under the council’s aim, not on the evidence about results. Whether shorter journeys raise attendance is what the council’s own records could settle."
   },
   {
     "objectID": "slides.html#the-option-that-does-not-trade-off-change-the-number-families-read",
     "href": "slides.html#the-option-that-does-not-trade-off-change-the-number-families-read",
     "title": "Brighton & Hove secondary schools",
-    "section": "The option that does not trade off: change the number families read",
-    "text": "The option that does not trade off: change the number families read\n\n\nFigure 27\nAttractiveness rebuilt from the four-year value added measure, at the response families currently show to Attainment 8 (§5.9 of the strategic view)."
+    "section": "6.5 The option that does not trade off: change the number families read",
+    "text": "6.5 The option that does not trade off: change the number families read\n\n\n\n\n\n\n\n\nFigure 27\n\n\n\n\n\nAttractiveness rebuilt from the four-year value added measure, at the response families currently show to Attainment 8 (§5.9 of the strategic view)."
   },
   {
     "objectID": "slides.html#what-that-is-worth-and-what-it-is-not",
     "href": "slides.html#what-that-is-worth-and-what-it-is-not",
     "title": "Brighton & Hove secondary schools",
-    "section": "What that is worth, and what it is not",
-    "text": "What that is worth, and what it is not\n\n\n\nBrighton Aldridge goes from 90 children to 174 on 180 places — half empty to nearly full.\n93% of the city’s empty Year 7 places sit in three schools today; 75% if families read value added. A surplus across ten schools is a budgeting problem; a surplus in three is a viability problem.\nDeprived children’s extra travel falls from 3.5 to 2.6 minutes each way.\nCost: nothing. Consultation: none. The council writes the guide.\n\n\n\nIt creates no places and removes none — 299 stay empty either way. What changes is which schools are empty.\nSegregation rises slightly, 0.116 to 0.128: the schools that fill are the more disadvantaged ones.\nBy 2030 the unevenness moves rather than shrinks — out of Brighton Aldridge and Longhill, into Cardinal Newman and Patcham.\nIt assumes families would follow a contextualised measure as closely as they follow the headline one. That is a claim about publicity, not a fitted number, and a single school’s value added is noisy."
+    "section": "6.6 What that is worth, and what it is not",
+    "text": "6.6 What that is worth, and what it is not\n\n\n\nBrighton Aldridge goes from 90 children to 174 on 180 places — half empty to nearly full.\n93% of the city’s empty Year 7 places sit in three schools today; 75% if families read value added. A surplus across ten schools is a budgeting problem; a surplus in three is a viability problem.\nDeprived children’s extra travel falls from 3.5 to 2.6 minutes each way.\nCost: nothing. Consultation: none. The council writes the guide.\n\n\n\nIt creates no places and removes none — 299 stay empty either way. What changes is which schools are empty.\nSegregation rises slightly, 0.116 to 0.128: the schools that fill are the more disadvantaged ones.\nBy 2030 the unevenness moves rather than shrinks — out of Brighton Aldridge and Longhill, into Cardinal Newman and Patcham.\nIt assumes families would follow a contextualised measure as closely as they follow the headline one. That is a claim about publicity, not a fitted number, and a single school’s value added is noisy."
   },
   {
     "objectID": "slides.html#a-smaller-longhill-at-the-top-of-elm-grove",
     "href": "slides.html#a-smaller-longhill-at-the-top-of-elm-grove",
     "title": "Brighton & Hove secondary schools",
-    "section": "A smaller Longhill at the top of Elm Grove",
-    "text": "A smaller Longhill at the top of Elm Grove\n\n\n\n\nTable 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOption\nLonghill intake, 2026 → 2030\nDeprived children’s extra journey\nWhitehawk’s disadvantaged children travel\nSegregation index\nLonghill’s annual position\n\n\n\n\nToday\n89 → 70\n3.9 min\n57 min\n0.111\n−£0.9m\n\n\nElm Grove, 150 places, map redrawn\n106 → 86\n0.4 min\n23 min\n0.151\n−£0.7m\n\n\nElm Grove package\n114 → 90\n0.4 min\n22 min\n0.146\n−£0.7m\n\n\n\n\n\n\n\n\n\n\nWhat it gains\n\nThe biggest cut in deprived children’s journeys of any option.\n4 of the 6 Whitehawk neighbourhoods back in Longhill’s catchment, as part of a redesign rather than a reversal.\nMore children for Longhill.\n\n\nWhat it costs\n\nA site, not costed here. Longhill still does not break even.\nAbout 337 children a year in neighbourhoods that change catchment; longer journeys for Rottingdean, Saltdean and Woodingdean.\nIntakes more concentrated: a cost under the council’s aim, not a measured cost to disadvantaged pupils’ results. The figure also assumes families follow a new map as closely as today’s."
+    "section": "7.1 A smaller Longhill at the top of Elm Grove",
+    "text": "7.1 A smaller Longhill at the top of Elm Grove\n\n\n\n\nTable 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOption\nLonghill intake, 2026 → 2030\nDeprived children’s extra journey\nWhitehawk’s disadvantaged children travel\nSegregation index\nLonghill’s annual position\n\n\n\n\nToday\n89 → 70\n3.9 min\n57 min\n0.111\n−£0.9m\n\n\nElm Grove, 150 places, map redrawn\n106 → 86\n0.4 min\n23 min\n0.151\n−£0.7m\n\n\nElm Grove package\n114 → 90\n0.4 min\n22 min\n0.146\n−£0.7m\n\n\n\n\n\n\n\n\n\n\nWhat it gains\n\nThe biggest cut in deprived children’s journeys of any option.\n4 of the 6 Whitehawk neighbourhoods back in Longhill’s catchment, as part of a redesign rather than a reversal.\nMore children for Longhill.\n\n\nWhat it costs\n\nA site, not costed here. Longhill still does not break even.\nAbout 337 children a year in neighbourhoods that change catchment; longer journeys for Rottingdean, Saltdean and Woodingdean.\nIntakes more concentrated: a cost under the council’s aim, not a measured cost to disadvantaged pupils’ results. The figure also assumes families follow a new map as closely as today’s."
   },
   {
     "objectID": "slides.html#what-to-do",
     "href": "slides.html#what-to-do",
     "title": "Brighton & Hove secondary schools",
-    "section": "What to do",
-    "text": "What to do\n\nLead with a smaller Longhill at the top of Elm Grove, with catchments redrawn round it — and test it properly, costs stated.\nIf the site cannot be had, return Whitehawk to Longhill’s catchment on its own.\nSet Longhill at 150 on either site, and budget for the children it will get, not for 150.\nAsk Cardinal Newman (300), King’s (150) and Brighton Aldridge (150) to take fewer, and every school to share the fall in proportion by 2030.\nTrim Stringer, Varndean and Blatchington Mill only if Longhill stays at Ovingdean and only with a catchment redraw.\nPublish where priority 6’s places went.\nAsk the inequalities review to settle the measure — journeys or mixing — and whether journey length affects attendance, weighing the evidence that disadvantaged pupils do no worse where they are concentrated and well served."
+    "section": "8.1 What to do",
+    "text": "8.1 What to do\n\nLead with a smaller Longhill at the top of Elm Grove, with catchments redrawn round it — and test it properly, costs stated.\nIf the site cannot be had, return Whitehawk to Longhill’s catchment on its own.\nSet Longhill at 150 on either site, and budget for the children it will get, not for 150.\nAsk Cardinal Newman (300), King’s (150) and Brighton Aldridge (150) to take fewer, and every school to share the fall in proportion by 2030.\nTrim Stringer, Varndean and Blatchington Mill only if Longhill stays at Ovingdean and only with a catchment redraw.\nPublish where priority 6’s places went.\nAsk the inequalities review to settle the measure — journeys or mixing — and whether journey length affects attendance, weighing the evidence that disadvantaged pupils do no worse where they are concentrated and well served."
   },
   {
     "objectID": "slides.html#next-steps",
     "href": "slides.html#next-steps",
     "title": "Brighton & Hove secondary schools",
-    "section": "Next steps",
-    "text": "Next steps\n\nCost the Elm Grove site, and re-run the move on the council’s own records before deciding.\nDraw the Elm Grove catchment with Rottingdean, Saltdean and Woodingdean in the room, before rather than after.\nCheck the disadvantaged-intake calibration against a second year of Year 7 offers.\nRelease ten small tables the council already holds — applicants’ home areas, full preferences, allocations, the criterion each place was given under, offers to children outside the city, and the catchment preference table for each year — which would turn most of the ranges here into estimates.\nLink journeys to attendance in the council’s records, for the inequalities review."
+    "section": "8.2 Next steps",
+    "text": "8.2 Next steps\n\nCost the Elm Grove site, and re-run the move on the council’s own records before deciding.\nDraw the Elm Grove catchment with Rottingdean, Saltdean and Woodingdean in the room, before rather than after.\nCheck the disadvantaged-intake calibration against a second year of Year 7 offers.\nRelease ten small tables the council already holds — applicants’ home areas, full preferences, allocations, the criterion each place was given under, offers to children outside the city, and the catchment preference table for each year — which would turn most of the ranges here into estimates.\nLink journeys to attendance in the council’s records, for the inequalities review."
   },
   {
     "objectID": "slides.html#what-this-rests-on",
     "href": "slides.html#what-this-rests-on",
     "title": "Brighton & Hove secondary schools",
-    "section": "What this rests on",
-    "text": "What this rests on\n\nA model calibrated to published catchment totals, not individual applications.\nCatchment attachment carried to redrawn maps at the strength families follow the maps they have — the assumption every redraw result depends on.\nFinances as a five-year steady state; site and capital costs not included.\nThe academies and faith schools modelled as responding to demand, not setting their own numbers.\nThe direction of each finding is more reliable than its size.\n\nFull document · The model, stage by stage · Simulator · Code and data"
+    "section": "8.3 What this rests on",
+    "text": "8.3 What this rests on\n\nA model calibrated to published catchment totals, not individual applications.\nCatchment attachment carried to redrawn maps at the strength families follow the maps they have — the assumption every redraw result depends on.\nFinances as a five-year steady state; site and capital costs not included.\nThe academies and faith schools modelled as responding to demand, not setting their own numbers.\nThe direction of each finding is more reliable than its size.\n\nFull document · The model, stage by stage · Simulator · Code and data"
   },
   {
     "objectID": "primary.html",
@@ -1593,7 +1593,7 @@
     "href": "primary.html#sec-radius",
     "title": "Primary school demand: a first model",
     "section": "4.1 An independent check: the furthest child offered a place",
-    "text": "4.1 An independent check: the furthest child offered a place\nCommunity primaries ration places by distance: after looked-after children, exceptional need and siblings, places go to the children who live nearest. For each oversubscribed one, the council publishes how far away the last child offered a place lives. A model with the right decay should place applicants so that the places run out at about that distance. A model whose decay is too weak spreads applicants across the city, so the places run out further away; too strong, and they run out too close.\nFor 46 school-years from 2022 to 2026, the model’s applicants (all preferences, scaled to the published number considered under the distance rule) were ranked by straight-line distance, the council’s measure, and the predicted radius read off where they reach the places offered under that rule.\n\n\nShow code\nM$radius_fit |&gt;\n  tidyr::pivot_longer(c(median_ratio, rmse_log)) |&gt;\n  mutate(name = recode(name, median_ratio = \"Typical ratio, predicted to published\",\n                       rmse_log = \"Typical error (log scale)\")) |&gt;\n  ggplot(aes(beta, value)) +\n  geom_hline(data = tibble(name = \"Typical ratio, predicted to published\", y = 1),\n             aes(yintercept = y), colour = \"grey60\", linetype = \"31\") +\n  geom_line(colour = PRI, linewidth = 0.9) + geom_point(colour = PRI, size = 2) +\n  facet_wrap(~ name, scales = \"free_y\") +\n  labs(x = \"Distance decay β (per walking minute)\", y = NULL) + theme_bh()\n\n\n\n\n\n\n\n\nFigure 3: How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better).\n\n\n\n\n\nThe published distances fit best at a decay of about 0.02 per minute, where the typical predicted radius is 97% of the published one. At the all-preferences estimate of 0.04, the model predicts radii about two-thirds of what the council reports (65%): families are travelling further than that decay allows. So this check sides with the weaker of the two dips, and puts primary decay close to the secondary one, not twice it.\nThe check is rough. It ignores children offered a higher preference elsewhere, who drop out of a school’s queue; applicants from outside the city; and the difference between straight-line and walking distance. But it uses information the school totals do not have, which is why it is worth more than its size suggests."
+    "text": "4.1 An independent check: the furthest child offered a place\nCommunity primaries ration places by distance: after looked-after children, exceptional need and siblings, places go to the children who live nearest. For each oversubscribed one, the council publishes how far away the last child offered a place lives. A model with the right decay should place applicants so that the places run out at about that distance. A model whose decay is too weak spreads applicants across the city, so the places run out further away; too strong, and they run out too close.\nFor 116 school-years from 2016 to 2026, the model’s applicants (all preferences, scaled to the published number considered under the distance rule) were ranked by straight-line distance, the council’s measure, and the predicted radius read off where they reach the places offered under that rule.\n\n\nShow code\nM$radius_fit |&gt;\n  tidyr::pivot_longer(c(median_ratio, rmse_log)) |&gt;\n  mutate(name = recode(name, median_ratio = \"Typical ratio, predicted to published\",\n                       rmse_log = \"Typical error (log scale)\")) |&gt;\n  ggplot(aes(beta, value)) +\n  geom_hline(data = tibble(name = \"Typical ratio, predicted to published\", y = 1),\n             aes(yintercept = y), colour = \"grey60\", linetype = \"31\") +\n  geom_line(colour = PRI, linewidth = 0.9) + geom_point(colour = PRI, size = 2) +\n  facet_wrap(~ name, scales = \"free_y\") +\n  labs(x = \"Distance decay β (per walking minute)\", y = NULL) + theme_bh()\n\n\n\n\n\n\n\n\nFigure 3: How well each decay reproduces the furthest distance offered, across the oversubscribed community primary school-years, 2016 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better).\n\n\n\n\n\nThe published distances fit best at a decay of about 0.02 per minute, where the typical predicted radius is 107% of the published one. At the all-preferences estimate of 0.04, the model predicts radii about two-thirds of what the council reports (81%): families are travelling further than that decay allows. So this check sides with the weaker of the two dips, and puts primary decay close to the secondary one, not twice it.\nThe check is rough. It ignores children offered a higher preference elsewhere, who drop out of a school’s queue; applicants from outside the city; and the difference between straight-line and walking distance. But it uses information the school totals do not have, which is why it is worth more than its size suggests."
   },
   {
     "objectID": "primary.html#how-well-the-totals-fit",
@@ -1607,6 +1607,41 @@
     "href": "primary.html#sec-joint",
     "title": "Primary school demand: a first model",
     "section": "4.2 Second iteration: both kinds of evidence together",
-    "text": "4.2 Second iteration: both kinds of evidence together\nThe second iteration puts the two on one scale and fits the decay to both. Over the same grid of decays, with the rest of the model refitted at each value:\n\ntotals is the Poisson deviance of the all-preferences fit, divided by its Pearson dispersion (9.73), so that it behaves like a chi-squared;\ndistances is the sum of squared log errors in the furthest distance offered, divided by their variance at their own best decay;\ntogether is the sum.\n\nEach is measured from its own minimum, and a 95% interval is every decay within 3.84 of it, interpolated between grid points 0.005 apart, so the ends are approximate to about that.\n\\[D(\\beta) = \\frac{2\\,[\\ell(\\hat\\beta) - \\ell(\\beta)]}{\\hat\\phi} + \\frac{\\sum_k \\left[\\log \\hat r_k(\\beta) - \\log r_k\\right]^2}{\\hat\\sigma^2}\\]\nwhere \\(r_k\\) is the published furthest distance for school-year \\(k\\) and \\(\\hat r_k(\\beta)\\) the model’s.\n\n\nShow code\nbind_rows(\n  M$joint_est |&gt; transmute(Evidence = paste(\"Primary:\", evidence), est, lo, hi),\n  M$fit |&gt; filter(grepl(\"^Secondary, all\", model)) |&gt;\n    transmute(Evidence = model, est = beta, lo = beta - 1.96 * beta_se, hi = beta + 1.96 * beta_se)) |&gt;\n  transmute(Evidence, `Decay β (95% interval)` = sprintf(\"%s (%s to %s)\", f3(est), f3(lo), f3(hi)),\n            `Demand halves every` = sprintf(\"%.0f min\", log(2) / est)) |&gt;\n  knitr::kable(align = \"lrr\")\n\n\n\n\nTable 2: Primary distance decay from each kind of evidence, and from both together, with 95% intervals from the profiles in the figure below. Secondary estimates from the table above, for comparison.\n\n\n\n\n\n\n\n\n\n\n\nEvidence\nDecay β (95% interval)\nDemand halves every\n\n\n\n\nPrimary: School totals (all preferences)\n0.040 (0.010 to 0.050)\n17 min\n\n\nPrimary: Furthest distance offered\n0.020 (0.016 to 0.021)\n35 min\n\n\nPrimary: Both together\n0.015 (0.011 to 0.020)\n46 min\n\n\nSecondary, all preferences\n0.021 (0.016 to 0.025)\n34 min\n\n\nSecondary, all preferences, with catchment\n0.015 (0.008 to 0.022)\n46 min\n\n\n\n\n\n\n\n\n\n\nShow code\nbind_rows(\n  M$joint_est |&gt; transmute(lab = paste(\"Primary:\", evidence), est, lo, hi, phase = \"Primary\"),\n  M$fit |&gt; filter(grepl(\"^Secondary, all\", model)) |&gt;\n    transmute(lab = model, est = beta, lo = beta - 1.96 * beta_se, hi = beta + 1.96 * beta_se,\n              phase = \"Secondary\")) |&gt;\n  mutate(lab = factor(lab, rev(lab))) |&gt;\n  ggplot(aes(est, lab, colour = phase)) +\n  geom_vline(xintercept = 0, colour = \"grey60\") +\n  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2) +\n  geom_point(size = 2.8) +\n  scale_colour_manual(values = c(Primary = PRI, Secondary = SEC), guide = \"none\") +\n  scale_x_continuous(limits = c(0, NA)) +\n  labs(x = \"Distance decay β (per walking minute)\", y = NULL) + theme_bh()\n\n\n\n\n\n\n\n\nFigure 4: The same estimates: distance decay with its 95% interval. Primary in blue, secondary in orange.\n\n\n\n\n\n\n\nShow code\nM$joint |&gt;\n  select(beta, `School totals` = totals, `Furthest distance offered` = distances,\n         `Both together` = combined) |&gt;\n  tidyr::pivot_longer(-beta) |&gt;\n  ggplot(aes(beta, value, colour = name)) +\n  geom_hline(yintercept = 3.84, colour = \"grey60\", linetype = \"31\") +\n  geom_line(linewidth = 0.9) + geom_point(size = 1.6) +\n  scale_colour_manual(values = c(`School totals` = GREY, `Furthest distance offered` = SEC,\n                                 `Both together` = PRI), name = NULL) +\n  coord_cartesian(xlim = c(0, 0.08), ylim = c(0, 120)) +\n  labs(x = \"Distance decay β (per walking minute)\", y = \"Worse than the best (chi-squared scale)\") +\n  theme_bh() + theme(legend.position = \"top\")\n\n\n\n\n\n\n\n\nFigure 5: The three primary profiles, each measured from its own minimum. The dashed line is 3.84, the 95% cut-off.\n\n\n\n\n\n\nThe furthest distances pin the decay down; the totals do not. On their own, the totals allow decays from 0.010 to 0.050, in two separate ranges either side of a hump near 0.02. The distances allow 0.016 to 0.021.\nTogether, primary decay is 0.015 per walking minute (0.011 to 0.020): demand halves about every 46 minutes’ walk.\nThat is the secondary range. The secondary all-preferences estimate is 0.021, or 0.015 with the catchment term. On the evidence published so far, families choosing a primary school do not weigh walking distance more heavily than families choosing a secondary.\n\nThat does not mean distance matters as little to a four-year-old’s family. Secondary pupils travel by bus, so a walking-minute decay for them partly measures how far the bus makes things. The like-for-like statement is narrower: in walking minutes, the fall-off in preferences is about the same.\nWhere the model still misses. At the joint estimate, the model’s radius is too large at small central schools with tight intakes, such as Carlton Hill (predicted nearly twice the published distance in four of its five years), and too small at schools that draw from a wide area, such as Westdene in 2026 and Goldstone. The east of the city is the hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors of about four and two and a half, while provision for Woodingdean was changing (the council added 15 places at Rudyard Kipling for Woodingdean families in 2026). A single decay for the whole city cannot fit both dense centres and the suburbs, which echoes what the secondary model found for Longhill and Portslade."
+    "text": "4.2 Second iteration: both kinds of evidence together\nThe second iteration puts the two on one scale and fits the decay to both. Over the same grid of decays, with the rest of the model refitted at each value:\n\ntotals is the Poisson deviance of the all-preferences fit, divided by its Pearson dispersion (9.73), so that it behaves like a chi-squared;\ndistances is the sum of squared log errors in the furthest distance offered, divided by their variance at their own best decay;\ntogether is the sum.\n\nEach is measured from its own minimum, and a 95% interval is every decay within 3.84 of it, interpolated between grid points 0.0025 apart near the best value, so the ends are approximate to about that.\n\\[D(\\beta) = \\frac{2\\,[\\ell(\\hat\\beta) - \\ell(\\beta)]}{\\hat\\phi} + \\frac{\\sum_k \\left[\\log \\hat r_k(\\beta) - \\log r_k\\right]^2}{\\hat\\sigma^2}\\]\nwhere \\(r_k\\) is the published furthest distance for school-year \\(k\\) and \\(\\hat r_k(\\beta)\\) the model’s.\n\n\nShow code\nbind_rows(\n  M$joint_est |&gt; transmute(Evidence = paste(\"Primary:\", evidence), est, lo, hi),\n  M$fit |&gt; filter(grepl(\"^Secondary, all\", model)) |&gt;\n    transmute(Evidence = model, est = beta, lo = beta - 1.96 * beta_se, hi = beta + 1.96 * beta_se)) |&gt;\n  transmute(Evidence, `Decay β (95% interval)` = sprintf(\"%s (%s to %s)\", f3(est), f3(lo), f3(hi)),\n            `Demand halves every` = sprintf(\"%.0f min\", log(2) / est)) |&gt;\n  knitr::kable(align = \"lrr\")\n\n\n\n\nTable 2: Primary distance decay from each kind of evidence, and from both together, with 95% intervals from the profiles in the figure below. Secondary estimates from the table above, for comparison.\n\n\n\n\n\n\n\n\n\n\n\nEvidence\nDecay β (95% interval)\nDemand halves every\n\n\n\n\nPrimary: School totals (all preferences)\n0.040 (0.010 to 0.050)\n17 min\n\n\nPrimary: Furthest distance offered\n0.022 (0.019 to 0.023)\n31 min\n\n\nPrimary: Both together\n0.020 (0.019 to 0.023)\n35 min\n\n\nSecondary, all preferences\n0.021 (0.016 to 0.025)\n34 min\n\n\nSecondary, all preferences, with catchment\n0.015 (0.008 to 0.022)\n46 min\n\n\n\n\n\n\n\n\n\n\nShow code\nbind_rows(\n  M$joint_est |&gt; transmute(lab = paste(\"Primary:\", evidence), est, lo, hi, phase = \"Primary\"),\n  M$fit |&gt; filter(grepl(\"^Secondary, all\", model)) |&gt;\n    transmute(lab = model, est = beta, lo = beta - 1.96 * beta_se, hi = beta + 1.96 * beta_se,\n              phase = \"Secondary\")) |&gt;\n  mutate(lab = factor(lab, rev(lab))) |&gt;\n  ggplot(aes(est, lab, colour = phase)) +\n  geom_vline(xintercept = 0, colour = \"grey60\") +\n  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2) +\n  geom_point(size = 2.8) +\n  scale_colour_manual(values = c(Primary = PRI, Secondary = SEC), guide = \"none\") +\n  scale_x_continuous(limits = c(0, NA)) +\n  labs(x = \"Distance decay β (per walking minute)\", y = NULL) + theme_bh()\n\n\n\n\n\n\n\n\nFigure 4: The same estimates: distance decay with its 95% interval. Primary in blue, secondary in orange.\n\n\n\n\n\n\n\nShow code\nM$joint |&gt;\n  select(beta, `School totals` = totals, `Furthest distance offered` = distances,\n         `Both together` = combined) |&gt;\n  tidyr::pivot_longer(-beta) |&gt;\n  ggplot(aes(beta, value, colour = name)) +\n  geom_hline(yintercept = 3.84, colour = \"grey60\", linetype = \"31\") +\n  geom_line(linewidth = 0.9) + geom_point(size = 1.6) +\n  scale_colour_manual(values = c(`School totals` = GREY, `Furthest distance offered` = SEC,\n                                 `Both together` = PRI), name = NULL) +\n  coord_cartesian(xlim = c(0, 0.08), ylim = c(0, 120)) +\n  labs(x = \"Distance decay β (per walking minute)\", y = \"Worse than the best (chi-squared scale)\") +\n  theme_bh() + theme(legend.position = \"top\")\n\n\n\n\n\n\n\n\nFigure 5: The three primary profiles, each measured from its own minimum. The dashed line is 3.84, the 95% cut-off.\n\n\n\n\n\n\nThe furthest distances pin the decay down; the totals do not. On their own, the totals allow decays from 0.010 to 0.050, in two separate ranges either side of a hump near 0.02. The distances allow 0.019 to 0.023.\nTogether, primary decay is 0.020 per walking minute (0.019 to 0.023): demand halves about every 35 minutes’ walk.\nThat is the secondary range. The secondary all-preferences estimate is 0.021, or 0.015 with the catchment term. On the evidence published so far, families choosing a primary school do not weigh walking distance more heavily than families choosing a secondary.\n\nThat does not mean distance matters as little to a four-year-old’s family. Secondary pupils travel by bus, so a walking-minute decay for them partly measures how far the bus makes things. The like-for-like statement is narrower: in walking minutes, the fall-off in preferences is about the same.\nWhere the model still misses. At the joint estimate, the model’s radius is too large at small central schools with tight intakes, most of all Carlton Hill (about 1.8 times the published distance, typically, across its eleven years), and too small at schools that draw from a wide area, such as Goldstone (about 0.6, across seven years), Coombe Road and Westdene in 2026. Rudyard Kipling in 2025 is the largest single miss, nearly three times too wide, in a period when provision for Woodingdean was changing (the council added 15 places there for Woodingdean families in 2026). A single decay for the whole city cannot fit both dense centres and the suburbs, which echoes what the secondary model found for Longhill and Portslade."
+  },
+  {
+    "objectID": "slides.html",
+    "href": "slides.html",
+    "title": "Brighton & Hove secondary schools",
+    "section": "",
+    "text": "Warning\n\n\n\nBeta. Every number in these slides is modelled from published data, not a record of what happened or a forecast to plan on. The model has not been fully validated.\n\n\n\nBuilt from published data only — no pupil-level records.\nThe full working, every source and every caveat: The Brighton Secondary School System: a strategic view\nEvery stage of the model, opened up for checking: The model, stage by stage\nTry any option yourself: the policy simulator"
+  },
+  {
+    "objectID": "primary_summary.html",
+    "href": "primary_summary.html",
+    "title": "Primary demand model: an overview",
+    "section": "",
+    "text": "This page summarises the trial primary model. The method, data sources and caveats are set out in full on Primary model (trial). Every input is published, and nothing here is for planning yet.\nThe headline. Families’ preferences for primary schools fall off with walking distance at about the same rate as for secondary schools. The hypothesis that distance matters more at primary is not supported by the published data. What does differ is the rule: community primaries give their remaining places to the nearest applicants, so who gets a place is strongly spatial even though who applies is not much more so."
+  },
+  {
+    "objectID": "primary_summary.html#sec-flowmap",
+    "href": "primary_summary.html#sec-flowmap",
+    "title": "Primary demand model: an overview",
+    "section": "3.1 Where each school draws from",
+    "text": "3.1 Where each school draws from\nModelled flows of applicants (all preferences) from every Output Area to each school in 2026, at the joint decay. Choose a school in the layer control. Line width is the modelled number of applicants; flows of under 0.2 of a child are left out. For oversubscribed community schools the circles show the published furthest distance offered (solid) and the model’s (dashed)."
+  },
+  {
+    "objectID": "primary_summary.html#four-schools-side-by-side",
+    "href": "primary_summary.html#four-schools-side-by-side",
+    "title": "Primary demand model: an overview",
+    "section": "3.2 Four schools side by side",
+    "text": "3.2 Four schools side by side\n\n\n\n\n\n\n\n\nFigure 5: Modelled applicants to four contrasting schools in 2026. Carlton Hill is small and central, Balfour large, suburban and oversubscribed, Westdene draws from a wide area and Rudyard Kipling is on the eastern edge. Each dot is an Output Area, coloured by its share of the school’s modelled applicants (log scale); the circle is the school."
+  },
+  {
+    "objectID": "primary_summary.html#the-school-each-neighbourhood-is-most-likely-to-choose",
+    "href": "primary_summary.html#the-school-each-neighbourhood-is-most-likely-to-choose",
+    "title": "Primary demand model: an overview",
+    "section": "3.3 The school each neighbourhood is most likely to choose",
+    "text": "3.3 The school each neighbourhood is most likely to choose\n\n\n\n\n\n\nEach Output Area is coloured by the school the model gives most of its applicants to, and shaded by how dominant that school is. Faded areas split their applicants between several schools. This is a picture of preferences, not an admissions map: the council allocates by priority and then distance, and has no primary catchments."
   }
 ]

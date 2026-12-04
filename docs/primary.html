@@ -168,10 +168,21 @@ window.Quarto = {
     <a class="nav-link" href="./model-guide.html"> 
 <span class="menu-text">Model guide</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./primary.html" aria-current="page"> 
-<span class="menu-text">Primary model (trial)</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-primary-model-(trial" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Primary model (trial)</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-primary-model-(trial">    
+        <li>
+    <a class="dropdown-item" href="./primary_summary.html">
+ <span class="dropdown-text">Overview</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./primary.html">
+ <span class="dropdown-text">Method and full results</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="https://adamdennett.github.io/school_attainment_tool/nov_2026_talk.html" target="_blank"> 
 <span class="menu-text">Nov 2026 Talk</span></a>
@@ -238,7 +249,7 @@ window.Quarto = {
   <div>
     <div class="abstract">
       <div class="block-title">Abstract</div>
-      <p>A first, trial iteration. It fits the same kind of spatial interaction model as the secondary simulator to the city’s infant and primary schools, from published preferences for 2016 to 2026, and fits the ten city secondaries the same way so the two can be compared. The working hypothesis was that distance matters more at primary. The published data do not show that. School totals alone leave the decay uncertain; adding the council’s published distance of the last child offered a place at oversubscribed schools, 2022 to 2026, pins it down, and it comes out about the same as the secondary decay on the same walking scale. The page says why, and what data would settle it further.</p>
+      <p>A first, trial iteration. It fits the same kind of spatial interaction model as the secondary simulator to the city’s infant and primary schools, from published preferences for 2016 to 2026, and fits the ten city secondaries the same way so the two can be compared. The working hypothesis was that distance matters more at primary. The published data do not show that. School totals alone leave the decay uncertain; adding the council’s published distance of the last child offered a place at oversubscribed schools, 2016 to 2026, pins it down, and it comes out about the same as the secondary decay on the same walking scale. The page says why, and what data would settle it further.</p>
     </div>
   </div>
   
@@ -335,7 +346,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>The furthest child offered a place</td>
-<td>For each oversubscribed community primary, 2022 to 2026 (46 school-years): applications and places offered under the distance rule, and how far away the last child offered one lives</td>
+<td>For each oversubscribed community primary, 2016 to 2026 (116 school-years; West Hove’s Connaught Road site in 2016 is left out, as the model has one location for the school): applications and places offered under the distance rule, and how far away the last child offered one lives</td>
 <td>The council’s Reception factsheets for those years, each linked row by row in <code>data-raw/primary_furthest_offer.csv</code></td>
 </tr>
 </tbody>
@@ -547,7 +558,7 @@ Figure&nbsp;2: How much worse the fit gets away from each model’s best decay (
 <section id="sec-radius" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-radius"><span class="header-section-number">4.1</span> An independent check: the furthest child offered a place</h2>
 <p>Community primaries ration places by distance: after looked-after children, exceptional need and siblings, places go to the children who live nearest. For each oversubscribed one, the council publishes how far away the last child offered a place lives. A model with the right decay should place applicants so that the places run out at about that distance. A model whose decay is too weak spreads applicants across the city, so the places run out further away; too strong, and they run out too close.</p>
-<p>For 46 school-years from 2022 to 2026, the model’s applicants (all preferences, scaled to the published number considered under the distance rule) were ranked by straight-line distance, the council’s measure, and the predicted radius read off where they reach the places offered under that rule.</p>
+<p>For 116 school-years from 2016 to 2026, the model’s applicants (all preferences, scaled to the published number considered under the distance rule) were ranked by straight-line distance, the council’s measure, and the predicted radius read off where they reach the places offered under that rule.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -569,13 +580,13 @@ Figure&nbsp;2: How much worse the fit gets away from each model’s best decay (
 <img src="primary_files/figure-html/fig-radius-1.png" class="img-fluid figure-img" width="1350">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-radius-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better).
+Figure&nbsp;3: How well each decay reproduces the furthest distance offered, across the oversubscribed community primary school-years, 2016 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>The published distances fit best at a decay of about 0.02 per minute</strong>, where the typical predicted radius is 97% of the published one. At the all-preferences estimate of 0.04, the model predicts radii about two-thirds of what the council reports (65%): families are travelling further than that decay allows. So this check sides with the weaker of the two dips, and puts primary decay close to the secondary one, not twice it.</p>
+<p><strong>The published distances fit best at a decay of about 0.02 per minute</strong>, where the typical predicted radius is 107% of the published one. At the all-preferences estimate of 0.04, the model predicts radii about two-thirds of what the council reports (81%): families are travelling further than that decay allows. So this check sides with the weaker of the two dips, and puts primary decay close to the secondary one, not twice it.</p>
 <p>The check is rough. It ignores children offered a higher preference elsewhere, who drop out of a school’s queue; applicants from outside the city; and the difference between straight-line and walking distance. But it uses information the school totals do not have, which is why it is worth more than its size suggests.</p>
 </section>
 <section id="sec-joint" class="level2" data-number="4.2">
@@ -586,7 +597,7 @@ Figure&nbsp;3: How well each decay reproduces the furthest distance offered, acr
 <li><strong>distances</strong> is the sum of squared log errors in the furthest distance offered, divided by their variance at their own best decay;</li>
 <li><strong>together</strong> is the sum.</li>
 </ul>
-<p>Each is measured from its own minimum, and a 95% interval is every decay within 3.84 of it, interpolated between grid points 0.005 apart, so the ends are approximate to about that.</p>
+<p>Each is measured from its own minimum, and a 95% interval is every decay within 3.84 of it, interpolated between grid points 0.0025 apart near the best value, so the ends are approximate to about that.</p>
 <p><span class="math display">\[D(\beta) = \frac{2\,[\ell(\hat\beta) - \ell(\beta)]}{\hat\phi} + \frac{\sum_k \left[\log \hat r_k(\beta) - \log r_k\right]^2}{\hat\sigma^2}\]</span></p>
 <p>where <span class="math inline">\(r_k\)</span> is the published furthest distance for school-year <span class="math inline">\(k\)</span> and <span class="math inline">\(\hat r_k(\beta)\)</span> the model’s.</p>
 <div class="cell">
@@ -628,13 +639,13 @@ Table&nbsp;2: Primary distance decay from each kind of evidence, and from both t
 </tr>
 <tr class="even">
 <td style="text-align: left;">Primary: Furthest distance offered</td>
-<td style="text-align: right;">0.020 (0.016 to 0.021)</td>
-<td style="text-align: right;">35 min</td>
+<td style="text-align: right;">0.022 (0.019 to 0.023)</td>
+<td style="text-align: right;">31 min</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Primary: Both together</td>
-<td style="text-align: right;">0.015 (0.011 to 0.020)</td>
-<td style="text-align: right;">46 min</td>
+<td style="text-align: right;">0.020 (0.019 to 0.023)</td>
+<td style="text-align: right;">35 min</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Secondary, all preferences</td>
@@ -713,12 +724,12 @@ Figure&nbsp;5: The three primary profiles, each measured from its own minimum. T
 </div>
 </div>
 <ul>
-<li><strong>The furthest distances pin the decay down; the totals do not.</strong> On their own, the totals allow decays from 0.010 to 0.050, in two separate ranges either side of a hump near 0.02. The distances allow 0.016 to 0.021.</li>
-<li><strong>Together, primary decay is 0.015 per walking minute</strong> (0.011 to 0.020): demand halves about every 46 minutes’ walk.</li>
+<li><strong>The furthest distances pin the decay down; the totals do not.</strong> On their own, the totals allow decays from 0.010 to 0.050, in two separate ranges either side of a hump near 0.02. The distances allow 0.019 to 0.023.</li>
+<li><strong>Together, primary decay is 0.020 per walking minute</strong> (0.019 to 0.023): demand halves about every 35 minutes’ walk.</li>
 <li><strong>That is the secondary range.</strong> The secondary all-preferences estimate is 0.021, or 0.015 with the catchment term. On the evidence published so far, families choosing a primary school do not weigh walking distance more heavily than families choosing a secondary.</li>
 </ul>
 <p>That does not mean distance matters as little to a four-year-old’s family. Secondary pupils travel by bus, so a walking-minute decay for them partly measures how far the bus makes things. The like-for-like statement is narrower: in walking minutes, the fall-off in preferences is about the same.</p>
-<p><strong>Where the model still misses.</strong> At the joint estimate, the model’s radius is too large at small central schools with tight intakes, such as Carlton Hill (predicted nearly twice the published distance in four of its five years), and too small at schools that draw from a wide area, such as Westdene in 2026 and Goldstone. The east of the city is the hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors of about four and two and a half, while provision for Woodingdean was changing (the council added 15 places at Rudyard Kipling for Woodingdean families in 2026). A single decay for the whole city cannot fit both dense centres and the suburbs, which echoes what the secondary model found for Longhill and Portslade.</p>
+<p><strong>Where the model still misses.</strong> At the joint estimate, the model’s radius is too large at small central schools with tight intakes, most of all Carlton Hill (about 1.8 times the published distance, typically, across its eleven years), and too small at schools that draw from a wide area, such as Goldstone (about 0.6, across seven years), Coombe Road and Westdene in 2026. Rudyard Kipling in 2025 is the largest single miss, nearly three times too wide, in a period when provision for Woodingdean was changing (the council added 15 places there for Woodingdean families in 2026). A single decay for the whole city cannot fit both dense centres and the suburbs, which echoes what the secondary model found for Longhill and Portslade.</p>
 </section>
 <section id="how-well-the-totals-fit" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="how-well-the-totals-fit"><span class="header-section-number">4.3</span> How well the totals fit</h2>
@@ -764,11 +775,11 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <h1 data-number="6"><span class="header-section-number">6</span> What would settle it</h1>
 <ul>
 <li><strong>Applications by home area.</strong> Preferences for each school counted by where applicants live (postcode sector, LSOA or ward). The secondary model’s catchment-level preference table, from the council’s evidence to the Schools Adjudicator, is exactly this kind of table, and it is what lets the secondary model fit catchment terms. A primary version would let both the decay and each school’s attractiveness be fitted properly.</li>
-<li><strong>More years of furthest-distance figures.</strong> The 2016 to 2021 factsheets publish them too, but only as PDFs or archived pages, so they are not in this iteration. Adding them would more than double the evidence in <a href="#sec-joint" class="quarto-xref">Section&nbsp;4.2</a>.</li>
 <li><strong>A better model of the queue.</strong> The furthest-distance check treats every applicant as still in the queue. Modelling who is offered a higher preference first would make it sharper.</li>
 <li><strong>Births and Reception cohorts by small area.</strong> The model uses Census 2021 children aged 0 to 4 for every year; the cohorts have shifted since.</li>
 </ul>
-<p>Then: a third iteration with the earlier years and, if it can be obtained, applications by area, with decay allowed to differ between the centre and the suburbs, and only then a primary tab in the simulator.</p>
+<p>Then: a further iteration with, if it can be obtained, applications by area, with decay allowed to differ between the centre and the suburbs, and only then a primary tab in the simulator.</p>
+<p>The furthest distances come from every factsheet from 2016 to 2026. The 2016, 2017, 2018 and 2021 ones survive only on the Internet Archive; the 2019 and 2020 ones are PDFs on the council’s site. Each row of <code>data-raw/primary_furthest_offer.csv</code> links its source.</p>
 
 
 <!-- -->
@@ -1245,7 +1256,7 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">  hypothesis was that distance matters more at primary. The published</span></span>
 <span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">  data do not show that. School totals alone leave the decay uncertain;</span></span>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">  adding the council's published distance of the last child offered a</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">  place at oversubscribed schools, 2022 to 2026, pins it down, and it</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">  place at oversubscribed schools, 2016 to 2026, pins it down, and it</span></span>
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">  comes out about the same as the secondary decay on the same walking</span></span>
 <span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co">  scale. The page says why, and what data would settle it further.</span></span>
 <span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
@@ -1292,7 +1303,7 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Where children live <span class="pp">|</span> Children aged 0 to 4 (for Reception) and 10 to 14 (for Year 7) in each of <span class="in">`r nrow(I$origins)`</span> Output Areas <span class="pp">|</span> Census 2021, via the School active travel data <span class="pp">|</span></span>
 <span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> How far each school is <span class="pp">|</span> Routed walking minutes from every Output Area to every school, at 4.8 km/h <span class="pp">|</span> School active travel data, doi:10.5281/zenodo.24188820; routes © OpenStreetMap contributors (ODbL) <span class="pp">|</span></span>
 <span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> School characteristics <span class="pp">|</span> Faith, whether infant-only, share of pupils eligible for free school meals <span class="pp">|</span> GIAS <span class="pp">|</span></span>
-<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The furthest child offered a place <span class="pp">|</span> For each oversubscribed community primary, 2022 to 2026 (<span class="in">`r nrow(M$far)`</span> school-years): applications and places offered under the distance rule, and how far away the last child offered one lives <span class="pp">|</span> The council's Reception factsheets for those years, each linked row by row in <span class="in">`data-raw/primary_furthest_offer.csv`</span> <span class="pp">|</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The furthest child offered a place <span class="pp">|</span> For each oversubscribed community primary, 2016 to 2026 (<span class="in">`r nrow(M$far)`</span> school-years; West Hove's Connaught Road site in 2016 is left out, as the model has one location for the school): applications and places offered under the distance rule, and how far away the last child offered one lives <span class="pp">|</span> The council's Reception factsheets for those years, each linked row by row in <span class="in">`data-raw/primary_furthest_offer.csv`</span> <span class="pp">|</span></span>
 <span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>Some details matter:</span>
 <span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a></span>
@@ -1437,7 +1448,7 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a>city, so the places run out further away; too strong, and they run out</span>
 <span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a>too close.</span>
 <span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a>For <span class="in">`r nrow(M$far)`</span> school-years from 2022 to 2026, the model's</span>
+<span id="cb10-212"><a href="#cb10-212" aria-hidden="true" tabindex="-1"></a>For <span class="in">`r nrow(M$far)`</span> school-years from 2016 to 2026, the model's</span>
 <span id="cb10-213"><a href="#cb10-213" aria-hidden="true" tabindex="-1"></a>applicants (all preferences, scaled to the published number considered</span>
 <span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a>under the distance rule) were ranked by straight-line distance, the</span>
 <span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a>council's measure, and the predicted radius read off where they reach the</span>
@@ -1445,7 +1456,7 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-radius</span></span>
-<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 46 oversubscribed community primary school-years, 2022 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."</span></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "How well each decay reproduces the furthest distance offered, across the oversubscribed community primary school-years, 2016 to 2026: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."</span></span>
 <span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.6</span></span>
 <span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>M<span class="sc">$</span>radius_fit <span class="sc">|&gt;</span></span>
 <span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(median_ratio, rmse_log)) <span class="sc">|&gt;</span></span>
@@ -1489,7 +1500,7 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**together** is the sum.</span>
 <span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a>Each is measured from its own minimum, and a 95% interval is every decay</span>
-<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>within 3.84 of it, interpolated between grid points 0.005 apart, so the</span>
+<span id="cb10-266"><a href="#cb10-266" aria-hidden="true" tabindex="-1"></a>within 3.84 of it, interpolated between grid points 0.0025 apart near the best value, so the</span>
 <span id="cb10-267"><a href="#cb10-267" aria-hidden="true" tabindex="-1"></a>ends are approximate to about that.</span>
 <span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a>$$D(\beta) = \frac{2\,<span class="co">[</span><span class="ot">\ell(\hat\beta) - \ell(\beta)</span><span class="co">]</span>}{\hat\phi} + \frac{\sum_k \left<span class="co">[</span><span class="ot">\log \hat r_k(\beta) - \log r_k\right</span><span class="co">]</span>^2}{\hat\sigma^2}$$</span>
@@ -1575,14 +1586,14 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-357"><a href="#cb10-357" aria-hidden="true" tabindex="-1"></a>is about the same.</span>
 <span id="cb10-358"><a href="#cb10-358" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-359"><a href="#cb10-359" aria-hidden="true" tabindex="-1"></a>**Where the model still misses.** At the joint estimate, the model's</span>
-<span id="cb10-360"><a href="#cb10-360" aria-hidden="true" tabindex="-1"></a>radius is too large at small central schools with tight intakes, such as</span>
-<span id="cb10-361"><a href="#cb10-361" aria-hidden="true" tabindex="-1"></a>Carlton Hill (predicted nearly twice the published distance in four of</span>
-<span id="cb10-362"><a href="#cb10-362" aria-hidden="true" tabindex="-1"></a>its five years), and too small at schools that draw from a wide area,</span>
-<span id="cb10-363"><a href="#cb10-363" aria-hidden="true" tabindex="-1"></a>such as Westdene in 2026 and Goldstone. The east of the city is the</span>
-<span id="cb10-364"><a href="#cb10-364" aria-hidden="true" tabindex="-1"></a>hardest: Rudyard Kipling in 2025 and Saltdean in 2026 are off by factors</span>
-<span id="cb10-365"><a href="#cb10-365" aria-hidden="true" tabindex="-1"></a>of about four and two and a half, while provision for Woodingdean was</span>
-<span id="cb10-366"><a href="#cb10-366" aria-hidden="true" tabindex="-1"></a>changing (the council added 15 places at Rudyard Kipling for Woodingdean</span>
-<span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>families in 2026). A single decay for the whole city cannot fit both</span>
+<span id="cb10-360"><a href="#cb10-360" aria-hidden="true" tabindex="-1"></a>radius is too large at small central schools with tight intakes, most</span>
+<span id="cb10-361"><a href="#cb10-361" aria-hidden="true" tabindex="-1"></a>of all Carlton Hill (about 1.8 times the published distance, typically,</span>
+<span id="cb10-362"><a href="#cb10-362" aria-hidden="true" tabindex="-1"></a>across its eleven years), and too small at schools that draw from a wide</span>
+<span id="cb10-363"><a href="#cb10-363" aria-hidden="true" tabindex="-1"></a>area, such as Goldstone (about 0.6, across seven years), Coombe Road and</span>
+<span id="cb10-364"><a href="#cb10-364" aria-hidden="true" tabindex="-1"></a>Westdene in 2026. Rudyard Kipling in 2025 is the largest single miss,</span>
+<span id="cb10-365"><a href="#cb10-365" aria-hidden="true" tabindex="-1"></a>nearly three times too wide, in a period when provision for Woodingdean</span>
+<span id="cb10-366"><a href="#cb10-366" aria-hidden="true" tabindex="-1"></a>was changing (the council added 15 places there for Woodingdean families</span>
+<span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>in 2026). A single decay for the whole city cannot fit both</span>
 <span id="cb10-368"><a href="#cb10-368" aria-hidden="true" tabindex="-1"></a>dense centres and the suburbs, which echoes what the secondary model</span>
 <span id="cb10-369"><a href="#cb10-369" aria-hidden="true" tabindex="-1"></a>found for Longhill and Portslade.</span>
 <span id="cb10-370"><a href="#cb10-370" aria-hidden="true" tabindex="-1"></a></span>
@@ -1642,20 +1653,21 @@ Figure&nbsp;6: All preferences for each primary school in 2026, published agains
 <span id="cb10-426"><a href="#cb10-426" aria-hidden="true" tabindex="-1"></a>  what lets the secondary model fit catchment terms. A primary version</span>
 <span id="cb10-427"><a href="#cb10-427" aria-hidden="true" tabindex="-1"></a>  would let both the decay and each school's attractiveness be fitted</span>
 <span id="cb10-428"><a href="#cb10-428" aria-hidden="true" tabindex="-1"></a>  properly.</span>
-<span id="cb10-429"><a href="#cb10-429" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**More years of furthest-distance figures.** The 2016 to 2021</span>
-<span id="cb10-430"><a href="#cb10-430" aria-hidden="true" tabindex="-1"></a>  factsheets publish them too, but only as PDFs or archived pages, so</span>
-<span id="cb10-431"><a href="#cb10-431" aria-hidden="true" tabindex="-1"></a>  they are not in this iteration. Adding them would more than double the</span>
-<span id="cb10-432"><a href="#cb10-432" aria-hidden="true" tabindex="-1"></a>  evidence in @sec-joint.</span>
-<span id="cb10-433"><a href="#cb10-433" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A better model of the queue.** The furthest-distance check treats</span>
-<span id="cb10-434"><a href="#cb10-434" aria-hidden="true" tabindex="-1"></a>  every applicant as still in the queue. Modelling who is offered a</span>
-<span id="cb10-435"><a href="#cb10-435" aria-hidden="true" tabindex="-1"></a>  higher preference first would make it sharper.</span>
-<span id="cb10-436"><a href="#cb10-436" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Births and Reception cohorts by small area.** The model uses Census</span>
-<span id="cb10-437"><a href="#cb10-437" aria-hidden="true" tabindex="-1"></a>  2021 children aged 0 to 4 for every year; the cohorts have shifted</span>
-<span id="cb10-438"><a href="#cb10-438" aria-hidden="true" tabindex="-1"></a>  since.</span>
+<span id="cb10-429"><a href="#cb10-429" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A better model of the queue.** The furthest-distance check treats</span>
+<span id="cb10-430"><a href="#cb10-430" aria-hidden="true" tabindex="-1"></a>  every applicant as still in the queue. Modelling who is offered a</span>
+<span id="cb10-431"><a href="#cb10-431" aria-hidden="true" tabindex="-1"></a>  higher preference first would make it sharper.</span>
+<span id="cb10-432"><a href="#cb10-432" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Births and Reception cohorts by small area.** The model uses Census</span>
+<span id="cb10-433"><a href="#cb10-433" aria-hidden="true" tabindex="-1"></a>  2021 children aged 0 to 4 for every year; the cohorts have shifted</span>
+<span id="cb10-434"><a href="#cb10-434" aria-hidden="true" tabindex="-1"></a>  since.</span>
+<span id="cb10-435"><a href="#cb10-435" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-436"><a href="#cb10-436" aria-hidden="true" tabindex="-1"></a>Then: a further iteration with, if it can be obtained, applications by</span>
+<span id="cb10-437"><a href="#cb10-437" aria-hidden="true" tabindex="-1"></a>area, with decay allowed to differ between the centre and the suburbs,</span>
+<span id="cb10-438"><a href="#cb10-438" aria-hidden="true" tabindex="-1"></a>and only then a primary tab in the simulator.</span>
 <span id="cb10-439"><a href="#cb10-439" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-440"><a href="#cb10-440" aria-hidden="true" tabindex="-1"></a>Then: a third iteration with the earlier years and, if it can be obtained,</span>
-<span id="cb10-441"><a href="#cb10-441" aria-hidden="true" tabindex="-1"></a>applications by area, with decay allowed to differ between the centre and</span>
-<span id="cb10-442"><a href="#cb10-442" aria-hidden="true" tabindex="-1"></a>the suburbs, and only then a primary tab in the simulator.</span>
+<span id="cb10-440"><a href="#cb10-440" aria-hidden="true" tabindex="-1"></a>The furthest distances come from every factsheet from 2016 to 2026. The</span>
+<span id="cb10-441"><a href="#cb10-441" aria-hidden="true" tabindex="-1"></a>2016, 2017, 2018 and 2021 ones survive only on the Internet Archive; the</span>
+<span id="cb10-442"><a href="#cb10-442" aria-hidden="true" tabindex="-1"></a>2019 and 2020 ones are PDFs on the council's site. Each row of</span>
+<span id="cb10-443"><a href="#cb10-443" aria-hidden="true" tabindex="-1"></a><span class="in">`data-raw/primary_furthest_offer.csv`</span> links its source.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

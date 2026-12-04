@@ -1,0 +1,281 @@
+---
+title: "Primary demand model: an overview"
+subtitle: "What the first two iterations found, in charts, maps and fit statistics"
+author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
+date: today
+---
+
+```{r setup}
+#| include: false
+source(here::here("R", "00_core.R"))
+library(scales)
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 150, echo = FALSE)
+I <- bh_data("primary_inputs.rds")
+M <- bh_data("primary_model.rds")
+FL <- bh_data("primary_flows.rds")
+f2 <- function(x) sprintf("%.2f", x); f3 <- function(x) sprintf("%.3f", x)
+PRI <- "#2a78d6"; SEC <- "#e0892b"; INK <- "#1f3b57"; GREY <- "#9aa5b1"
+je <- function(e, col) M$joint_est[[col]][M$joint_est$evidence == e]
+fit <- function(m) M$fit[M$fit$model == m, ]
+bj <- je("Both together", "est")
+sec <- fit("Secondary, all preferences")
+oos_p <- M$oos |> filter(phase == "primary")
+rad <- FL$radius
+cap_radius <- sprintf("Furthest distance offered under the distance rule, published against modelled at the joint decay (%s per minute), for every oversubscribed community primary school-year, 2016 to 2026. Log scales; the line is a perfect fit.", f3(bj))
+cap_facets <- sprintf("Modelled applicants to four contrasting schools in %d. Carlton Hill is small and central, Balfour large, suburban and oversubscribed, Westdene draws from a wide area and Rudyard Kipling is on the eastern edge. Each dot is an Output Area, coloured by its share of the school's modelled applicants (log scale); the circle is the school.", FL$year)
+cap_schools <- sprintf("Published against modelled preferences (all ranks) for every primary school in %d, at the joint decay. Schools ordered by the ratio.", FL$year)
+```
+
+::: {.callout-note appearance="simple"}
+This page summarises the trial primary model. The method, data sources and
+caveats are set out in full on [Primary model (trial)](primary.qmd). Every
+input is published, and nothing here is for planning yet.
+:::
+
+```{=html}
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 18px}
+.tile{border:1px solid #dde3ea;border-radius:8px;padding:10px 12px;background:#fff}
+.tile .v{font-size:26px;font-weight:600;color:#1f3b57;line-height:1.1}
+.tile .l{font-size:12px;color:#555;margin-top:3px}
+</style>
+```
+
+```{r}
+#| output: asis
+tile <- function(v, l) sprintf('<div class="tile"><div class="v">%s</div><div class="l">%s</div></div>', v, l)
+cat('<div class="tiles">',
+    tile(f3(bj), sprintf("Primary distance decay per walking minute (%s to %s)",
+                         f3(je("Both together", "lo")), f3(je("Both together", "hi")))),
+    tile(sprintf("%.0f min", log(2) / bj), "Walk over which primary demand halves"),
+    tile(f3(sec$beta), sprintf("Secondary decay, same method (%.0f min to halve)", sec$halving_min)),
+    tile(nrow(M$far), "Published furthest-offer distances used, 2016 to 2026"),
+    tile(f2(fit("Primary, all preferences")$r2), "R² for school totals, all school-years"),
+    tile(f2(oos_p$r2_test), "R² out of sample (trained 2016-23, tested 2024-26)"),
+    '</div>')
+```
+
+**The headline.** Families' preferences for primary schools fall off with
+walking distance at about the same rate as for secondary schools. The
+hypothesis that distance matters more at primary is not supported by
+the published data. What does differ is the rule: community primaries
+give their remaining places to the nearest applicants, so who gets a
+place is strongly spatial even though who applies is not much more so.
+
+# How fast demand falls with distance
+
+```{r}
+#| label: fig-curves
+#| fig-cap: "The pull of a school at each walking time, relative to one on the doorstep, with 95% bands. Primary: the joint estimate from school totals and furthest distances. Secondary: all preferences, with and without the catchment term."
+#| fig-height: 4.2
+mins <- seq(0, 45, by = 0.5)
+band <- function(lab, b, lo, hi) tibble(model = lab, min = mins, rel = exp(-b * mins),
+                                         lo = exp(-hi * mins), hi = exp(-lo * mins))
+sc <- fit("Secondary, all preferences, with catchment")
+cv <- bind_rows(
+  band("Primary (joint)", bj, je("Both together", "lo"), je("Both together", "hi")),
+  band("Secondary", sec$beta, sec$beta - 1.96 * sec$beta_se, sec$beta + 1.96 * sec$beta_se),
+  band("Secondary, with catchment", sc$beta, max(0, sc$beta - 1.96 * sc$beta_se), sc$beta + 1.96 * sc$beta_se))
+ggplot(cv, aes(min, rel, colour = model, fill = model)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.15, colour = NA) +
+  geom_line(linewidth = 1) +
+  geom_hline(yintercept = 0.5, colour = "grey60", linetype = "31") +
+  scale_colour_manual(values = c("Primary (joint)" = PRI, Secondary = SEC,
+                                 "Secondary, with catchment" = "#7b61c9"), name = NULL) +
+  scale_fill_manual(values = c("Primary (joint)" = PRI, Secondary = SEC,
+                               "Secondary, with catchment" = "#7b61c9"), name = NULL) +
+  scale_y_continuous(labels = percent, limits = c(0, 1)) +
+  labs(x = "Walking minutes to the school", y = "Pull relative to a school next door") +
+  theme_bh() + theme(legend.position = "top")
+```
+
+```{r}
+#| label: fig-estimates
+#| fig-cap: "Every decay estimate, with its 95% interval. The primary estimates from school totals alone are wide and two-humped; the furthest distances pin the decay down."
+#| fig-height: 3.6
+est <- bind_rows(
+  M$joint_est |> transmute(lab = paste("Primary:", evidence), est, lo, hi, phase = "Primary"),
+  M$fit |> filter(grepl("^Secondary, all", model)) |>
+    transmute(lab = model, est = beta, lo = pmax(0, beta - 1.96 * beta_se),
+              hi = beta + 1.96 * beta_se, phase = "Secondary")) |>
+  mutate(lab = factor(lab, rev(lab)))
+ggplot(est, aes(est, lab, colour = phase)) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2) + geom_point(size = 3) +
+  scale_colour_manual(values = c(Primary = PRI, Secondary = SEC), guide = "none") +
+  scale_x_continuous(limits = c(0, NA)) +
+  labs(x = "Distance decay β (per walking minute)", y = NULL) + theme_bh()
+```
+
+# How well it fits
+
+```{r}
+#| label: tbl-fit
+#| tbl-cap: "Fit statistics. R² is between published and modelled preferences across all school-years; SRMSE is the root mean square error over the mean; dispersion is the Pearson statistic over its degrees of freedom (1 would be pure Poisson noise)."
+M$fit |>
+  left_join(M$oos |> mutate(model = ifelse(phase == "primary", "Primary, all preferences",
+                                           "Secondary, all preferences")) |>
+              select(model, r2_test, srmse_test), by = "model") |>
+  transmute(Model = model, `School-years` = n, Parameters = k,
+            `Decay β` = f3(beta), `R²` = f2(r2), SRMSE = f2(srmse), Dispersion = sprintf("%.1f", phi),
+            `R² out of sample` = ifelse(is.na(r2_test), "", f2(r2_test))) |>
+  knitr::kable(align = "lrrrrrrr")
+```
+
+```{r}
+#| label: fig-radius
+#| fig-cap: !expr cap_radius
+#| fig-height: 5.6
+lab <- rad |> filter(abs(log(pred_m / obs_m)) > log(2.2))
+p <- ggplot(rad, aes(obs_m, pred_m)) +
+  geom_abline(colour = "grey60", linetype = "31") +
+  geom_point(aes(colour = year), size = 2.4, alpha = 0.85) +
+  scale_colour_viridis_c(option = "D", name = "Year", breaks = c(2016, 2020, 2024)) +
+  scale_x_log10(labels = label_comma(suffix = " m")) +
+  scale_y_log10(labels = label_comma(suffix = " m")) +
+  labs(x = "Published furthest distance", y = "Modelled furthest distance") + theme_bh()
+if (requireNamespace("ggrepel", quietly = TRUE)) {
+  p + ggrepel::geom_text_repel(data = lab, aes(label = paste(sub(" (Primary|Infant).*", "", school), year)),
+                               size = 3, colour = INK)
+} else p
+```
+
+The modelled radius is within a factor of
+`r sprintf("%.1f", exp(sd(log(rad$pred_m / rad$obs_m))))` of the published
+one for a typical school-year
+(`r sprintf("%.0f%%", 100 * mean(abs(log(rad$pred_m / rad$obs_m)) < log(1.5)))`
+within ±50%). The misses are systematic, not random: too wide at small
+central schools such as Carlton Hill, too narrow at schools that draw from
+a wide area.
+
+```{r}
+#| label: fig-schools
+#| fig-cap: !expr cap_schools
+#| fig-height: 9
+FL$schools |>
+  mutate(ratio = obs / pred, School = reorder(School, ratio)) |>
+  ggplot(aes(y = School)) +
+  geom_segment(aes(x = pred, xend = obs, yend = School), colour = GREY) +
+  geom_point(aes(x = pred), colour = GREY, size = 2) +
+  geom_point(aes(x = obs, colour = ratio > 1), size = 2.6) +
+  scale_colour_manual(values = c(`TRUE` = PRI, `FALSE` = SEC),
+                      labels = c(`TRUE` = "More than modelled", `FALSE` = "Fewer than modelled"),
+                      name = NULL) +
+  labs(x = "Preferences (grey: modelled; coloured: published)", y = NULL) +
+  theme_bh(10) + theme(legend.position = "top")
+```
+
+# Maps
+
+## Where each school draws from {#sec-flowmap}
+
+Modelled flows of applicants (all preferences) from every Output Area to
+each school in `r FL$year`, at the joint decay. Choose a school in the
+layer control. Line width is the modelled number of applicants; flows of
+under 0.2 of a child are left out. For oversubscribed community schools
+the circles show the published furthest distance offered (solid) and the
+model's (dashed).
+
+```{r}
+#| label: map-flows
+#| column: page
+# Balfour first, so the map opens on a school with a clear pattern.
+schools <- FL$schools |> arrange(School != "Balfour Primary", School)
+fl <- FL$flows |> filter(flow >= 0.2) |> left_join(schools |> select(urn, lon, lat), by = "urn")
+r_now <- FL$radius |> filter(year == FL$year)
+m <- leaflet(options = leafletOptions(preferCanvas = TRUE)) |> add_basemap()
+grp <- sub(" (Primary|Infant).*$", "", schools$School)
+grp <- make.unique(grp, sep = " ")
+bins <- c(0.2, 1, 3, 6, Inf); wts <- c(1, 2.5, 4.5, 7)
+for (k in seq_len(nrow(schools))) {
+  f <- fl |> filter(urn == schools$urn[k])
+  for (b in seq_along(wts)) {
+    fb <- f |> filter(flow >= bins[b], flow < bins[b + 1])
+    if (!nrow(fb)) next
+    lng <- as.vector(rbind(fb$olon, fb$lon, NA)); lat <- as.vector(rbind(fb$olat, fb$lat, NA))
+    m <- m |> addPolylines(lng = lng, lat = lat, weight = wts[b], color = PRI, opacity = 0.55,
+                           group = grp[k])
+  }
+  rr <- r_now |> filter(urn == schools$urn[k])
+  if (nrow(rr)) {
+    m <- m |>
+      addCircles(lng = schools$lon[k], lat = schools$lat[k], radius = rr$obs_m, fill = FALSE,
+                 color = INK, weight = 2, group = grp[k],
+                 popup = sprintf("Published furthest offer %s m", round(rr$obs_m))) |>
+      addCircles(lng = schools$lon[k], lat = schools$lat[k], radius = rr$pred_m, fill = FALSE,
+                 color = SEC, weight = 2, dashArray = "6 4", group = grp[k],
+                 popup = sprintf("Modelled furthest offer %s m", round(rr$pred_m)))
+  }
+}
+m |>
+  addCircleMarkers(data = schools, lng = ~lon, lat = ~lat, radius = 5, color = "white", weight = 1.5,
+                   fillColor = INK, fillOpacity = 1,
+                   label = ~sprintf("%s: %d places, %d preferences (modelled %d)", School, pan, obs, round(pred))) |>
+  addLayersControl(baseGroups = grp, options = layersControlOptions(collapsed = TRUE)) |>
+  setView(lng = -0.14, lat = 50.845, zoom = 12)
+```
+
+## Four schools side by side
+
+```{r}
+#| label: fig-flow-facets
+#| fig-cap: !expr cap_facets
+#| fig-height: 7.5
+pick <- c("Carlton Hill Primary", "Balfour Primary", "Westdene Primary", "Rudyard Kipling Primary")
+ff <- FL$flows |> left_join(schools |> select(urn, School), by = "urn") |>
+  filter(School %in% pick) |> group_by(School) |> mutate(share = flow / sum(flow)) |> ungroup() |>
+  arrange(share)
+ss <- schools |> filter(School %in% pick)
+ggplot() +
+  geom_point(data = ff, aes(olon, olat, colour = share), size = 1.1) +
+  geom_point(data = ss, aes(lon, lat), shape = 21, size = 4, stroke = 1.4, fill = "white", colour = "black") +
+  facet_wrap(~ School) + coord_quickmap() +
+  scale_colour_viridis_c(option = "magma", direction = -1, trans = "log10",
+                         labels = label_percent(accuracy = 0.01),
+                         name = "Share of the\nschool's modelled\napplicants") +
+  theme_void(11) + theme(strip.text = element_text(face = "bold"), legend.position = "right")
+```
+
+## The school each neighbourhood is most likely to choose
+
+```{r}
+#| label: map-modal
+#| column: page
+top <- FL$flows |> group_by(oa21cd) |> slice_max(flow, n = 1, with_ties = FALSE) |> ungroup() |>
+  left_join(FL$flows |> group_by(oa21cd) |> summarise(tot = sum(flow), .groups = "drop"), by = "oa21cd") |>
+  mutate(share = flow / tot) |> left_join(schools |> select(urn, School), by = "urn")
+pal <- colorFactor(rep(c("#2a78d6", "#e0892b", "#1baf7a", "#7b61c9", "#d03b3b", "#0d9488",
+                         "#b8860b", "#c2185b", "#5d6d7e"), length.out = nrow(schools)), schools$School)
+leaflet(options = leafletOptions(preferCanvas = TRUE)) |> add_basemap() |>
+  addCircleMarkers(data = top, lng = ~olon, lat = ~olat, radius = 4, stroke = FALSE,
+                   fillColor = ~pal(School), fillOpacity = ~pmin(0.25 + share, 0.95),
+                   label = ~sprintf("%s: %.0f%% of modelled applicants", School, 100 * share)) |>
+  addCircleMarkers(data = schools, lng = ~lon, lat = ~lat, radius = 5, color = "white", weight = 1.5,
+                   fillColor = INK, fillOpacity = 1, label = ~School) |>
+  setView(lng = -0.14, lat = 50.845, zoom = 12)
+```
+
+Each Output Area is coloured by the school the model gives most of its
+applicants to, and shaded by how dominant that school is. Faded areas
+split their applicants between several schools. This is a picture of
+preferences, not an admissions map: the council allocates by priority and
+then distance, and has no primary catchments.
+
+# What to take from it
+
+- **Distance matters, but no more for primary preferences than for
+  secondary ones**, on a common walking-time scale. The estimate is
+  `r f3(bj)` per minute (`r f3(je("Both together", "lo"))` to
+  `r f3(je("Both together", "hi"))`), against `r f3(sec$beta)` for
+  secondaries.
+- **The school totals alone cannot show this.** Admission numbers already
+  follow where children live. The furthest-distance figures the council
+  publishes are what pin the decay down.
+- **One decay does not fit the whole city.** Central schools draw from
+  tighter areas than the model allows, and suburban and edge schools from
+  wider ones.
+- **There is no split by disadvantage.** The factsheets publish none, so
+  this page cannot compare disadvantaged and non-disadvantaged families.
+
+The next step that would change most is applications by home area for
+each school, which would let both the decay and each school's pull be
+fitted directly.
