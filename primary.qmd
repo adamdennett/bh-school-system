@@ -1,0 +1,306 @@
+---
+title: "Primary school demand: a first model"
+subtitle: "Can the secondary model's spatial interaction approach predict Reception demand, and does distance matter more for four-year-olds?"
+author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
+date: today
+abstract: |
+  A first, trial iteration. It fits the same kind of spatial interaction
+  model as the secondary simulator to the city's infant and primary
+  schools, from published preferences for 2016 to 2026, and fits the ten
+  city secondaries the same way so the two can be compared. The working
+  hypothesis was that distance matters more at primary. The published
+  data do not yet show that: the estimates are unstable, and the one
+  independent check points to a similar decay for both phases. The page
+  says why, and what data would settle it.
+---
+
+```{r setup}
+#| include: false
+source(here::here("R", "00_core.R"))
+library(scales)
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 150)
+I <- bh_data("primary_inputs.rds")
+M <- bh_data("primary_model.rds")
+f2 <- function(x) sprintf("%.2f", x)
+f3 <- function(x) sprintf("%.3f", x)
+fit <- function(m) M$fit[M$fit$model == m, ]
+ft <- function(key) M$fits[[key]]
+best_r <- M$radius_fit |> slice_min(rmse_log, n = 1)
+INK <- "#1f3b57"; PRI <- "#2a78d6"; SEC <- "#e0892b"; GREY <- "#9aa5b1"
+```
+
+::: {.callout-warning}
+## A trial, not a planning tool
+
+This is a first iteration, built to see whether the approach works on the
+data that exist. Nothing here should be used to plan places yet.
+:::
+
+# What was tried
+
+The secondary simulator predicts where each neighbourhood's children want
+to go from how far away each school is and how attractive it is. The same
+approach for primaries would let the simulator test primary questions:
+closures, amalgamations, admission numbers. The question here is whether
+it can be fitted, and whether families of four-year-olds weigh distance
+more heavily than families of eleven-year-olds, as one would expect.
+
+# The data {#sec-data}
+
+Everything is published.
+
+| What | Detail | Source |
+|---|---|---|
+| Preferences for each primary school | First, second, third (and from 2026 fourth) preferences and offers, `r I$years[1]` to `r max(I$years)`; `r n_distinct(I$prim$urn)` schools, `r nrow(I$prim)` school-years | The council's Reception allocation factsheets, transcribed in BH_Schools_2 (`brighton_and_hove_allocations.qmd`) |
+| Preferences for each secondary school | The same for the ten city secondaries, `r nrow(I$sec)` school-years | The council's Year 7 allocation factsheets (`data/factsheet_panel.rds`) |
+| Where children live | Children aged 0 to 4 (for Reception) and 10 to 14 (for Year 7) in each of `r nrow(I$origins)` Output Areas | Census 2021, via the School active travel data |
+| How far each school is | Routed walking minutes from every Output Area to every school, at 4.8 km/h | School active travel data, doi:10.5281/zenodo.24188820; routes © OpenStreetMap contributors (ODbL) |
+| School characteristics | Faith, whether infant-only, share of pupils eligible for free school meals | GIAS |
+| The furthest child offered a place | For each oversubscribed community primary, 2025 and 2026: places offered under the distance rule, and how far away the last child offered one lives | The council's 2025 and 2026 Reception factsheets (`data-raw/primary_furthest_offer.csv`) |
+
+Some details matter:
+
+- **No published data says where any school's applicants live.** The
+  model is fitted to school totals, which is its main weakness
+  (@sec-why).
+- **Schools that re-registered on the same site** (Benfield, Hangleton,
+  Moulsecoomb, Woodingdean) are treated as one school throughout.
+  **West Hove Infant's two sites** share one URN and one location, so
+  they are counted together.
+- **Three schools closed** between 2024 and 2025 (St Bartholomew's, St
+  Joseph's, St Peter's) and are not in the walking data. Their walking
+  times are straight-line distance times the city's median route
+  circuity (`r f2(I$circuity)`), at the same speed. So are pairs beyond
+  the 120-minute walking search: `r format(I$n_imputed, big.mark = ",")`
+  of `r format(I$n_pairs, big.mark = ",")` pairs, almost all to distant
+  secondaries.
+- **Free school meal shares** are missing for `r sum(I$schools$fsm_imputed)`
+  schools, which take their phase's median.
+- **The factsheets count applicants from outside the city**, while the
+  model's children all live in it.
+- **There is no split by disadvantage.** The factsheets do not publish
+  preferences by free school meal eligibility, so this page cannot show
+  disadvantaged and non-disadvantaged families separately.
+
+# The model {#sec-model}
+
+For school $j$ in year $t$, the model's preferences are
+
+$$\hat{y}_{jt} = T_t \sum_i o_i \, \frac{W_{jt}\, e^{-\beta c_{ij}}}{\sum_{k \in t} W_{kt}\, e^{-\beta c_{ik}}}$$
+
+$$W_{jt} = \exp\left(\alpha \log \mathrm{PAN}_{jt} + \delta_1 \,\mathrm{Catholic}_j + \delta_2 \,\mathrm{CofE}_j + \delta_3 \,\mathrm{Infant}_j + \delta_4 \,\mathrm{FSM}_j\right)$$
+
+| Term | Meaning |
+|---|---|
+| $\hat{y}_{jt}$ | preferences for school $j$: first preferences, or all preferences |
+| $T_t$ | the preferences families made to city schools that year (observed) |
+| $o_i$ | Output Area $i$'s share of the city's children of the age |
+| $c_{ij}$ | walking minutes from $i$ to $j$ |
+| $\beta$ | distance decay: demand halves every $\ln 2 / \beta$ minutes |
+| $W_{jt}$ | attractiveness, from the admission number and a few characteristics |
+| $k \in t$ | the schools open in year $t$ |
+
+For the secondaries the faith terms are Catholic only (GIAS codes no city
+secondary as Church of England), and one version adds the catchment term
+from the simulator, $e^{\gamma}$ when $i$ is in $j$'s catchment.
+
+**Why attractiveness is not free for every school.** In the secondary
+model each school's attractiveness is balanced to its own total. With
+only totals to fit, that would fit any distance decay perfectly, so here
+attractiveness is a function of a few characteristics and the decay is
+identified by where children live: a school ringed by young children
+should draw more than its size and character predict.
+
+**Estimation.** Poisson maximum likelihood in R (`optim`, BFGS). The
+likelihood has more than one local optimum, so $\beta$ is profiled over a
+grid with everything else refitted at each value, and the best point is
+then polished. Standard errors come from the Hessian, scaled by the
+Pearson dispersion. The code is `R/30_primary_inputs.R` and
+`R/31_primary_model.R`; the core call is
+
+```r
+fit_sim(P, "exp", c("catholic", "cofe", "infant", "fsm10"),
+        y = "pref_total", grid = c(0, 0.005, 0.01, 0.02, ..., 0.2))
+```
+
+# What the models say {#sec-results}
+
+```{r}
+#| label: tbl-beta
+#| tbl-cap: "Distance decay for each model: the estimate, its 95% interval (Hessian, dispersion-scaled), the walking minutes over which demand halves, and the fit to school totals."
+M$fit |>
+  transmute(Model = model,
+            `Decay β (95% CI)` = sprintf("%s (%s to %s)", f3(beta),
+                                         f3(beta - 1.96 * beta_se), f3(beta + 1.96 * beta_se)),
+            `Demand halves every` = ifelse(halving_min > 120, "over 2 hours",
+                                           sprintf("%.0f min", halving_min)),
+            `R² (school totals)` = f2(r2), `School-years` = n) |>
+  knitr::kable(align = "lrrrr")
+```
+
+```{r}
+#| label: fig-beta
+#| fig-cap: "The same estimates as the table: distance decay with its 95% interval, per walking minute. Zero is no distance effect."
+#| fig-height: 3.2
+M$fit |>
+  mutate(model = factor(model, rev(model)),
+         phase = ifelse(grepl("^Primary", model), "Primary", "Secondary")) |>
+  ggplot(aes(beta, model, colour = phase)) +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_errorbarh(aes(xmin = beta - 1.96 * beta_se, xmax = beta + 1.96 * beta_se), height = 0.2) +
+  geom_point(size = 2.8) +
+  scale_colour_manual(values = c(Primary = PRI, Secondary = SEC), name = NULL) +
+  labs(x = "Distance decay β (per walking minute)", y = NULL) +
+  theme_bh() + theme(legend.position = "top")
+```
+
+- **First preferences barely identify a decay at all**, for either
+  phase: β is `r f3(fit("Primary, first preferences")$beta)` for
+  primaries and `r f3(fit("Secondary, first preferences")$beta)` for
+  secondaries. Taken at face value, that says families do not weigh
+  distance, which nobody believes. What it really says is that the
+  school totals are explained by the admission numbers and the schools'
+  intakes, and give little extra information about distance.
+- **All preferences do identify one.** Each family names up to three or
+  four schools, and the nearer ones are named more often. Primary decay
+  is then `r f3(fit("Primary, all preferences")$beta)` per minute
+  (demand halves every `r round(fit("Primary, all preferences")$halving_min)`
+  minutes), against `r f3(fit("Secondary, all preferences")$beta)` for
+  secondaries (`r round(fit("Secondary, all preferences")$halving_min)` minutes),
+  or `r f3(fit("Secondary, all preferences, with catchment")$beta)` once
+  the catchment term is in. On that comparison, primary decay is about
+  twice the secondary one, as the hypothesis expects.
+- **But the primary estimate is not stable.** Its likelihood profile
+  (@fig-profile) has two dips, at about 0.01 and 0.04. Fitted to
+  2016 to 2023 only, it lands at
+  `r f3(M$oos$beta_train[M$oos$phase == "primary"])`. The standard error
+  in the table understates the uncertainty.
+
+```{r}
+#| label: fig-profile
+#| fig-cap: "How much worse the fit gets away from each model's best decay (twice the log-likelihood difference). A narrow single dip means the data pin the decay down; several dips mean they do not."
+#| fig-height: 4.4
+M$profiles |>
+  filter(grepl("all preferences", model)) |>
+  ggplot(aes(beta, dev, colour = model)) +
+  geom_line(linewidth = 0.9) + geom_point(size = 1.6) +
+  scale_colour_manual(values = c(PRI, SEC, "#7b61c9"), name = NULL) +
+  coord_cartesian(ylim = c(0, 1500)) +
+  labs(x = "Distance decay β (per walking minute)", y = "Worse than the best fit") +
+  theme_bh() + theme(legend.position = "top", legend.direction = "vertical")
+```
+
+## An independent check: the furthest child offered a place {#sec-radius}
+
+Community primaries ration places by distance: after looked-after
+children, exceptional need and siblings, places go to the children who
+live nearest. For each oversubscribed one, the council publishes how far
+away the last child offered a place lives. A model with the right decay
+should place applicants so that the places run out at about that
+distance. A model whose decay is too weak spreads applicants across the
+city, so the places run out further away; too strong, and they run out
+too close.
+
+For `r nrow(M$far)` school-years in 2025 and 2026, the model's
+applicants (all preferences, scaled to the published number considered
+under the distance rule) were ranked by straight-line distance, the
+council's measure, and the predicted radius read off where they reach the
+places offered under that rule.
+
+```{r}
+#| label: fig-radius
+#| fig-cap: "How well each decay reproduces the furthest distance offered, across the 21 oversubscribed community primary school-years: the typical ratio of predicted to published distance (1 is right), and the typical error on a log scale (lower is better)."
+#| fig-height: 3.6
+M$radius_fit |>
+  tidyr::pivot_longer(c(median_ratio, rmse_log)) |>
+  mutate(name = recode(name, median_ratio = "Typical ratio, predicted to published",
+                       rmse_log = "Typical error (log scale)")) |>
+  ggplot(aes(beta, value)) +
+  geom_hline(data = tibble(name = "Typical ratio, predicted to published", y = 1),
+             aes(yintercept = y), colour = "grey60", linetype = "31") +
+  geom_line(colour = PRI, linewidth = 0.9) + geom_point(colour = PRI, size = 2) +
+  facet_wrap(~ name, scales = "free_y") +
+  labs(x = "Distance decay β (per walking minute)", y = NULL) + theme_bh()
+```
+
+**The published distances fit best at a decay of about
+`r f2(best_r$beta)` per minute**, where the typical predicted radius is
+`r sprintf("%.0f%%", 100 * best_r$median_ratio)` of the published one. At
+the all-preferences estimate of `r f2(fit("Primary, all preferences")$beta)`,
+the model predicts radii about half what the council reports: families
+are travelling further than that decay allows. So this check sides with
+the weaker of the two dips, and puts primary decay close to the secondary
+one, not twice it.
+
+The check is rough. It ignores children offered a higher preference
+elsewhere, who drop out of a school's queue; applicants from outside the
+city; and the difference between straight-line and walking distance.
+But it uses information the school totals do not have, which is why it
+is worth more than its size suggests.
+
+## How well the totals fit
+
+```{r}
+#| label: fig-schools
+#| fig-cap: !expr paste0("All preferences for each primary school in ", max(M$fits$prim_all$pred$year), ", published against modelled (all-preferences model). The line is a perfect fit.")
+#| fig-height: 5.5
+lab <- M$school_fit |> mutate(r = obs / pred) |> filter(r > 1.6 | r < 0.6)
+p <- ggplot(M$school_fit, aes(pred, obs)) +
+  geom_abline(colour = "grey60", linetype = "31") +
+  geom_point(colour = PRI, size = 2.4, alpha = 0.8) +
+  labs(x = "Modelled preferences", y = "Published preferences") + theme_bh()
+if (requireNamespace("ggrepel", quietly = TRUE)) {
+  p + ggrepel::geom_text_repel(data = lab, aes(label = School), size = 3, colour = INK)
+} else p + geom_text(data = lab, aes(label = School), size = 3, colour = INK, vjust = -0.8)
+```
+
+The model reproduces school totals reasonably well (R² about
+`r f2(fit("Primary, all preferences")$r2)` across all school-years), but
+most of that comes from admission numbers and intakes, not from geography.
+Out of sample, trained on 2016 to 2023 and predicting 2024 to 2026,
+across closures and re-registrations, R² is
+`r f2(M$oos$r2_test[M$oos$phase == "primary"])` for primaries.
+
+**Attractiveness.** In the all-preferences model, schools with more pupils
+eligible for free school meals draw fewer preferences (each 10 points of
+FSM share, `r f2(ft("prim_all")$par[["fsm10"]])` on the log scale), and so
+do faith schools once their intake is allowed for. These are associations
+with whatever the FSM share stands in for, and not measures of quality.
+
+# Why the data cannot yet settle it {#sec-why}
+
+1. **Admission numbers follow demand.** The council sets places where
+   children are, so a school's size already carries much of the
+   geography. Whatever the model learns about distance has to come from
+   the part of demand that admission numbers do not already explain.
+2. **Totals hide where applicants come from.** Two very different
+   geographies of demand can produce the same total for every school.
+3. **Primary rationing is by distance, not catchment.** In this city,
+   community primaries give the remaining places to the nearest
+   applicants, so offers are spatial by rule. That is a different thing
+   from families preferring nearby schools, and the model of preferences
+   should not be confused with it.
+4. **Walking time is a fair common yardstick, but not how secondary
+   pupils travel.** On the walk-and-bus times the simulator uses, the
+   secondary decay is set rather than fitted, so the two cannot yet be
+   compared on that scale.
+
+# What would settle it {#sec-next}
+
+- **Applications by home area.** Preferences for each school counted by
+  where applicants live (postcode sector, LSOA or ward). The secondary
+  model's catchment-level preference table, from the council's evidence
+  to the Schools Adjudicator, is exactly this kind of table, and it is
+  what lets the secondary model fit catchment terms. A primary version
+  would let both the decay and each school's attractiveness be fitted
+  properly.
+- **More years of furthest-distance figures.** The factsheets from 2016
+  onwards publish them for each oversubscribed community school. Adding
+  them would turn the check in @sec-radius into a fitted constraint.
+- **Births and Reception cohorts by small area.** The model uses Census
+  2021 children aged 0 to 4 for every year; the cohorts have shifted
+  since.
+
+Then: a second iteration that fits decay and attractiveness jointly to
+totals, furthest distances and, if it can be obtained, applications by
+area, and only then a primary tab in the simulator.
