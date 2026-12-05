@@ -37,8 +37,8 @@
 #   data-raw/private/primary_closure_panel.rds (R/38; every school named)
 #   data/primary_light_cuts.rds
 #   data/primary_closures.rds
-# Output (gitignored, because it names open schools):
-#   data-raw/private/primary_warning_lights.rds
+# Output (public; the page names every open school, by decision of the author, 5 Dec 2026):
+#   data/primary_warning_lights.rds (lights, scores, levers; read by primary_warning_lights.qmd)
 # ======================================================================
 
 source(here::here("R", "00_core.R"))
@@ -140,10 +140,64 @@ pts <- st_transform(st_as_sf(now, coords = c("easting", "northing"), crs = 27700
 now[, `:=`(lon = st_coordinates(pts)[, 1], lat = st_coordinates(pts)[, 2])]
 now_lights <- cur[year == NOW & cid %in% now$cid]
 
-saveRDS(list(lights = LIGHTS, cur = cur, score = score, back = back, city = city, now = now,
-             now_lights = now_lights, now_year = NOW, built_at = Sys.time()),
-        file.path(ROOT, "data-raw", "private", "primary_warning_lights.rds"))
-message("Saved data-raw/private/primary_warning_lights.rds")
+# ---- What would move the dial ------------------------------------------------------------
+# For each light that is not green: the value that would make it amber and the value that
+# would make it green, as the same thresholds (England's 10th/25th percentile for that year,
+# or the local lines), in practical units where possible, and how many score points
+# turning it green is worth.
+# Path out of the zone: lights are fixed in order of points gained until the score drops
+# below the next line down (red 35 -> amber, amber 15 -> green).
+pop_all <- as.data.table(bh_data("primary_flows_intake.rds")$pop_all)
+pop_last <- pop_all[order(year)][, .SD[.N], by = urn][, .(cid = as.integer(urn), pref_total, expected)]
+ctx <- bh[order(cid, year)][!is.na(income), .SD[.N], by = cid][, .(cid, income, capacity, pupils_fin = pupils)]
+ctx_adm <- bh[order(cid, year)][!is.na(pan), .SD[.N], by = cid][, .(cid, pan, offers = rec_fill * pan / 100)]
+ctx <- merge(merge(merge(now[, .(cid, score, weight_shown_abs = weight_shown * sum(LIGHTS$weight))], ctx, by = "cid", all.x = TRUE),
+                   ctx_adm, by = "cid", all.x = TRUE), pop_last, by = "cid", all.x = TRUE)
+lv <- merge(now_lights[light != "green", .(cid, var, value, light, weight, p10, p25, p75, p90, obs_year)],
+            LIGHTS[, .(var, label, dir)], by = "var")
+lv <- merge(lv, ctx, by = "cid")
+lv[, `:=`(to_green = fcase(var == "rec_fill", 90, var == "popularity", 0.90, var == "ofs_score", 0, dir > 0, p75, default = p25),
+          to_amber = fcase(var == "rec_fill", 75, var == "popularity", 0.75, var == "ofs_score", 1, dir > 0, p90, default = p10))]
+lv[, points := 100 * weight * fifelse(light == "red", 1, 0.5) / weight_shown_abs]
+k <- function(x) sprintf("£%sk", prettyNum(round(x / 1000), big.mark = ","))
+lv[, action := fcase(
+  var == "in_year_pct", sprintf("Bring the in-year balance up to %+.1f%% of income (now %+.1f%%): about %s a year better.",
+                                to_green, value, k((to_green - value) / 100 * income)),
+  var == "reserve_pct", sprintf("Rebuild the reserve to %+.1f%% of income (now %+.1f%%): about %s.",
+                                to_green, value, k((to_green - value) / 100 * income)),
+  var == "leave_rate", sprintf("Keep teachers leaving to %.0f%% a year or less (last year %.0f%%).", to_green, value),
+  var == "sick_days", sprintf("Teacher sickness below %.1f days per teacher (now %.1f).", to_green, value),
+  var == "util", sprintf("Fill %.0f%% of capacity (now %.0f%%): about %d more pupils, or about %d fewer places.",
+                         to_green, value, pmax(0L, as.integer(ceiling(to_green / 100 * capacity - pupils_fin))),
+                         pmax(0L, as.integer(ceiling(capacity - pupils_fin / (to_green / 100))))),
+  var == "income_pp", sprintf("Income per pupil at or below £%s (now £%s). For a small school this mostly means more pupils (about %d at today's income) or sharing costs, for example by federating.",
+                              prettyNum(round(to_green, -1), big.mark = ","), prettyNum(round(value, -1), big.mark = ","),
+                              pmax(0L, as.integer(ceiling(income / to_green - pupils_fin)))),
+  var == "pupils_chg3", sprintf("A roll falling no faster than %+.0f%% over three years (now %+.0f%%), which mostly follows the area's birth numbers.", to_green, value),
+  var == "rec_fill", sprintf("Offer 90%% of Reception places (now %.0f%%): about %d more offers, or an admission number of %d.",
+                             value, pmax(0L, as.integer(ceiling(0.9 * pan - offers))), as.integer(floor(offers / 0.9 / 15) * 15)),
+  var == "popularity", sprintf("First preferences at 0.9 of what size and location predict (now %.2f): about %d more first preferences.",
+                               value, pmax(0L, as.integer(ceiling(0.9 * expected - pref_total)))),
+  var == "ofs_score", "A Good, or Expected standard, outcome at the next inspection.",
+  default = NA_character_)]
+lv[var == "rec_fill" & as.integer(floor(offers / 0.9 / 15) * 15) < 15,
+   action := sprintf("Offer 90%% of Reception places (now %.0f%%): about %d more offers.", value, as.integer(ceiling(0.9 * pan - offers)))]
+setorder(lv, cid, -points)
+lv[, `:=`(after = score - cumsum(points)), by = cid]
+lv[, line := fifelse(score >= 35, 35, 15)]
+lv[, on_path := { a <- after; first_below <- which(a < line)[1]; if (is.na(first_below)) rep(TRUE, .N) else seq_len(.N) <= first_below }, by = cid]
+path <- lv[on_path == TRUE, .(n_steps = .N, final = min(after), reaches = fifelse(min(after) < line[1], fifelse(line[1] == 35, "amber", "green"), "not below the line")),
+           by = cid]
+lv[, to_green_path := { fb <- which(after < 15)[1]; if (is.na(fb)) rep(TRUE, .N) else seq_len(.N) <= fb }, by = cid]
+path <- merge(path, lv[to_green_path == TRUE, .(n_to_green = .N, final_green = min(after)), by = cid], by = "cid")
+now <- merge(now, path, by = "cid", all.x = TRUE)
+
+saveRDS(list(lights = LIGHTS, back = back, city = city, now = now, now_lights = now_lights, levers = lv,
+             score_hist = score[closer == FALSE, .(cid, year, score)],
+             now_year = NOW, built_at = Sys.time()),
+        file.path(DATA, "primary_warning_lights.rds"))
+message("Saved data/primary_warning_lights.rds")
+print(lv[cid == now[which.max(score), cid], .(label, light, points = round(points, 1), after = round(after), on_path, action)])
 print(LIGHTS[, .(label, weight = round(weight, 3), dir, source)])
 print(back[order(short, year), .(short, year, decided_in, score = round(score), no_ofs = round(score_no_ofsted), rank, n_sch)])
 print(city, digits = 3)

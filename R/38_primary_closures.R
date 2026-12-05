@@ -126,6 +126,17 @@ national <- data.table(model = c("Rolls and finance", "Plus workforce"),
                        rbind(boot_auc(te, "p_base"), boot_auc(te, "p_wf")),
                        train_rows = nrow(mm[year %in% TRAIN]), test_rows = nrow(te), test_closures = sum(te$y))
 setnames(national, c("V1", "V2"), c("lo", "hi"))
+# ROC curves on the test years (aggregate points only), and the full coefficient table
+roc_pts <- function(p, y, lab) {
+  o <- order(-p); tp <- cumsum(y[o]) / sum(y); fp <- cumsum(1 - y[o]) / sum(1 - y)
+  keep <- unique(c(1, round(seq(1, length(o), length.out = 400)), length(o)))
+  data.table(model = lab, fpr = c(0, fp[keep]), tpr = c(0, tp[keep]))
+}
+roc <- rbind(roc_pts(te$p_base, te$y, "Rolls and finance"), roc_pts(te$p_wf, te$y, "Plus workforce"))
+# share of closures caught when flagging the top 5% and 10% of schools by score
+catch <- te[, .(top5 = mean(p_wf >= quantile(p_wf, 0.95)[[1]] & y == 1) / mean(y), top10 = mean(p_wf >= quantile(p_wf, 0.90)[[1]] & y == 1) / mean(y))]
+coefs <- as.data.table(summary(fit_wf)$coefficients, keep.rownames = "term")
+setnames(coefs, c("term", "estimate", "se", "z", "p"))
 co <- summary(fit_wf)$coefficients
 sds <- sapply(c(V_BASE, V_WF), function(v) if (is.logical(mm[[v]])) 1 else sd(mm[[v]]))
 effects <- rbindlist(lapply(c(V_BASE, V_WF), function(v) {
@@ -290,7 +301,7 @@ saveRDS(list(closers = CLOSERS, national = national, effects = effects, wf_profi
              lead = lead, med_bh = med_bh, middle_street = ms, timeline = timeline,
              others_dist = bh[!(closer) & !(merger), .(year, p_base, p_wf, util, in_year_pct, reserve_pct,
                                                         leave_rate, sick_days, rec_fill, popularity)],
-             ofsted_test = ofsted_test,
+             ofsted_test = ofsted_test, roc = roc, catch = catch, coefs = coefs,
              signals = signals, train = TRAIN, test = TEST, built_at = Sys.time()),
         file.path(DATA, "primary_closures.rds"))
 # National percentiles by year, for the warning lights in R/39 (aggregates only)

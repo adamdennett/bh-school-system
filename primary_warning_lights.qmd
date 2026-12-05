@@ -1,0 +1,279 @@
+---
+title: "Primary schools: warning lights"
+subtitle: "The signs that came before closures in England, school by school across Brighton & Hove, and what would move each school out of the risk zone"
+author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
+date: today
+abstract: |
+  Across England, the primary schools that closed showed recognisable warning signs in
+  their published data in the years before: falling and emptying rolls, money running
+  out, staff leaving and, locally, fewer families putting them first. This page puts a
+  green, amber or red light on each of those signs for every open primary in Brighton &
+  Hove, weights each light by how strongly it went before closure nationally, and says
+  for each school what would take it out of the risk zone. A red school is not a school
+  that will close. It is a school whose figures look like those of schools that did, and
+  that should be first in line for support.
+---
+
+```{r}
+#| label: setup
+#| include: false
+source(here::here("R", "00_core.R"))
+suppressPackageStartupMessages({ library(data.table); library(htmltools); library(leaflet) })
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 150, echo = FALSE)
+W <- bh_data("primary_warning_lights.rds")
+OT <- bh_data("primary_closures.rds")$ofsted_test
+L <- W$lights; now <- W$now[order(-score)]; nl <- W$now_lights; lv <- W$levers
+COL <- c(green = "#2e9e5b", amber = "#f0a202", red = "#d7263d", none = "#c8c8c8")
+n_now <- nrow(now)
+ordn <- function(n) paste0(n, ifelse(n %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]))
+fmt_val <- function(var, v) {
+  f <- L$fmt[match(var, L$var)]
+  vapply(seq_along(v), function(i) if (var[i] == "income_pp") sprintf(f[i], prettyNum(round(v[i], -1), big.mark = ","))
+         else sprintf(f[i], v[i]), "")
+}
+nl[, txt := fmt_val(var, value)]
+nl[var == "ofs_score", `:=`(txt = c("Good or better", "Below good", "Serious concern")[value + 1],
+                           band_text = sub(" \\(grade at 31 Aug\\)", " (year-end grade)", ofs_text))]
+nl[, ord := match(var, L$var)]
+n_red <- sum(now$overall == "red"); n_amber <- sum(now$overall == "amber"); n_green <- sum(now$overall == "green")
+```
+
+::: {.callout-important}
+## What this page does and does not say
+It does **not** say that any school will close. The lights show where a school's
+published figures look like those of the English primaries that went on to close.
+They are a reason for the council, the diocese or the trust to talk to the school
+and to support it, and a check on whether that support is working. Most of the signs
+are about pupil numbers and money that the school does not control alone: births are
+falling across the city, and a school in an area with fewer children will empty
+whatever it does.
+:::
+
+Today `r n_red` of the city's `r n_now` open primaries are red, `r n_amber` amber and `r n_green` green.
+
+# How the lights work {#sec-how}
+
+Each school has ten lights, each green, amber or red:
+
+- **Seven signals from the national closure model.** These are teachers leaving, in-year balance, the change in pupils over three years, income per pupil, pupils against capacity, revenue reserve and teacher sickness.
+  - Each is judged against all of England's primaries in the same year.
+  - Red means the school is in the worst 10% nationally; amber means the worst 10–25%.
+  - The model comes from *[Could the closures have been seen coming?](primary_closures.qmd)*.
+- **Two local admissions signals:** Reception places filled, and popularity (first preferences against what a school's size and location would draw).
+  - These have no national figures, so they use fixed lines.
+  - Reception places: red below 75% of places offered, amber below 90%.
+  - Popularity: red below 0.75, amber below 0.90.
+- **Ofsted.**
+  - Red: Inadequate, a category of concern, or a report-card area needing urgent improvement.
+  - Amber: Requires improvement, a report-card area that needs attention, or a later ungraded visit that raised concerns.
+
+**Weights and score.**
+
+- **Width:** each light's width is its weight, the size of its effect in the national model. Precisely, it is how far one standard deviation moves the odds of closing within two years, |log odds ratio|.
+- **Admissions signals:** these are not in that model, so each takes the weight of *pupils as % of capacity*, the nearest national measure. That is a choice, not an estimate.
+- **Ofsted's weight:** this comes from the test in [the closures page](primary_closures.qmd#sec-ofsted).
+- **Score:** the weighted share of the band that is lit, with red counting fully and amber half, on a scale of 0 to 100.
+- **Map colours:** a school is red at 35 or more and amber at 15 or more. In a typical year that marks about the city's top tenth and top quarter.
+
+```{r}
+#| label: weights
+div(class = "tt-band key",
+  lapply(seq_len(nrow(L)), function(i) div(style = sprintf("flex-grow:%.3f;background:#6c5ce7;", L$weight[i]),
+                                          title = sprintf("%s: weight %.2f", L$label[i], L$weight[i]), L$short[i])))
+```
+
+```{r}
+#| label: tbl-weights
+L[, .(Light = label, Weight = sprintf("%.2f", weight),
+      `Judged against` = fcase(source == "national", "England's primaries, same year", source == "local", "Fixed local line", default = "Ofsted outcome"),
+      `Worse when` = fcase(var == "ofs_score", "graded lower", dir > 0, "higher", default = "lower"))] |>
+  knitr::kable(caption = "The ten lights, widest first. Weights are |log odds ratio| per standard deviation from the national model of primary closure, fitted on England's primaries, 2017-18 to 2020-21.")
+```
+
+# What would move the dial {#sec-dial}
+
+Each card lists, for every light that is not green, the figure that would turn it
+green: the national 25th percentile (or 75th, where higher is worse), or the local
+line. Where possible the figure is put in practical terms: pounds a year, pupils,
+places or first preferences. The figures come from the school's own latest returns.
+
+The levers are listed in order of how many score points each is worth. The ones
+marked **▶** are the shortest route out of the zone: fixing them in order
+takes a red school below 35 (amber) or an amber school below 15 (green).
+
+Some levers are in the school's hands, such as spending, staffing and how it presents itself to
+families. Others are not. A roll falling with local births, or a high cost per
+pupil in a small school, usually needs a decision about places: a lower admission
+number, sharing a head or business manager, or federating. That is what the council
+and the dioceses can bring.
+
+```{r}
+#| label: card-fn
+card <- function(id, full = FALSE) {
+  s <- now[cid == id]; li <- nl[cid == id]
+  li <- merge(L[, .(var, short, label, weight)], li[, .(var, light, txt, band_text, obs_year)], by = "var", all.x = TRUE)[order(-weight)]
+  li[is.na(light), light := "none"]
+  band <- div(class = "tt-band", lapply(seq_len(nrow(li)), function(i)
+    div(style = sprintf("flex-grow:%.3f;background:%s;", li$weight[i], COL[[li$light[i]]]), li$short[i])))
+  rows <- lapply(seq_len(nrow(li)), function(i) tags$tr(
+    tags$td(span(class = "dot", style = sprintf("background:%s", COL[[li$light[i]]]))),
+    tags$td(li$label[i]),
+    tags$td(class = "v", if (li$light[i] == "none") "no data" else li$txt[i]),
+    tags$td(class = "b", li$band_text[i], if (!is.na(li$obs_year[i])) span(class = "yr", li$obs_year[i]))))
+  l <- lv[cid == id]
+  dial <- if (s$overall == "green") div(class = "tt-dial", "In the green: no light is far enough off to lift the score above 15.") else {
+    tgt <- if (s$overall == "red") "amber" else "green"
+    path <- l[on_path == TRUE]
+    lab <- L$short[match(path$var, L$var)]
+    summary <- sprintf("To %s: %s (score %d → %d).", tgt, paste(L$label[match(path$var, L$var)], collapse = " + "),
+                       round(s$score), round(min(path$after)))
+    if (s$overall == "red") summary <- paste(summary, sprintf("To green: %d lights.", s$n_to_green))
+    div(class = "tt-dial",
+        div(class = "ds", summary),
+        if (full) tags$ul(lapply(seq_len(nrow(l)), function(i)
+          tags$li(class = if (l$on_path[i]) "on" else NULL,
+                  span(class = "pts", sprintf("%s−%.0f", if (l$on_path[i]) "▶ " else "", l$points[i])), " ", l$action[i]))))
+  }
+  div(class = paste("tt-card", if (full) "full"),
+      div(class = "tt-head", style = sprintf("background:%s", COL[[s$overall]]),
+          div(class = "nm", s$name),
+          div(class = "sc", span(class = "big", round(s$score)), span("/100")),
+          div(class = "rk", sprintf("%s of %d in the city", ordn(s$rank), n_now))),
+      band,
+      tags$table(class = "tt-tab", rows),
+      dial,
+      div(class = "tt-foot", sprintf("%s pupils%s · %d red, %d amber", prettyNum(round(s$pupils), big.mark = ","),
+                                    if (isTRUE(s$academy)) " · academy" else "", s$n_red, s$n_amber)))
+}
+```
+
+```{=html}
+<style>
+.tt-card{width:330px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25);background:#fff;font-size:12px;line-height:1.3;color:#222;display:inline-block;margin:6px;vertical-align:top;white-space:normal}
+.tt-card.full{width:360px}
+.tt-head{color:#fff;padding:8px 10px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm sc" "rk sc"}
+.tt-head .nm{grid-area:nm;font-weight:700;font-size:14px}
+.tt-head .rk{grid-area:rk;opacity:.9}
+.tt-head .sc{grid-area:sc;text-align:right;align-self:center}
+.tt-head .big{font-size:26px;font-weight:800}
+.tt-band{display:flex;height:22px;margin:6px 8px;gap:2px}
+.tt-band div{color:#fff;font-size:9px;text-align:center;overflow:hidden;line-height:22px;border-radius:3px;min-width:0}
+.tt-band.key{height:30px;margin:0 0 8px 0}
+.tt-band.key div{line-height:30px;font-size:11px}
+.tt-tab{width:calc(100% - 16px);margin:0 8px 4px 8px;border-collapse:collapse}
+.tt-tab td{padding:2px 3px;border-top:1px solid #eee;vertical-align:middle}
+.tt-tab td.v{text-align:right;white-space:nowrap}
+.tt-tab td.b{color:#666;font-size:10px}
+.tt-tab .yr{color:#aaa;margin-left:4px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%}
+.tt-dial{margin:2px 8px 4px;padding:6px 8px;background:#f4f2fb;border-radius:6px;font-size:11px}
+.tt-dial .ds{font-weight:600}
+.tt-dial ul{margin:4px 0 0 0;padding-left:0;list-style:none}
+.tt-dial li{margin:3px 0;color:#444}
+.tt-dial li.on{color:#111}
+.tt-dial .pts{display:inline-block;min-width:34px;font-weight:700;color:#6c5ce7}
+.tt-foot{padding:4px 10px 8px;color:#555;font-size:11px}
+.leaflet-tooltip.tt{padding:0;border:none;background:transparent;box-shadow:none}
+.leaflet-tooltip.tt:before{display:none}
+.card-grid{display:flex;flex-wrap:wrap}
+</style>
+```
+
+# Map {#sec-map}
+
+Hover over a school to see its card; on a touch screen, tap it. Circle size shows
+the number of pupils. The layer menu, top right, switches the colour from the
+overall score to any single light.
+
+```{r}
+#| label: map
+cards <- lapply(now$cid, function(id) HTML(as.character(card(id))))
+rad <- 4 + 0.6 * sqrt(now$pupils)
+m <- leaflet(now, height = 700, options = leafletOptions(minZoom = 11)) |> add_basemap() |> setView(-0.14, 50.84, 12.5)
+add_layer <- function(m, cols, group) addCircleMarkers(m, lng = now$lon, lat = now$lat, radius = rad, fillColor = unname(COL[cols]),
+  fillOpacity = 0.9, color = "#333", weight = 1, group = group, label = cards, popup = cards,
+  labelOptions = labelOptions(className = "tt", direction = "auto", offset = c(12, 0)),
+  popupOptions = popupOptions(maxWidth = 350, minWidth = 330))
+m <- add_layer(m, now$overall, "Overall score")
+for (i in seq_len(nrow(L))) {
+  lc <- nl[var == L$var[i]][match(now$cid, cid), light]; lc[is.na(lc)] <- "none"
+  m <- add_layer(m, lc, L$label[i])
+}
+m |> addLayersControl(baseGroups = c("Overall score", L$label), options = layersControlOptions(collapsed = TRUE)) |>
+  addLegend("bottomleft", colors = unname(COL), labels = c("Green", "Amber", "Red", "No data"), opacity = 0.9)
+```
+
+# Every school {#sec-every}
+
+The schools are in order of score. The figures are for `r W$now_year` or the latest year published, which is shown on each line.
+The numbers in purple are the score points each lever is worth.
+
+```{r}
+#| label: grid
+div(class = "card-grid", lapply(now$cid, card, full = TRUE))
+```
+
+# Would it have picked out the closures? {#sec-back}
+
+The lights were rebuilt for every year since 2014-15 from what was published at the
+time. The lines are the four schools that closed. The grey band is the middle half
+of the city's other primaries, and the dashed line their top tenth.
+
+```{r}
+#| label: fig-back
+#| fig-cap: "Warning scores for the four schools that closed, against the city's other primaries (grey: middle half; dashed: top tenth). Hollow points mark the year the closure, or for Middle Street the intervention, began."
+#| fig-height: 5
+B <- copy(W$back)[, yr := as.integer(substr(year, 1, 4))]
+Cc <- copy(W$city)[, yr := as.integer(substr(year, 1, 4))]
+city_q <- W$score_hist[, .(p25 = quantile(score, .25), p75 = quantile(score, .75)), by = year][, yr := as.integer(substr(year, 1, 4))]
+ggplot() +
+  geom_ribbon(data = city_q, aes(yr, ymin = p25, ymax = p75), fill = "grey85") +
+  geom_line(data = Cc, aes(yr, p90), linetype = "22", colour = "grey40") +
+  geom_line(data = B, aes(yr, score, colour = short), linewidth = 1) +
+  geom_point(data = B, aes(yr, score, colour = short), size = 2) +
+  geom_point(data = B[year == decided_in], aes(yr, score, colour = short), size = 5, shape = 21, fill = "white", stroke = 1.5) +
+  scale_x_continuous(breaks = 2014:2025, labels = sprintf("%02d-%02d", 14:25, 15:26)) +
+  labs(x = NULL, y = "Warning score (0-100)", colour = NULL) + theme_bh() + theme(legend.position = "top")
+```
+
+```{r}
+#| label: tbl-back
+dy <- as.integer(substr(B$decided_in, 1, 4))
+B[yr >= dy - 2 & yr <= dy][order(short, year),
+  .(School = short, Year = year, Score = round(score), `Without Ofsted` = round(score_no_ofsted),
+    `Rank in city` = sprintf("%d of %d", rank, n_sch))] |>
+  knitr::kable(caption = "Scores in the two years before the decision and the year itself, with and without the Ofsted light.")
+```
+
+```{r}
+#| include: false
+bk <- function(s, y) B[short == s & year == y]
+```
+
+- **St Peter's and St Bartholomew's** were in the city's top five for several years before the council's proposal in November 2023.
+- **St Joseph's** was high in most years and rose to `r ordn(bk("St Joseph's", "2024-25")$rank)` in the year its governors proposed closure.
+- **Middle Street** was the hardest case. Its score crossed 35 in 2022-23, when the workforce census showed more than half its teachers had left over the previous year. It was never at the very top until after the intervention, because its roll held up. The lights would have put it on a watch list, not at the head of one.
+
+Adding Ofsted changes very little. Scores with and without it correlate at
+`r sprintf("%.3f", cor(now$score, now$score_no_ofsted))` across the city's schools today. A Requires
+improvement grade goes with closure, but mostly because those schools are already the
+small, emptying ones the other lights catch. The test is on
+[the closures page](primary_closures.qmd#sec-ofsted).
+
+# Data and method {#sec-method}
+
+- **Finance:** DfE Consistent Financial Reporting (maintained schools) and the Academies Accounts Return, 2014-15 to 2025-26. These give the reserve, in-year balance, income per pupil, pupils against capacity and the three-year change in pupils. Academies' accounts arrive a year later, so their latest figures are a year older.
+- **Workforce:** DfE School Workforce in England, school level. This gives the share of teachers in post in one November who had left the school by the next, and days of sickness absence per teacher.
+- **Admissions:** the council's primary allocation factsheets, giving Reception places, offers and first preferences, and popularity from the [intake model](primary_intake.qmd#sec-popularity).
+- **Ofsted:**
+  - year-end management information, as at 31 August 2018 to 2023;
+  - for the current light, the latest-inspection file as at 30 September 2026, using the new report-card areas where a school has had one.
+- **National comparisons:** each year's 10th, 25th, 75th and 90th percentiles across England's open primaries with at least ten pupils.
+- **Freshness:** each light uses the school's latest value, up to two years old.
+- **Code:** `R/38_primary_closures.R` (the national model, the Ofsted test and the percentiles) and `R/39_primary_warning_lights.R` (lights, weights, scores and levers).
+- **Limits:**
+  - The weights come from England as a whole, and a light is a flag rather than a forecast.
+  - Small schools' figures swing more from year to year.
+  - Income per pupil lights up for small schools whatever their finances.
+  - Church schools' first preferences depend partly on faith criteria.
+  - The lever figures move one signal at a time, holding the rest; in practice they interact. For example, more pupils also raises income and lowers cost per pupil.

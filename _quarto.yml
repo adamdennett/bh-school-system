@@ -11,6 +11,7 @@ project:
     - primary_intake.qmd
     - primary_children.qmd
     - primary_closures.qmd
+    - primary_warning_lights.qmd
 
 website:
   title: "Brighton Secondary Schools"
@@ -33,6 +34,8 @@ website:
             text: "Where the children live, how far schools reach"
           - href: primary_closures.qmd
             text: "Could the closures have been seen coming?"
+          - href: primary_warning_lights.qmd
+            text: "Warning lights for every school"
           - href: primary.qmd
             text: "Method and full results"
       - href: https://adamdennett.github.io/school_attainment_tool/nov_2026_talk.html

@@ -31,9 +31,11 @@ yrnum <- function(y)as.integer(substr(y, 1, 4)) + 0.5        # academic year mid
 ## What this page does and does not say
 
 The four schools named here have closed, and their closures are public.
-No open school is named: where the warning signs also flag schools that
-did not close, they appear only as counts. A high score is a reason to
-look closer, not a prediction that a school will close.
+Open schools are not named on this page; where the signals also flag schools that
+did not close, they appear here only as counts. Every open primary is shown, by name,
+on [Warning lights](primary_warning_lights.qmd), which turns these signals into green,
+amber and red lights for each school. A high score is a reason to look closer and to
+support a school, not a prediction that it will close.
 :::
 
 # The four closures {#sec-four}
@@ -106,6 +108,75 @@ strong signal on its own (odds ratio
 the workforce measures does not improve the ranking overall: across
 England, a school losing teachers is usually also losing pupils and
 money, which the model already sees.
+
+```{r}
+#| label: fig-roc
+#| fig-cap: "ROC curves on the test years, 2021-22 to 2023-24: the share of schools that closed within two years caught (vertical) against the share of schools that stayed open flagged on the way (horizontal), as the bar is lowered. The diagonal is guessing."
+#| fig-height: 4.5
+#| fig-width: 5.5
+ggplot(C$roc, aes(fpr, tpr, colour = model)) + geom_abline(colour = GREY, linetype = "22") + geom_line(linewidth = 1) +
+  scale_colour_manual(values = c("Rolls and finance" = INK, "Plus workforce" = PRI), name = NULL) +
+  scale_x_continuous(labels = percent) + scale_y_continuous(labels = percent) + coord_equal() +
+  labs(x = "Open schools flagged", y = "Closing schools caught") + theme_bh(10) + theme(legend.position = "top")
+```
+
+In practical terms: flagging the 5% of England's primaries with the highest
+scores each year would have caught `r round(100 * C$catch$top5)`% of the schools that closed within two
+years in the test period, and the top 10% would have caught `r round(100 * C$catch$top10)`%.
+
+```{r}
+#| label: tbl-coefs
+lab2 <- c("(Intercept)" = "Intercept", lab, academyTRUE = "Academy")
+C$coefs[, .(Term = lab2[term], Estimate = sprintf("%.4f", estimate), SE = sprintf("%.4f", se), z = sprintf("%.2f", z),
+            p = ifelse(p < 0.001, "<0.001", sprintf("%.3f", p)))] |>
+  knitr::kable(caption = "The national model with workforce measures: coefficients on the log-odds scale, per unit of each measure (percentages in points, income per pupil logged), fitted on England's primaries 2017-18 to 2020-21. R: glm(y ~ log_pupils + chg3 + util_c + res + iy + ipp + area_primary_chg + academy + leave + sick + tchg + lead, family = binomial).")
+```
+
+## Does Ofsted add anything? {#sec-ofsted}
+
+Ofsted's year-end grades (as at 31 August 2018 to 2023) were added to the model on
+the same `r format(C$ofsted_test$rows, big.mark = ",")` school-years, `r C$ofsted_test$years[1]` to `r C$ofsted_test$years[2]`. Three fits on identical rows:
+
+- Ofsted alone;
+- rolls, finance and workforce;
+- both together.
+
+```{r}
+#| label: fig-ofsted
+#| fig-cap: "Odds of closing within two years for Requires improvement and Inadequate against Good or better, with 95% intervals. The line at 1 means no difference."
+#| fig-height: 3.2
+#| fig-width: 7
+OT <- C$ofsted_test
+ggplot(OT$or, aes(or, grade, colour = model)) + geom_vline(xintercept = 1, colour = GREY) +
+  geom_pointrange(aes(xmin = lo, xmax = hi), position = position_dodge(width = 0.5)) +
+  scale_colour_manual(values = c("Ofsted alone" = SEC, "With rolls, finance and workforce" = PRI), name = NULL) +
+  scale_x_log10() + labs(x = "Odds ratio (log scale)", y = NULL) + theme_bh(12) + theme(legend.position = "top")
+```
+
+```{r}
+#| label: tbl-ofsted
+OT$or[, .(Model = model, Grade = grade, `Odds ratio` = f2(or), `95% interval` = sprintf("%s to %s", f2(lo), f2(hi)), p = signif(p, 2))] |>
+  knitr::kable(caption = paste("Odds ratios against Good or better. R:", OT$formula, "(and y ~ ofs_ri + ofs_inad for Ofsted alone)."))
+```
+
+```{r}
+#| label: tbl-ofsted-auc
+OT$auc[, .(Model = model, `Test AUC` = sprintf("%.3f", auc), `95% interval` = sprintf("%.3f to %.3f", lo, hi))] |>
+  knitr::kable(caption = sprintf("Out of sample, trained %s to %s and tested %s to %s (bootstrap by school).", OT$train[1], OT$train[3], OT$test[1], OT$test[3]))
+```
+
+- **Requires improvement goes with closure, but mostly through the other signals.**
+  - On its own it multiplies the odds by `r sprintf("%.1f", OT$or[model == "Ofsted alone" & grade == "Requires improvement", or])`.
+  - With rolls, finance and staffing in the model, that falls to `r f2(OT$or[model != "Ofsted alone" & grade == "Requires improvement", or])`.
+  - The schools judged RI tend to be the small, emptying schools with deficits that the model already sees.
+- **Inadequate shows no clear link to closure.**
+  - Few schools are rated Inadequate, so the interval is wide.
+  - An Inadequate maintained school is usually made a sponsored academy rather than closed.
+- **Ofsted hardly improves the ranking.**
+  - The likelihood-ratio test for adding the two grades gives p = `r signif(OT$lr[2, "Pr(>Chi)"], 2)`.
+  - The test AUC moves from `r sprintf("%.3f", OT$auc$auc[1])` to `r sprintf("%.3f", OT$auc$auc[2])`.
+- **It is still on the warning lights, as a narrow light.** Its weight there is
+  `r f2(OT$weight)`: one standard deviation on a 0/1/2 scale (Good or better, RI, Inadequate), from the same model with Ofsted as a single term.
 
 # Where the four schools ranked in the city {#sec-ranks}
 
@@ -288,5 +359,7 @@ and governance were received and acted on.
   March of a year count in the academic year that March falls in.
 - **Closures:** GIAS, with Middle Street's final year set to 2025-26 from
   the council's decision; Hertford Junior's 2024 amalgamation is left out.
-- **Code:** `R/38_primary_closures.R`. Scores for every school are kept
-  in a private file and not published.
+- **Ofsted:** year-end management information as at 31 August 2018 to
+  2023 (gov.uk official statistics), each used for the year that starts the next day.
+- **Code:** `R/38_primary_closures.R`; the lights for every open school are
+  built by `R/39_primary_warning_lights.R`.
