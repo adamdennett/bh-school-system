@@ -1,0 +1,333 @@
+---
+title: "Primary schools: where the children live and how far schools reach"
+subtitle: "Children aged 4 to 10 by postcode, and the published furthest distance offered by each oversubscribed school, 2016 to 2026"
+author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
+date: today
+abstract: |
+  Two views of the geography behind primary admissions in Brighton & Hove.
+  The first maps where the city's primary-age children live, postcode by
+  postcode, coloured by a choice of neighbourhood measures. The second
+  maps how far each oversubscribed community school reached for its last
+  place offered on distance, every year from 2016 to 2026, and asks what
+  makes those radii grow and shrink.
+---
+
+```{r setup}
+#| include: false
+source(here::here("R", "00_core.R"))
+library(scales)
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 150, echo = FALSE)
+PRI <- "#2a78d6"; SEC <- "#e0892b"; INK <- "#1f3b57"; GREY <- "#9aa5b1"; BAD <- "#d03b3b"
+f0 <- function(x) format(round(x), big.mark = ",")
+pcd <- bh_data("primary_children_postcode.csv")
+I <- bh_data("primary_inputs.rds")
+FI <- bh_data("primary_flows_intake.rds")
+to_ll <- function(e, n) sf::st_coordinates(sf::st_transform(
+  sf::st_as_sf(data.frame(e = e, n = n), coords = c("e", "n"), crs = 27700), 4326))
+ll <- to_ll(pcd$easting, pcd$northing); pcd$lon <- ll[, 1]; pcd$lat <- ll[, 2]
+psch <- FI$schools |> mutate(short = sub(" (Primary|Infant)( School)?$", "", School))
+```
+
+# Where the primary-age children live {#sec-children}
+
+Each circle is a residential postcode, its area proportional to the
+estimated number of children aged 4 to 10 (Reception to Year 6) living
+there in mid-2025: `r f0(sum(pcd$children))` across
+`r f0(nrow(pcd))` postcodes. Use the layer control to change what the
+circles are coloured by. White dots are the primary schools open in
+September 2026.
+
+```{r}
+#| label: map-children
+#| column: page
+pct <- function(x) sprintf("%.0f%%", 100 * x)
+pal_dec <- colorFactor("RdYlBu", domain = 1:10)
+qpal <- function(x, rev = FALSE) {
+  br <- unique(quantile(x, seq(0, 1, 0.2), na.rm = TRUE))
+  colorBin(if (rev) rev(RColorBrewer::brewer.pal(5, "RdYlBu")) else RColorBrewer::brewer.pal(5, "RdYlBu"),
+           domain = x, bins = br, na.color = "#cccccc")
+}
+layers <- list(
+  list(g = "IDACI decile", v = "idaci_decile", pal = pal_dec,
+       title = "IDACI decile<br><span style='font-weight:normal'>1 = most deprived</span>", fmt = as.character),
+  list(g = "IMD decile", v = "imd_decile", pal = pal_dec,
+       title = "IMD decile<br><span style='font-weight:normal'>1 = most deprived</span>", fmt = as.character),
+  list(g = "Degree-level qualifications", v = "level4", pal = qpal(pcd$level4),
+       title = "Adults with Level 4+<br><span style='font-weight:normal'>fifths of the city</span>", fmt = pct),
+  list(g = "No qualifications", v = "noqual", pal = qpal(pcd$noqual, rev = TRUE),
+       title = "Adults with no<br>qualifications", fmt = pct),
+  list(g = "Household deprivation", v = "hh_dep2", pal = qpal(pcd$hh_dep2, rev = TRUE),
+       title = "Households deprived<br>in 2+ dimensions", fmt = pct),
+  list(g = "Children not White", v = "nonwhite_ch", pal = qpal(pcd$nonwhite_ch),
+       title = "Dependent children<br>not White", fmt = pct))
+
+m <- leaflet(width = "100%", height = 650, options = leafletOptions(preferCanvas = TRUE)) |> add_basemap()
+for (k in seq_along(layers)) {
+  L <- layers[[k]]; val <- pcd[[L$v]]
+  m <- m |>
+    addCircleMarkers(lng = pcd$lon, lat = pcd$lat, radius = 0.5 + 1.6 * sqrt(pcd$children),
+                     fillColor = L$pal(val), fillOpacity = 0.65, stroke = FALSE, group = L$g,
+                     label = sprintf("%s | %.1f children aged 4-10 | %s: %s",
+                                     pcd$postcode, pcd$children, L$g, L$fmt(val))) |>
+    addLegend(pal = L$pal, values = val[!is.na(val)], title = L$title, position = "bottomright",
+              opacity = 0.9, className = sprintf("info legend leg-%d", k),
+              labFormat = if (L$v %in% c("idaci_decile", "imd_decile")) labelFormat()
+                          else labelFormat(suffix = "%", transform = function(x) round(100 * x)))
+}
+m |>
+  addCircleMarkers(data = psch, lng = ~lon, lat = ~lat, radius = 4, color = INK, weight = 1.5,
+                   fillColor = "white", fillOpacity = 1, group = "Primary schools",
+                   label = ~sprintf("%s: %d places", School, pan)) |>
+  addLayersControl(baseGroups = vapply(layers, `[[`, "", "g"), overlayGroups = "Primary schools",
+                   options = layersControlOptions(collapsed = FALSE)) |>
+  setView(lng = -0.14, lat = 50.845, zoom = 13) |>
+  htmlwidgets::onRender(sprintf("function(el, x) {
+    var map = this, names = %s;
+    function show(name) { names.forEach(function(n, i) {
+      el.querySelectorAll('.leg-' + (i + 1)).forEach(function(d) { d.style.display = (n === name) ? '' : 'none'; });
+    }); }
+    show(names[0]);
+    map.on('baselayerchange', function(e) { show(e.name); });
+  }", jsonlite::toJSON(vapply(layers, `[[`, "", "g"))))
+```
+
+```{r}
+#| label: fig-children-deciles
+#| fig-cap: "Children aged 4 to 10, mid-2025, by the IDACI decile of the neighbourhood they live in (1 is the most deprived tenth in England)."
+#| fig-height: 3.5
+pcd |> filter(!is.na(idaci_decile)) |> count(idaci_decile, wt = children) |>
+  ggplot(aes(factor(idaci_decile), n, fill = factor(idaci_decile))) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = f0(n)), vjust = -0.3, size = 3.2) +
+  scale_fill_manual(values = pal_dec(1:10), guide = "none") +
+  scale_y_continuous(labels = label_comma(), expand = expansion(c(0, 0.1))) +
+  labs(x = "IDACI decile (1 = most deprived)", y = "Children aged 4-10") + theme_bh(10)
+```
+
+## How the counts are made
+
+Published figures only, in three steps, all in
+`R/36_primary_children.R`:
+
+1. **Ages 4 to 10 by neighbourhood.** ONS mid-2025 small-area population
+   estimates by single year of age, for each of the city's 165 Lower
+   Super Output Areas (Nomis dataset NM_2014_1).
+2. **To Output Areas.** Each LSOA's total is shared among its Output
+   Areas by their Census 2021 children of the same ages, estimated from
+   the five-year bands as all of 5 to 9 plus a fifth each of 0 to 4 and
+   10 to 14 (Census 2021 TS007A).
+3. **To postcodes.** Each Output Area's children are shared among its
+   postcodes by their share of its households with dependent children
+   (Census 2021 and the ONS postcode directory, the same postcode file as
+   the secondary maps). Postcode counts are estimates, which is why they
+   are fractional.
+
+The colours are neighbourhood measures, not facts about individual
+children:
+
+- **IDACI and IMD deciles** (English Indices of Deprivation 2019, by LSOA).
+- **Adults with Level 4 qualifications or above** (a degree or
+  equivalent) and **with no qualifications**, as shares of residents aged
+  16 and over (Census 2021 TS067, by Output Area).
+- **Households deprived in two or more of the Census's four dimensions**
+  (employment, education, health and disability, housing; Census 2021
+  TS011, by Output Area).
+- **Dependent children who are not White** (Census 2021, by Output Area).
+
+The five quantile measures are split into fifths of the city's
+postcodes, so each colour covers about a fifth of them.
+
+# How far schools reach {#sec-radii}
+
+```{r}
+#| include: false
+fo <- read_csv(here::here("data-raw", "primary_furthest_offer.csv"), show_col_types = FALSE)
+names_now <- fo |> group_by(urn) |> slice_max(year, n = 1, with_ties = FALSE) |> ungroup() |>
+  transmute(urn, short = sub(" (Primary|Infant)( School)?$", "", school),
+            short = sub("’", "'", short))
+panel <- I$prim |> select(year, urn, pan, pref1, pref_total, offers)
+rad <- fo |> left_join(names_now, by = "urn") |>
+  left_join(I$schools |> select(urn, e, n), by = "urn") |>
+  left_join(panel, by = c("year", "urn")) |>
+  mutate(km = furthest_m / 1000, demand = pref1 / pan)
+# Children aged 4-10 within 1 km of each school (mid-2025), per place
+near <- function(e, n) sum(pcd$children[sqrt((pcd$easting - e)^2 + (pcd$northing - n)^2) <= 1000])
+rad$kids_1km <- mapply(near, rad$e, rad$n)
+rad <- rad |> mutate(kids_per_place = kids_1km / 7 / pan)
+n_sch <- n_distinct(rad$urn)
+by_year <- rad |> group_by(year) |> summarise(schools = n(), median_km = median(km), .groups = "drop")
+```
+
+When a community school has more applicants than places, the council
+offers its remaining places, after looked-after children and siblings,
+to the children living nearest in a straight line. The distance of the
+last child offered a place that way is published every year in the
+allocation factsheets. It is in effect the school's radius that year:
+the edge of the area it can reach. `r n_sch` schools have had one
+published at least once since 2016; the radius exists only in years a
+school turned children away.
+
+The radius depends on two things pulling in opposite directions:
+**demand**, how many families want the school, and **supply**, how many
+places it has against how many children live close by. A popular school
+in a dense neighbourhood fills from a few streets. A school that is only
+just oversubscribed reaches as far as it needs to for its last place,
+which can be a long way if it is the only school with room, and that is
+where the long radii come from.
+
+```{r}
+#| label: map-radii
+#| column: page
+yrs <- sort(unique(rad$year), decreasing = TRUE)
+pal_r <- colorNumeric(c("#2166ac", "#67a9cf", "#fdb863", "#b2182b"), domain = log(c(0.3, 6)))
+m <- leaflet(width = "100%", height = 650) |> add_basemap()
+for (y in yrs) {
+  ry <- rad |> filter(year == y)
+  circ <- sf::st_transform(sf::st_buffer(sf::st_as_sf(ry, coords = c("e", "n"), crs = 27700),
+                                         dist = ry$furthest_m, nQuadSegs = 40), 4326)
+  m <- m |> addPolygons(data = circ, group = as.character(y), weight = 2.5, opacity = 0.9,
+                        color = ~pal_r(log(pmin(pmax(km, 0.3), 6))), fillOpacity = 0.06,
+                        label = ~sprintf("%s %d: %s m (%d places, %d first preferences)",
+                                         short, year, f0(furthest_m), pan, pref1))
+}
+allsch <- rad |> distinct(urn, short, e, n)
+asl <- to_ll(allsch$e, allsch$n)
+m |>
+  addCircleMarkers(lng = asl[, 1], lat = asl[, 2], radius = 4, color = INK, weight = 1.5,
+                   fillColor = "white", fillOpacity = 1, label = allsch$short) |>
+  addLegend(colors = pal_r(log(c(0.5, 1, 2, 4))), labels = c("0.5 km", "1 km", "2 km", "4 km"),
+            title = "Furthest offer", position = "bottomright") |>
+  addLayersControl(baseGroups = as.character(yrs), options = layersControlOptions(collapsed = FALSE)) |>
+  setView(lng = -0.14, lat = 50.845, zoom = 12)
+```
+
+Choose a year in the layer control. Each circle's radius is that year's
+published furthest offer under the distance rule.
+
+```{r}
+#| label: fig-radii-schools
+#| fig-cap: "Published furthest offer under the distance rule, every year it was published, 2016 to 2026 (log scale). Schools with at least three years. Point size is first preferences per place."
+#| fig-height: 8
+rad |> group_by(urn) |> filter(n() >= 3) |> ungroup() |>
+  ggplot(aes(year, km)) +
+  geom_line(colour = GREY) +
+  geom_point(aes(size = demand), colour = PRI, alpha = 0.8) +
+  facet_wrap(~ short) +
+  scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4), labels = function(x) paste(x, "km")) +
+  scale_x_continuous(breaks = c(2016, 2021, 2026)) +
+  scale_size_area(max_size = 4, name = "First preferences\nper place") +
+  labs(x = NULL, y = "Furthest offer") + theme_bh(9) + theme(legend.position = "top")
+```
+
+```{r}
+#| label: fig-radii-city
+#| fig-cap: "Across the city: how many schools turned applicants away and published a furthest offer (bars), and the median furthest offer among them (line)."
+#| fig-height: 3.5
+sc <- max(by_year$schools) / max(by_year$median_km)
+ggplot(by_year, aes(year)) +
+  geom_col(aes(y = schools), fill = "#d9e4f2", width = 0.7) +
+  geom_line(aes(y = median_km * sc), colour = INK) + geom_point(aes(y = median_km * sc), colour = INK) +
+  scale_y_continuous("Schools publishing a furthest offer",
+                     sec.axis = sec_axis(~ . / sc, name = "Median furthest offer (km)")) +
+  scale_x_continuous(breaks = 2016:2026) + labs(x = NULL) + theme_bh(10)
+```
+
+In 2016, `r by_year$schools[by_year$year == 2016]` schools turned
+applicants away; in 2023 only `r by_year$schools[by_year$year == 2023]`,
+and `r by_year$schools[by_year$year == 2026]` in 2026. The radii have
+widened as they thinned out: the median was
+`r sprintf("%.1f", by_year$median_km[by_year$year == 2016])` km in 2016
+and `r sprintf("%.1f", by_year$median_km[by_year$year == 2026])` km in
+2026. With fewer children starting school, a school has to reach further
+to fill even when it is still oversubscribed. The year-to-year swings are
+large because the set of schools changes every year.
+
+## What makes a radius grow or shrink
+
+```{r}
+#| include: false
+m_pool <- lm(log(km) ~ log(demand) + log(kids_per_place), data = rad)
+m_within <- lm(log(km) ~ log(demand) + factor(urn), data = rad)
+ci <- function(mod, model, terms) {
+  b <- coef(mod)[terms]; ci <- confint(mod)[terms, , drop = FALSE]
+  tibble(Model = model, term = terms, est = b, lo = ci[, 1], hi = ci[, 2])
+}
+coefs <- bind_rows(
+  ci(m_pool, "Across schools and years", c("log(demand)", "log(kids_per_place)")),
+  ci(m_within, "Within each school, over time", "log(demand)")) |>
+  mutate(Term = recode(term, `log(demand)` = "First preferences per place (log)",
+                       `log(kids_per_place)` = "Nearby children per place (log)"))
+r2p <- summary(m_pool)$r.squared; r2w <- summary(m_within)$r.squared
+b_d <- coef(m_pool)["log(demand)"]; b_w <- coef(m_within)["log(demand)"]
+```
+
+```{r}
+#| label: fig-radii-demand
+#| fig-cap: "Furthest offer against first preferences per place, every published school-year (both log scales). The line is a simple fit."
+#| fig-height: 4.5
+ggplot(rad, aes(demand, km)) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = INK, fill = "grey85") +
+  geom_point(aes(colour = year), size = 2) +
+  ggrepel::geom_text_repel(data = rad |> filter(km > 3), aes(label = paste(short, year)),
+                           size = 2.8, colour = "grey30", min.segment.length = 0) +
+  scale_x_log10() + scale_y_log10(breaks = c(0.25, 0.5, 1, 2, 4), labels = function(x) paste(x, "km")) +
+  scale_colour_viridis_c(option = "C", end = 0.85, name = NULL) +
+  labs(x = "First preferences per place", y = "Furthest offer") + theme_bh(10)
+```
+
+Two simple regressions of the log radius. Across all published
+school-years, on first preferences per place and on the children aged 4
+to 10 living within 1 km of the school per place (mid-2025 children
+divided by 7 for a single year group; a measure of local supply that
+does not change over time). And within each school over time, with a
+separate intercept for each school, on first preferences per place
+alone.
+
+$$
+\log(\text{radius}_{jt}) = \alpha + \beta_1 \log\frac{\text{first preferences}_{jt}}{\text{places}_{jt}} + \beta_2 \log\frac{\text{children within 1 km}_j}{\text{places}_{jt}} + \varepsilon_{jt}
+$$
+
+```{r}
+#| label: fig-radii-coefs
+#| fig-cap: "Estimates with 95% intervals. A coefficient of -1 means a radius that halves when the quantity doubles."
+#| fig-height: 2.6
+ggplot(coefs, aes(est, paste(Model, Term, sep = ": "))) +
+  geom_vline(xintercept = 0, colour = GREY) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2, colour = PRI) +
+  geom_point(size = 2.5, colour = PRI) +
+  labs(x = "Change in log radius per unit change in log quantity", y = NULL) + theme_bh(10)
+```
+
+```{r}
+coefs |> transmute(Model, Term, Estimate = sprintf("%.2f", est),
+                   `95% interval` = sprintf("%.2f to %.2f", lo, hi)) |>
+  knitr::kable(caption = sprintf("R: lm(log(km) ~ log(demand) + log(kids_per_place)) across %d school-years (R² %.2f); lm(log(km) ~ log(demand) + factor(urn)) within schools (R² %.2f).",
+                                 nrow(rad), r2p, r2w))
+```
+
+Across schools, doubling first preferences per place goes with a radius
+about `r sprintf("%.0f%%", 100 * (1 - 2^b_d))` smaller, and more children
+nearby per place goes with a smaller radius too. Within a single school,
+a year with twice the first preferences per place goes with a radius
+about `r sprintf("%.0f%%", 100 * (1 - 2^b_w))` smaller. So the radii do
+track demand and competition as expected, though with a lot of scatter:
+the long radii are mostly schools with not much more than one first
+preference per place, where the last place can go a long way.
+
+Things to bear in mind:
+
+- **Only oversubscribed community schools publish a radius**, so a
+  school drops out of these charts in the years it had room for
+  everyone, which is when its radius would effectively be unlimited.
+- **Straight-line distance**, as the council measures it.
+- **Siblings and looked-after children** are offered first and can live
+  further away; the published radius applies only to places offered on
+  distance.
+- **Church schools** use their own criteria and publish no radius.
+- **First preferences per place is a rough measure of demand**: a school
+  can also fill from families' second and third preferences.
+
+Sources: `data-raw/primary_furthest_offer.csv`, transcribed from the
+council's primary allocation factsheets 2016 to 2026, with each row's
+source address; first preferences and places from the same factsheets
+(`R/30_primary_inputs.R`).
