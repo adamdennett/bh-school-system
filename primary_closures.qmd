@@ -1,0 +1,292 @@
+---
+title: "Primary schools: could the closures have been seen coming?"
+subtitle: "St Peter's, St Bartholomew's, St Joseph's and Middle Street, against what published data showed in the years before"
+author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
+date: today
+abstract: |
+  Brighton & Hove closed four primary schools between 2024 and 2026. This
+  page asks whether published data would have picked them out in advance:
+  a national early-warning model of closure built on schools' own finance
+  returns and pupil numbers, the same model with School Workforce Census
+  measures added, and local admissions signals from the primary model. The
+  three closures driven by falling numbers stood out years ahead. Middle
+  Street was different: its problems began with staff and leadership, and
+  the workforce data show it two years before the council intervened.
+---
+
+```{r setup}
+#| include: false
+source(here::here("R", "00_core.R"))
+library(scales); library(data.table)
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 150, echo = FALSE)
+C <- bh_data("primary_closures.rds")
+PRI <- "#2a78d6"; SEC <- "#e0892b"; INK <- "#1f3b57"; GREY <- "#9aa5b1"; BAD <- "#d03b3b"
+f2 <- function(x) sprintf("%.2f", x)
+nat <- C$national; cr <- C$closer_ranks; ms <- C$middle_street
+ordn <- function(n) paste0(n, ifelse(n %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]))
+yrnum <- function(y)as.integer(substr(y, 1, 4)) + 0.5        # academic year midpoint, for plotting
+```
+
+::: {.callout-note}
+## What this page does and does not say
+
+The four schools named here have closed, and their closures are public.
+No open school is named: where the warning signs also flag schools that
+did not close, they appear only as counts. A high score is a reason to
+look closer, not a prediction that a school will close.
+:::
+
+# The four closures {#sec-four}
+
+| School | Last year taught | How it closed |
+|---|---|---|
+| St Peter's Community Primary | 2023-24 | Council proposal, November 2023; decided March 2024 |
+| St Bartholomew's CE Primary | 2023-24 (closed December 2024) | Council proposal, November 2023; decided March 2024 |
+| St Joseph's Catholic Primary | 2024-25 | Governing body's proposal, 2024 |
+| Middle Street Primary | 2025-26 | Warning notice April 2025; interim executive board June 2025; closure proposed January 2026, decided May 2026 |
+
+The council gave falling pupil numbers as the reason for the first
+three. For Middle Street its report also cites "serious concerns about
+governance and finances", a licensed deficit forecast at about £400k for
+2025/26, and "significant staffing instability, including considerable
+teacher turnover"
+([Cabinet report, 19 March 2026](https://democracy.brighton-hove.gov.uk/documents/s213669/Proposed%20Closure%20of%20Middle%20Street%20Primary%20School.pdf)).
+
+# The national early-warning model {#sec-national}
+
+The model is the one built for every English school in the
+[school finance work](https://adamdennett.github.io/school_value_added/finance.html),
+refitted here on primary schools only. It is a logistic regression of
+whether a school closes within two years on what its own returns show:
+
+$$
+\text{logit}\,\Pr(\text{closes within 2 years})_{st} = \alpha + \sum_k \beta_k x_{kst}
+$$
+
+with $x$: size (log pupils), the three-year change in pupils, pupils as a
+percentage of capacity, the revenue reserve and the in-year balance as
+percentages of income, income per pupil (log), whether the school is an
+academy, and the area's change in primary pupils. The second version adds
+four School Workforce Census measures: the share of teachers who left the
+school over the previous year, days of sickness absence per teacher, the
+change in teacher numbers, and the leadership share of teachers.
+
+It is fitted on England's primary schools for `r min(C$train)` to
+`r max(C$train)` only, and tested on `r min(C$test)` to `r max(C$test)`.
+Every Brighton closure falls in years the model never saw.
+
+```{r}
+#| label: fig-effects
+#| fig-cap: "Odds ratios per standard deviation (yes/no for academy), from the model with workforce measures, with 95% intervals. Below 1, a higher value makes closure less likely."
+#| fig-height: 4
+lab <- c(log_pupils = "Size (log pupils)", chg3 = "Change in pupils over 3 years", util_c = "Pupils as % of capacity",
+         res = "Revenue reserve, % of income", iy = "In-year balance, % of income", ipp = "Income per pupil (log)",
+         area_primary_chg = "Area's change in primary pupils", academy = "Academy",
+         leave = "Teachers leaving over the previous year", sick = "Sickness days per teacher",
+         tchg = "Change in teachers", lead = "Leadership share of teachers")
+C$effects[, label := factor(lab[term], levels = rev(lab[term]))] |>
+  ggplot(aes(or, label)) +
+  geom_vline(xintercept = 1, colour = GREY) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2, colour = PRI) +
+  geom_point(size = 2.5, colour = PRI) +
+  scale_x_log10() + labs(x = "Odds ratio (log scale)", y = NULL) + theme_bh(10)
+```
+
+```{r}
+nat[, .(Model = model, `Test AUC` = f2(auc), `95% interval` = sprintf("%s to %s", f2(lo), f2(hi)),
+        `Closures in test years` = test_closures, `School-years tested` = format(test_rows, big.mark = ","))] |>
+  knitr::kable(caption = "How well each version ranks schools that closed within two years above those that did not, in the test years (bootstrap by school). R: glm(y ~ log_pupils + chg3 + util_c + res + iy + ipp + area_primary_chg + academy, family = binomial), plus leave + sick + tchg + lead for the second.")
+```
+
+Nationally, both versions rank closing schools well (an AUC of
+`r f2(nat$auc[1])` means a closing school outscores a school that stays
+open `r round(100 * nat$auc[1])`% of the time). Teachers leaving is a
+strong signal on its own (odds ratio
+`r f2(C$effects[term == "leave", or])` per standard deviation), but adding
+the workforce measures does not improve the ranking overall: across
+England, a school losing teachers is usually also losing pupils and
+money, which the model already sees.
+
+# Where the four schools ranked in the city {#sec-ranks}
+
+Each year, every Brighton & Hove primary is ranked on each signal, 1
+being the most at risk (highest model score, emptiest, least popular,
+weakest finances, most teachers leaving). The shaded band is the top
+five. The dashed line marks the year the closure, or for Middle Street
+the council's intervention, began.
+
+```{r}
+#| label: fig-ranks
+#| fig-cap: "Rank among the city's primary schools each year on each signal (1 = most at risk; about 48 schools). Shaded: the top five. Dashed line: the year closure or intervention began."
+#| fig-height: 8
+keep <- c("r_model", "r_model_wf", "r_rec", "r_pop", "r_res", "r_leave")
+cols <- c("National model (rolls and finance)" = INK, "National model plus workforce" = PRI,
+          "Reception places offered" = SEC, "Popularity against size and location" = "#7b61c9",
+          "Revenue reserve" = BAD, "Teachers leaving" = "#3aa17e")
+d <- cr[signal %in% keep & !is.na(rank)]
+d[, short := factor(short, levels = C$closers$short)]
+dec <- unique(d[, .(short, decided_in)])
+ggplot(d, aes(yrnum(year), rank, colour = signal_label)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0.5, ymax = 5.5, fill = "grey92") +
+  geom_vline(data = dec, aes(xintercept = yrnum(decided_in)), linetype = "22", colour = "grey40") +
+  geom_line() + geom_point(size = 1.6) +
+  facet_wrap(~ short, ncol = 2) +
+  scale_y_reverse(breaks = c(1, 5, 10, 20, 30, 40)) +
+  scale_x_continuous(breaks = seq(2017.5, 2025.5, 2), labels = function(x) sprintf("%d-%02d", floor(x), (floor(x) + 1) %% 100)) +
+  scale_colour_manual(values = cols, name = NULL) +
+  labs(x = NULL, y = "Rank in the city (1 = most at risk)") +
+  theme_bh(10) + theme(legend.position = "bottom") + guides(colour = guide_legend(ncol = 2))
+```
+
+```{r}
+ld <- C$lead[signal %in% keep]
+ld[, cell := ifelse(is.na(rank), "–", as.character(rank))]
+w <- dcast(ld, signal_label ~ short, value.var = "cell")
+setcolorder(w, c("signal_label", intersect(C$closers$short, names(w))))
+setnames(w, "signal_label", "Signal")
+knitr::kable(w, align = "lrrrr",
+             caption = "Each school's rank in the city in the year before closure or intervention began (2022-23 for St Peter's and St Bartholomew's, 2023-24 for St Joseph's and Middle Street). 1 = most at risk, out of about 48. A dash means no figure that year.")
+```
+
+```{r}
+#| include: false
+al <- C$alarms[signal %in% c("r_model", "r_model_wf")]
+others_mean <- al[signal == "r_model", mean(top5_others)]
+```
+
+**St Peter's and St Bartholomew's were flagged years ahead.** The
+national model put St Bartholomew's in the city's top five every year
+from 2017-18 and St Peter's at the top from 2021-22. Both were small,
+emptying and short of money: the pattern the model was built on.
+
+**St Joseph's was flagged by admissions, not money.** Its finances were
+sound (its reserve ranked around 30th), so the national model left it
+mid-table until its last year. But it had the city's lowest share of
+Reception places offered and the lowest popularity for its size and
+location in 2023-24, the year before its governing body proposed
+closure.
+
+**Middle Street looked healthy on demand.** It was popular for its size
+and location and nearly full until 2024-25, so the admissions signals
+missed it entirely. What flagged it was staff and money, covered in the
+next section.
+
+**The top five also contains schools that did not close.** Each year,
+on average about `r round(others_mean)` of the five schools the
+national model ranks highest have stayed open. Some may still close.
+Others are small schools that run near the edge for years. With only
+four closures, the ranks show the signals working, not how accurate
+they are.
+
+# Middle Street in detail {#sec-middle-street}
+
+```{r}
+#| include: false
+od <- C$others_dist
+mvars <- c(leave_rate = "Teachers leaving over the previous year (%)", sick_days = "Sickness days per teacher",
+           in_year_pct = "In-year balance (% of income)", reserve_pct = "Revenue reserve (% of income)",
+           util = "Pupils as % of capacity", rec_fill = "Reception places offered (%)")
+band <- melt(od, id.vars = "year", measure.vars = names(mvars))[!is.na(value),
+  .(lo = quantile(value, 0.1), mid = median(value), hi = quantile(value, 0.9)), by = .(year, variable)]
+msl <- melt(ms, id.vars = "year", measure.vars = names(mvars))[!is.na(value)]
+band[, lab := factor(mvars[as.character(variable)], levels = mvars)]
+msl[, lab := factor(mvars[as.character(variable)], levels = mvars)]
+lr22 <- ms[year == "2022-23", leave_rate]; sk24 <- ms[year == "2023-24", sick_days]
+sk_med <- band[variable == "sick_days" & year == "2023-24", mid]
+```
+
+```{r}
+#| label: fig-middle-street
+#| fig-cap: "Middle Street (orange) against the city's other primary schools (grey band: middle 80%; line: median), 2014-15 to 2025-26. Dashed lines: the council's warning notice (April 2025) and the interim executive board (June 2025), both in 2024-25. Workforce figures run to 2023-24 (teachers leaving to 2024-25)."
+#| fig-height: 7.5
+ggplot() +
+  geom_ribbon(data = band, aes(yrnum(year), ymin = lo, ymax = hi), fill = "grey88") +
+  geom_line(data = band, aes(yrnum(year), mid), colour = GREY) +
+  geom_vline(xintercept = yrnum("2024-25") + 0.25, linetype = "22", colour = "grey40") +
+  geom_line(data = msl, aes(yrnum(year), value), colour = SEC, linewidth = 1) +
+  geom_point(data = msl, aes(yrnum(year), value), colour = SEC, size = 1.8) +
+  facet_wrap(~ lab, scales = "free_y", ncol = 2) +
+  scale_x_continuous(breaks = seq(2014.5, 2025.5, 2), labels = function(x) sprintf("%d-%02d", floor(x), (floor(x) + 1) %% 100)) +
+  labs(x = NULL, y = NULL) + theme_bh(10)
+```
+
+The sequence in the published data:
+
+- **Staff first.** Between the November 2021 and November 2022
+  censuses, `r round(lr22)`% of Middle Street's teachers left the school,
+  the highest rate in the city that year. Teacher numbers fell by about
+  a quarter over two years. In 2023-24, sickness absence reached
+  `r sprintf("%.1f", sk24)` days per teacher, against a city median of
+  `r sprintf("%.1f", sk_med)`.
+- **Then money.** The school had carried a small deficit for years. In
+  2023-24 it overspent by `r sprintf("%.1f", -ms[year == "2023-24", in_year_pct])`%
+  of its income, and by `r sprintf("%.1f", -ms[year == "2024-25", in_year_pct])`%
+  in 2024-25, taking the deficit to
+  `r sprintf("%.0f", -ms[year == "2024-25", reserve_pct])`% of a year's
+  income, the `r ordn(C$closer_panel[short == "Middle Street" & year == "2024-25", r_res])`
+  deepest in the city.
+- **Pupils last.** It was over 87% full every year to 2024-25 and filled
+  most of its Reception places, so the demand signals stayed quiet until
+  the collapse of 2025-26.
+
+The national model ranked Middle Street
+`r ordn(ms[year == "2022-23", r_model])` in the city on rolls and finance
+alone in 2022-23, but
+`r ordn(C$closer_panel[short == "Middle Street" & year == "2022-23", r_model_wf])`
+once the workforce measures were included. That is the earliest
+published warning. The School Workforce Census is published each June
+for the previous November, so the November 2022 figures were public by
+June 2023, almost two years before the council's warning notice. The council, as
+employer, holds its own staff and budget figures much sooner.
+
+The data cannot show a change of headteacher: the census records the
+head's post (one FTE throughout), not who held it. Local reporting says
+the head was on leave from at least September 2025. The council's report
+records consultees pointing to "protracted employment issues, high staff
+turnover, and the resulting periods of leadership instability", and
+parents told local news that rising spending on temporary cover was a
+warning sign. Those accounts fit the staff-then-money sequence above.
+
+```{r}
+C$timeline[, .(Date = format(as.Date(date), "%B %Y"), Event = event,
+               Source = sprintf("[link](%s)", source))] |>
+  knitr::kable(caption = "Middle Street, from the public record. Dates to the month where only the month is reported.")
+```
+
+An [independent review](https://www.brightonandhovenews.org/2026/07/22/independent-review-under-way-into-lessons-from-primary-school-closure/)
+commissioned by the council is examining how concerns about leadership
+and governance were received and acted on.
+
+# What this suggests {#sec-suggests}
+
+- **Falling-roll closures are visible years ahead** in published data,
+  and the national model and the local admissions signals agree on them.
+- **A school can fail for other reasons.** Middle Street's warning signs
+  were in its staff, then its budget, while its pupil numbers held up.
+  A watch list built only on rolls would have missed it.
+- **Teacher turnover and sickness are worth watching alongside money.**
+  They add little to the national model on average, but they were the
+  first sign at Middle Street. A run of high turnover, rising sickness
+  and a sudden in-year deficit at a school that is still full is a
+  different pattern from a school slowly emptying, and calls for a
+  different response.
+
+# Data and method {#sec-method}
+
+- **Finance:** DfE Consistent Financial Reporting (maintained schools)
+  and Academies Accounts Return, 2014-15 to 2025-26, through the panel
+  built by `R/43_finance_closures.R` in the school_value_added
+  repository. A financial year (April to March) is labelled with the
+  academic year it mostly covers.
+- **Workforce:** DfE School Workforce in England, school level: turnover
+  (teachers in post in one November census and not in the same school
+  the next), sickness absence and workforce size. "Teachers leaving over
+  the previous year" for 2022-23 is from the November 2021 to November
+  2022 censuses.
+- **Admissions:** the council's primary allocation factsheets (offers,
+  places, first preferences), and popularity from `R/35`. Offers made in
+  March of a year count in the academic year that March falls in.
+- **Closures:** GIAS, with Middle Street's final year set to 2025-26 from
+  the council's decision; Hertford Junior's 2024 amalgamation is left out.
+- **Code:** `R/38_primary_closures.R`. Scores for every school are kept
+  in a private file and not published.
