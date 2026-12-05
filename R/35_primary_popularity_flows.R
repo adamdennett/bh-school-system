@@ -18,8 +18,8 @@
 #      offered, for the flow maps; plus each oversubscribed school's
 #      published and modelled furthest offer that year.
 #
-# Output: data/primary_flows_intake.rds (public: flows and radii), and
-#         data-raw/private/primary_popularity_risk.rds (named, not published)
+# Output: data/primary_flows_intake.rds (public: flows, radii, popularity), and
+#         data-raw/private/primary_popularity_risk.rds (risk; named, not published)
 # ======================================================================
 
 source(here::here("R", "00_core.R"))
@@ -86,8 +86,10 @@ sll <- to_ll(sch$e, sch$n); sch$lon <- sll[, 1]; sch$lat <- sll[, 2]
 sch <- sch |> left_join(X$retro |> filter(year == yr) |> select(urn, offers_mod, furthest_mod), by = "urn")
 radius <- X$radius_cmp |> filter(!is.na(furthest_mod))
 
+# Popularity is published (agreed 5 Dec 2026); the risk table stays private.
 saveRDS(list(year = yr, flows = flows, schools = sch, radius = radius, beta = BETA, runs = RUNS,
-             built_at = Sys.time()),
+             pop_all = pop_all |> select(year, urn, School, pan, pref_total, expected, popularity),
+             pop_now = pop_now, pop_trend = pop_trend, built_at = Sys.time()),
         file.path(DATA, "primary_flows_intake.rds"))
 saveRDS(list(pop_all = pop_all, pop_now = pop_now, pop_trend = pop_trend, risk = risk,
              built_at = Sys.time()),

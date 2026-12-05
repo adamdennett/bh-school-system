@@ -12,7 +12,9 @@ abstract: |
   preferences for primary schools are strongly local, with demand halving
   every few minutes' walk. The model then looks back at the three schools
   that closed and the admission number cuts, and asks what would have
-  happened otherwise. Finally it tests whether the model can forecast:
+  happened otherwise. It scores each school's popularity against what its
+  size and location alone would draw, maps where each school's modelled
+  intake comes from, and finally tests whether the model can forecast:
   for single schools it cannot beat carrying last year's figures
   forward, but births give a firm view of the city's applicants to 2029.
 ---
@@ -294,12 +296,93 @@ schools the model expected to be nearly full at the old number: those are
 cuts that move children elsewhere rather than remove empty places, and
 are the ones worth a second look.
 
-# Where each school's intake comes from {#sec-flow-maps}
+# More or less popular than size and location imply {#sec-popularity}
 
 ```{r}
 #| include: false
 FI <- bh_data("primary_flows_intake.rds")
-fsch <- FI$schools |> mutate(short = sub(" (Primary|Infant)$", "", School))
+faith <- bh_data("primary_inputs.rds")$schools |> select(urn, faith)
+pop <- FI$pop_now |> filter(urn %in% FI$schools$urn, School != "Middle Street Primary") |>
+  left_join(faith, by = "urn") |>
+  mutate(short = sub(" (Primary|Infant)$", "", School),
+         faith = ifelse(faith == "None", "No religious character", faith))
+n_hi <- sum(pop$popularity >= 1.25); n_lo <- sum(pop$popularity <= 0.8)
+```
+
+The balanced attractiveness above soaks up everything that makes a school
+more or less sought after than its neighbours. To see that directly, each
+school's published preferences (first to fourth, all counted) are
+compared with what a school of the same size in the same place would
+receive if families had no reason to prefer one school over another:
+
+$$
+\text{popularity}_j = \frac{\text{preferences}_j}{\sum_i O_i \,
+\dfrac{\text{PAN}_j \, e^{-\beta t_{ij}}}{\sum_k \text{PAN}_k \, e^{-\beta t_{ik}}}}
+$$
+
+where $O_i$ is the preferences expressed by families in Output Area $i$
+(the year's four-year-olds, scaled to the city's published preference
+total), $t_{ij}$ the walking time to school $j$, $\beta$ = `r f2(FI$beta)`
+and PAN the published admission number. The score is the geometric mean
+over 2024 to 2026. A score of 1 means as many preferences as size and
+location predict, 2 twice as many, 0.5 half. The code is
+`neutral()` in `R/35_primary_popularity_flows.R`; preferences and admission
+numbers are from the council's published allocation factsheets.
+
+```{r}
+#| label: fig-popularity
+#| fig-cap: "Published preferences against what size and location alone would draw, mean of 2024 to 2026 (log scale). Schools open in September 2026."
+#| fig-height: 9
+pop |> mutate(short = reorder(short, popularity)) |>
+  ggplot(aes(popularity, short, colour = faith)) +
+  geom_vline(xintercept = 1, colour = GREY, linetype = "31") +
+  geom_segment(aes(x = 1, xend = popularity, yend = short), colour = "grey85") +
+  geom_point(size = 2.8) +
+  scale_x_log10(breaks = c(0.33, 0.5, 0.75, 1, 1.5, 2, 3)) +
+  scale_colour_manual(values = c(`No religious character` = PRI, Catholic = SEC,
+                                 `Church of England` = "#7b61c9"), name = NULL) +
+  labs(x = "Preferences against what size and location predict", y = NULL) +
+  theme_bh(10) + theme(legend.position = "top", panel.grid.major.y = element_blank())
+```
+
+```{r}
+#| label: map-popularity
+#| column: page
+s <- FI$schools |> select(urn, lon, lat) |> inner_join(pop, by = "urn")
+pal <- colorNumeric(c("#b2182b", "#ef8a62", "#f7f7f7", "#67a9cf", "#2166ac"),
+                    domain = log(c(0.33, 3)))
+leaflet() |> add_basemap() |>
+  addCircleMarkers(data = s, lng = ~lon, lat = ~lat, radius = ~6 + 6 * abs(log(popularity)),
+                   color = "#333", weight = 1, fillOpacity = 0.9,
+                   fillColor = ~pal(pmin(pmax(log(popularity), log(0.33)), log(3))),
+                   label = ~sprintf("%s: %.2f (%.0f preferences a year, %.0f predicted)",
+                                    School, popularity, prefs, expected)) |>
+  addLegend(colors = c("#b2182b", "#f7f7f7", "#2166ac"),
+            labels = c("Less popular than predicted", "As predicted", "More popular than predicted"),
+            position = "bottomright") |>
+  setView(lng = -0.14, lat = 50.845, zoom = 12)
+```
+
+`r n_hi` schools draw at least a quarter more preferences than their size
+and location predict, and `r n_lo` draw at most four-fifths. Three things
+to keep in mind when reading the scores:
+
+- **Faith schools** admit partly on faith and draw from wider areas by
+  design, so the two highest scores, both church schools, partly measure
+  that rather than how families rate them.
+- **Many of the lowest scores are in the east of the city**, in more
+  deprived neighbourhoods. The score reflects who lives nearby and the
+  choices open to them, as well as the school; it is not a measure of
+  quality.
+- **Size matters.** A school whose admission number has just been cut
+  looks more popular for the same preferences, and a school with more
+  places than its area needs looks less popular.
+
+# Where each school's intake comes from {#sec-flow-maps}
+
+```{r}
+#| include: false
+fsch <-FI$schools |> mutate(short = sub(" (Primary|Infant)$", "", School))
 r26 <- FI$radius |> filter(year == FI$year) |> select(urn, obs_m, furthest_mod)
 circ <- function(df, rcol) {
   if (!nrow(df)) return(NULL)
