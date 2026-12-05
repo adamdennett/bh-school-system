@@ -1,10 +1,10 @@
 # R/32_primary_flows.R — modelled flows from the primary demand model
 # ======================================================================
-# Uses the joint decay from R/31 (school totals and furthest distances
-# together), refits the attractiveness terms at that decay, and writes the
-# modelled flow of applicants (all preferences) from every Output Area to
-# every primary school, for the latest year, plus each school's predicted
-# and published furthest distance. Read by primary_summary.qmd.
+# Uses the decay and balanced attractiveness from R/33 (run R/33 first),
+# and writes the modelled flow of applicants (all preferences) from every
+# Output Area to every primary school, for the latest year, plus each
+# school's simulated and published furthest distance offered. Read by
+# primary_summary.qmd.
 #
 # The model functions are R/31's: its definitions (everything above the
 # point where it starts fitting) are evaluated here rather than copied, so
@@ -18,19 +18,19 @@ ex <- parse(here::here("R", "31_primary_model.R"))
 stop_at <- which(vapply(ex, function(e) grepl("^P <- phase_data", deparse(e)[1]), logical(1)))
 for (e in ex[seq_len(stop_at - 1)]) eval(e, globalenv())
 
-M <- bh_data("primary_model.rds")
+# The third iteration (R/33) sets the decay by the allocation and balances
+# each school's attractiveness to its published preferences, year by year;
+# the flows use both, for the latest year.
+X <- bh_data("primary_intake.rds")
 P <- phase_data("primary")
-PT <- c("catholic", "cofe", "infant", "fsm10")
-beta <- M$joint_est$est[M$joint_est$evidence == "Both together"]
-
-fn <- function(q) negll(c(beta, q), P, "exp", PT, FALSE, "pref_total")
-q <- optim(c(1, rep(0, length(PT))), fn, method = "BFGS")$par
-par <- setNames(c(beta, q), c("beta", "alpha", PT))
-
+beta <- X$beta
 yr <- max(P$panel$year)
 py <- P$panel |> filter(year == yr)
-Pm <- pmat(par, P, "exp", PT, FALSE, py)
 j <- match(py$urn, P$sch$urn)
+W <- X$W[[as.character(yr)]][as.character(py$urn)]
+A <- sweep(exp(-beta * P$C[, j, drop = FALSE]), 2, W, `*`)
+Pm <- A / rowSums(A)
+par <- c(beta = beta)
 scale <- sum(py$pref_total)
 o <- I$origins |> arrange(oa21cd)
 
@@ -51,9 +51,8 @@ sch <- sch |> left_join(flows |> group_by(urn) |>
   summarise(pred = sum(flow), mean_min = weighted.mean(walk_min, flow),
             share_10min = sum(flow[walk_min <= 10]) / sum(flow), .groups = "drop"), by = "urn")
 
-# Predicted and published furthest distance at the joint decay, every year
-radius <- M$radius |> filter(abs(beta - !!beta) < 1e-9) |>
-  left_join(M$far |> select(year, school, urn, places, p5_offers), by = c("year", "school"))
+# Published and simulated furthest distance offered, every year (R/33)
+radius <- X$radius_cmp |> rename(pred_m = furthest_mod) |> filter(!is.na(pred_m))
 
 saveRDS(list(par = par, year = yr, flows = flows, schools = sch, radius = radius,
              oa = tibble(oa21cd = o$oa21cd, lon = oll[, 1], lat = oll[, 2],

@@ -21,9 +21,11 @@ bj <- je("Both together", "est")
 sec <- fit("Secondary, all preferences")
 oos_p <- M$oos |> filter(phase == "primary")
 rad <- FL$radius
-cap_radius <- sprintf("Furthest distance offered under the distance rule, published against modelled at the joint decay (%s per minute), for every oversubscribed community primary school-year, 2016 to 2026. Log scales; the line is a perfect fit.", f3(bj))
+X <- bh_data("primary_intake.rds")
+xband <- X$profile_alloc |> filter(rmse_log <= min(rmse_log) * 1.1)
+cap_radius <- sprintf("Furthest distance offered under the distance rule, published against simulated with the allocation and a decay of %s per walking minute, for every oversubscribed community primary school-year, 2016 to 2026. Log scales; the line is a perfect fit.", f2(X$beta))
 cap_facets <- sprintf("Modelled applicants to four contrasting schools in %d. Carlton Hill is small and central, Balfour large, suburban and oversubscribed, Westdene draws from a wide area and Rudyard Kipling is on the eastern edge. Each dot is an Output Area, coloured by its share of the school's modelled applicants (log scale); the circle is the school.", FL$year)
-cap_schools <- sprintf("Published against modelled preferences (all ranks) for every primary school in %d, at the joint decay. Schools ordered by the ratio.", FL$year)
+cap_schools <- sprintf("Published against modelled on-time offers for every primary school in %d. Schools ordered by the ratio.", FL$year)
 ```
 
 ::: {.callout-note appearance="simple"}
@@ -45,45 +47,52 @@ input is published, and nothing here is for planning yet.
 #| output: asis
 tile <- function(v, l) sprintf('<div class="tile"><div class="v">%s</div><div class="l">%s</div></div>', v, l)
 cat('<div class="tiles">',
-    tile(f3(bj), sprintf("Primary distance decay per walking minute (%s to %s)",
-                         f3(je("Both together", "lo")), f3(je("Both together", "hi")))),
-    tile(sprintf("%.0f min", log(2) / bj), "Walk over which primary demand halves"),
-    tile(f3(sec$beta), sprintf("Secondary decay, same method (%.0f min to halve)", sec$halving_min)),
+    tile(f2(X$beta), sprintf("Primary distance decay per walking minute, set by the allocation (%s to %s)",
+                             f2(min(xband$beta)), f2(max(xband$beta)))),
+    tile(sprintf("%.0f min", log(2) / X$beta), "Walk over which primary demand halves"),
+    tile(f2(X$fit_offers$r2), "R² for modelled against published offers, 2016 to 2026"),
+    tile(f2(X$fit_offers$fill_r2), "R² for the share of places filled"),
     tile(nrow(M$far), "Published furthest-offer distances used, 2016 to 2026"),
-    tile(f2(fit("Primary, all preferences")$r2), "R² for school totals, all school-years"),
-    tile(f2(oos_p$r2_test), "R² out of sample (trained 2016-23, tested 2024-26)"),
+    tile(f3(bj), "Decay from preference totals alone (superseded)"),
     '</div>')
 ```
 
-**The headline.** Families' preferences for primary schools fall off with
-walking distance at about the same rate as for secondary schools. The
-hypothesis that distance matters more at primary is not supported by
-the published data. What does differ is the rule: community primaries
-give their remaining places to the nearest applicants, so who gets a
-place is strongly spatial even though who applies is not much more so.
+**The headline.** Primary preferences are strongly local. Once the
+council's allocation is simulated, the published distances of the last
+child offered a place fit best when demand halves every
+`r sprintf("%.0f", log(2) / X$beta)` minutes or so of walking. The first
+two iterations, fitted to preference totals, put that at
+`r sprintf("%.0f", log(2) / bj)` minutes, about the same as secondary
+schools; that was an artefact of treating every applicant as still in a
+school's queue, and is superseded (see
+[From preferences to places](primary_intake.qmd)). The hypothesis that
+distance matters more at primary holds. The decay curves below show both
+estimates; the fit charts and maps use the allocation model.
 
 # How fast demand falls with distance
 
 ```{r}
 #| label: fig-curves
-#| fig-cap: "The pull of a school at each walking time, relative to one on the doorstep, with 95% bands. Primary: the joint estimate from school totals and furthest distances. Secondary: all preferences, with and without the catchment term."
-#| fig-height: 4.2
+#| fig-cap: "The pull of a school at each walking time, relative to one on the doorstep. Primary, allocation: the decay set by simulating the council's allocation (band: decays that fit the furthest offers almost as well). Primary, totals: the superseded estimate from preference totals. Secondary: all preferences, with and without the catchment term (95% bands)."
+#| fig-height: 4.4
 mins <- seq(0, 45, by = 0.5)
 band <- function(lab, b, lo, hi) tibble(model = lab, min = mins, rel = exp(-b * mins),
                                          lo = exp(-hi * mins), hi = exp(-lo * mins))
 sc <- fit("Secondary, all preferences, with catchment")
 cv <- bind_rows(
-  band("Primary (joint)", bj, je("Both together", "lo"), je("Both together", "hi")),
+  band("Primary, allocation", X$beta, min(xband$beta), max(xband$beta)),
+  band("Primary, totals (superseded)", bj, je("Both together", "lo"), je("Both together", "hi")),
   band("Secondary", sec$beta, sec$beta - 1.96 * sec$beta_se, sec$beta + 1.96 * sec$beta_se),
   band("Secondary, with catchment", sc$beta, max(0, sc$beta - 1.96 * sc$beta_se), sc$beta + 1.96 * sc$beta_se))
 ggplot(cv, aes(min, rel, colour = model, fill = model)) +
   geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.15, colour = NA) +
   geom_line(linewidth = 1) +
   geom_hline(yintercept = 0.5, colour = "grey60", linetype = "31") +
-  scale_colour_manual(values = c("Primary (joint)" = PRI, Secondary = SEC,
-                                 "Secondary, with catchment" = "#7b61c9"), name = NULL) +
-  scale_fill_manual(values = c("Primary (joint)" = PRI, Secondary = SEC,
-                               "Secondary, with catchment" = "#7b61c9"), name = NULL) +
+  scale_colour_manual(values = c("Primary, allocation" = PRI, "Primary, totals (superseded)" = GREY,
+                                 Secondary = SEC, "Secondary, with catchment" = "#7b61c9"), name = NULL) +
+  scale_fill_manual(values = c("Primary, allocation" = PRI, "Primary, totals (superseded)" = GREY,
+                               Secondary = SEC, "Secondary, with catchment" = "#7b61c9"), name = NULL) +
+  guides(colour = guide_legend(nrow = 2), fill = guide_legend(nrow = 2)) +
   scale_y_continuous(labels = percent, limits = c(0, 1)) +
   labs(x = "Walking minutes to the school", y = "Pull relative to a school next door") +
   theme_bh() + theme(legend.position = "top")
@@ -143,24 +152,23 @@ The modelled radius is within a factor of
 `r sprintf("%.1f", exp(sd(log(rad$pred_m / rad$obs_m))))` of the published
 one for a typical school-year
 (`r sprintf("%.0f%%", 100 * mean(abs(log(rad$pred_m / rad$obs_m)) < log(1.5)))`
-within ±50%). The misses are systematic, not random: too wide at small
-central schools such as Carlton Hill, too narrow at schools that draw from
-a wide area.
+within ±50%), with the allocation simulated as the council runs it.
 
 ```{r}
 #| label: fig-schools
 #| fig-cap: !expr cap_schools
 #| fig-height: 9
-FL$schools |>
-  mutate(ratio = obs / pred, School = reorder(School, ratio)) |>
+X$retro |> filter(year == max(year)) |>
+  mutate(ratio = (offers + 1) / (offers_mod + 1), School = reorder(School, ratio)) |>
   ggplot(aes(y = School)) +
-  geom_segment(aes(x = pred, xend = obs, yend = School), colour = GREY) +
-  geom_point(aes(x = pred), colour = GREY, size = 2) +
-  geom_point(aes(x = obs, colour = ratio > 1), size = 2.6) +
+  geom_segment(aes(x = offers_mod, xend = offers, yend = School), colour = GREY) +
+  geom_point(aes(x = pan), shape = 124, size = 4, colour = INK) +
+  geom_point(aes(x = offers_mod), colour = GREY, size = 2) +
+  geom_point(aes(x = offers, colour = ratio > 1), size = 2.6) +
   scale_colour_manual(values = c(`TRUE` = PRI, `FALSE` = SEC),
                       labels = c(`TRUE` = "More than modelled", `FALSE` = "Fewer than modelled"),
                       name = NULL) +
-  labs(x = "Preferences (grey: modelled; coloured: published)", y = NULL) +
+  labs(x = "Offers (grey: modelled; coloured: published; bar: admission number)", y = NULL) +
   theme_bh(10) + theme(legend.position = "top")
 ```
 
@@ -169,7 +177,8 @@ FL$schools |>
 ## Where each school draws from {#sec-flowmap}
 
 Modelled flows of applicants (all preferences) from every Output Area to
-each school in `r FL$year`, at the joint decay. Choose a school in the
+each school in `r FL$year`, at the decay set by the allocation
+(`r f2(X$beta)` per walking minute). Choose a school in the
 layer control. Line width is the modelled number of applicants; flows of
 under 0.2 of a child are left out. For oversubscribed community schools
 the circles show the published furthest distance offered (solid) and the
@@ -262,17 +271,18 @@ then distance, and has no primary catchments.
 
 # What to take from it
 
-- **Distance matters, but no more for primary preferences than for
-  secondary ones**, on a common walking-time scale. The estimate is
-  `r f3(bj)` per minute (`r f3(je("Both together", "lo"))` to
-  `r f3(je("Both together", "hi"))`), against `r f3(sec$beta)` for
-  secondaries.
+- **Primary preferences are strongly local.** Set by the furthest
+  distances once the allocation is simulated, the decay is
+  `r f2(X$beta)` per walking minute (`r f2(min(xband$beta))` to
+  `r f2(max(xband$beta))`). The weaker estimates above, from preference
+  totals, are superseded.
 - **The school totals alone cannot show this.** Admission numbers already
-  follow where children live. The furthest-distance figures the council
-  publishes are what pin the decay down.
-- **One decay does not fit the whole city.** Central schools draw from
-  tighter areas than the model allows, and suburban and edge schools from
-  wider ones.
+  follow where children live, and families near several schools drop out
+  of each queue as they are offered a higher preference. Only modelling
+  the allocation brings that out.
+- **The allocation model recreates the offers** for every school and year
+  from 2016 to 2026 (R² `r f2(X$fit_offers$r2)`), and saw the three
+  closures coming. See [From preferences to places](primary_intake.qmd).
 - **There is no split by disadvantage.** The factsheets publish none, so
   this page cannot compare disadvantaged and non-disadvantaged families.
 

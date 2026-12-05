@@ -3,6 +3,26 @@
 Written 2026-12-04. To pick up, open a session in this repo and say:
 "Do `PRIMARY_INTAKE_TODO.md`". Delete this file when it is done.
 
+## Progress (5 December 2026)
+
+Done: steps 1 to 5 below, in `R/33_primary_intake.R` and
+`primary_intake.qmd` ("From preferences to places"). Children by year,
+the allocation simulation, the retrospective run (offers R² 0.93), the
+closures and the admission number cuts. The decay is now set by the
+allocation at 0.16 per walking minute, which supersedes the 0.020 from
+preference totals; `primary.qmd` and `primary_summary.qmd` say so, and the
+maps use the new decay. A named ranking of modelled fill is in
+`data-raw/private/` (gitignored), not published.
+
+Still to do:
+
+- **Forecasting.** Hold each school's attractiveness from earlier years
+  instead of balancing it to the year's own preferences, and test 2024 to
+  2026 out of sample; then project forward with births.
+- **Centre and suburbs.** A decay that differs by area.
+- **Church schools' own criteria**, where the schools publish them.
+- **A primary tab in the simulator**, once the forecast test holds up.
+
 ## The aim
 
 Turn the primary preference model (`R/30` to `R/32`, `primary.qmd`,

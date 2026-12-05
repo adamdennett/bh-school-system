@@ -38,6 +38,18 @@ This is a first iteration, built to see whether the approach works on the
 data that exist. Nothing here should be used to plan places yet.
 :::
 
+::: {.callout-important}
+## Superseded on distance decay
+
+The decay estimates on this page come from preference totals and a rough
+check of the furthest distances that ignores who leaves a school's queue
+for a higher preference. Modelling the allocation properly, on
+[From preferences to places](primary_intake.qmd), puts the decay far
+higher, at about 0.16 per walking minute: primary preferences are
+strongly local. Read the comparison with secondary schools below in that
+light.
+:::
+
 # What was tried
 
 The secondary simulator predicts where each neighbourhood's children want

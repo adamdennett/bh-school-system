@@ -1,0 +1,290 @@
+---
+title: "Primary schools: from preferences to places"
+subtitle: "Simulating Reception offers for every year from 2016 to 2026, and what it says about the closures and the cuts in admission numbers"
+author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
+date: today
+abstract: |
+  The third iteration of the trial primary model. It turns modelled
+  preferences into offers, under the council's admission rules, for every
+  entry year from 2016 to 2026, and checks them against the published
+  offers. Modelling the allocation changes the earlier answer about
+  distance: the published furthest distances offered imply that families'
+  preferences for primary schools are strongly local, with demand halving
+  every few minutes' walk. The model then looks back at the three schools
+  that closed and the admission number cuts, and asks what would have
+  happened otherwise.
+---
+
+```{r setup}
+#| include: false
+source(here::here("R", "00_core.R"))
+library(scales)
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 150, echo = FALSE)
+X <- bh_data("primary_intake.rds")
+M <- bh_data("primary_model.rds")
+f2 <- function(x) sprintf("%.2f", x); f0 <- function(x) sprintf("%.0f", x)
+PRI <- "#2a78d6"; SEC <- "#e0892b"; INK <- "#1f3b57"; GREY <- "#9aa5b1"; BAD <- "#d03b3b"
+fo <- X$fit_offers
+pa <- X$profile_alloc
+band <- pa |> filter(rmse_log <= min(rmse_log) * 1.1)
+pref_beta <- M$joint_est$est[M$joint_est$evidence == "Both together"]
+```
+
+::: {.callout-important}
+## This changes the earlier conclusion
+
+The first two iterations fitted the distance decay to school totals and
+compared the furthest distances offered with a rough reckoning of where
+applicants live. That reckoning treated every applicant as still in a
+school's queue. In reality, a family offered a school they ranked higher
+leaves the queue, and those families are disproportionately the ones who
+live near several schools. Modelling the allocation properly, the
+published furthest distances fit best at a decay of
+**`r f2(X$beta)` per walking minute** (anything from `r f2(min(band$beta))`
+to `r f2(max(band$beta))` fits almost as well): demand halves about every
+**`r f0(log(2) / X$beta)` minutes' walk**. The earlier estimate of
+`r sprintf("%.3f", pref_beta)` should be read as superseded. Primary
+preferences are strongly local, as the hypothesis expected.
+:::
+
+# How it works {#sec-how}
+
+Each year, from 2016 to 2026, the model simulates every on-time applicant
+`r X$runs` times and averages the results.
+
+1. **Where applicants live.** Four-year-olds by Output Area for that year:
+   ONS small-area estimates by single year of age up to 2020 (aged 4, and
+   2020's younger children aged forward to 2024), Census 2021 for 2025 and
+   2026, each spread to Output Areas by their Census 2021 share. The number
+   of applicants is the published number of first preferences.
+2. **What they ask for.** Each applicant names up to three schools (four
+   in 2026), as many on average as the published total preferences imply,
+   drawn in rank order from the model's choice probabilities. Each
+   school's attractiveness is balanced, year by year, so that its modelled
+   preferences equal its published total, as the secondary model balances
+   attractiveness to first preferences.
+3. **Who gets a place.** The equal-preference scheme, by deferred
+   acceptance: at a full school, siblings come first (at the published
+   sibling share where known, `r percent(X$sib_default, 1)` of applicants
+   otherwise), then the nearest applicants by straight-line distance. Of
+   the schools that could offer a place, the applicant gets the one they
+   ranked highest. Anyone left is offered the nearest school with room, as
+   the council does.
+4. **The decay.** The one number not fixed by the published totals. It is
+   set at the value whose simulated furthest offers best match the
+   `r nrow(M$far)` published ones.
+
+Church schools apply their own criteria, which are not published in a
+usable form; here they are treated like community schools. Looked-after
+children and exceptional need are a handful a year and are folded into
+the sibling tier. The code is `R/33_primary_intake.R`.
+
+# The decay, set by the furthest offers {#sec-decay}
+
+```{r}
+#| label: fig-alloc-profile
+#| fig-cap: "How well each decay reproduces the published furthest distances offered, once the allocation is simulated: the typical error on a log scale (left; lower is better) and the typical ratio of modelled to published distance (right; 1 is right). Each point is the 2016-2026 simulation at that decay."
+#| fig-height: 3.6
+pa |> select(beta, `Typical error (log scale)` = rmse_log, `Typical ratio, modelled to published` = median_ratio) |>
+  tidyr::pivot_longer(-beta) |>
+  ggplot(aes(beta, value)) +
+  geom_hline(data = tibble(name = "Typical ratio, modelled to published", y = 1), aes(yintercept = y),
+             colour = "grey60", linetype = "31") +
+  geom_vline(xintercept = X$beta, colour = SEC, linetype = "31") +
+  geom_line(colour = PRI, linewidth = 0.9) + geom_point(colour = PRI, size = 2) +
+  facet_wrap(~ name, scales = "free_y") +
+  labs(x = "Distance decay β (per walking minute)", y = NULL) + theme_bh()
+```
+
+The error is lowest at `r f2(X$beta)`, and the furthest offers come out at
+`r percent(pa$median_ratio[pa$beta == X$beta], 1)` of the published
+distances typically. The profile is shallow between
+`r f2(min(band$beta))` and `r f2(max(band$beta))`, so the decay is known to
+about that range, not to two decimal places. The offers barely depend on
+it (R² `r f2(min(pa$offers_r2))` to `r sprintf("%.3f", max(pa$offers_r2))`
+across the whole range of decays tried): how many children each school is offered is
+settled mainly by its balanced attractiveness and its admission number.
+
+```{r}
+#| label: fig-radius-alloc
+#| fig-cap: !expr sprintf("Furthest distance offered under the distance rule, published against modelled, at a decay of %s per walking minute, %d school-years. Log scales; the line is a perfect fit.", f2(X$beta), sum(!is.na(X$radius_cmp$furthest_mod)))
+#| fig-height: 5
+X$radius_cmp |> filter(!is.na(furthest_mod)) |>
+  ggplot(aes(obs_m, furthest_mod)) +
+  geom_abline(colour = "grey60", linetype = "31") +
+  geom_point(aes(colour = year), size = 2.3, alpha = 0.85) +
+  scale_colour_viridis_c(name = "Year", breaks = c(2016, 2020, 2024)) +
+  scale_x_log10(labels = label_comma(suffix = " m")) + scale_y_log10(labels = label_comma(suffix = " m")) +
+  labs(x = "Published furthest distance", y = "Modelled furthest distance") + theme_bh()
+```
+
+# How well it recreates the offers {#sec-fit}
+
+```{r}
+#| label: tbl-fit-offers
+#| tbl-cap: "Modelled on-time offers against the published offers, every school and year, 2016 to 2026."
+tibble(Measure = c("R², offers", "Mean absolute error, offers", "Within 5 offers",
+                   "R², share of places filled", "Mean absolute error, share filled"),
+       Value = c(f2(fo$r2), sprintf("%.1f children", fo$mae), percent(fo$within_5, 1),
+                 f2(fo$fill_r2), sprintf("%.1f points", 100 * fo$fill_mae))) |>
+  knitr::kable(align = "lr")
+```
+
+```{r}
+#| label: fig-offers
+#| fig-cap: "Published against modelled on-time offers for every school and year, 2016 to 2026. Schools that later closed are in red."
+#| fig-height: 5
+X$retro |> mutate(closed = urn %in% X$closed$urn) |>
+  ggplot(aes(offers_mod, offers, colour = closed)) +
+  geom_abline(colour = "grey60", linetype = "31") +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_colour_manual(values = c(`FALSE` = PRI, `TRUE` = BAD), labels = c("Open", "Later closed"), name = NULL) +
+  labs(x = "Modelled offers", y = "Published offers") + theme_bh() + theme(legend.position = "top")
+```
+
+```{r}
+#| label: fig-city
+#| fig-cap: "The city's Reception places and applicants (first preferences), 2016 to 2026, as published."
+#| fig-height: 3.8
+cy <-X$retro |> group_by(year) |> summarise(Places = sum(pan), Applicants = sum(pref1), .groups = "drop")
+cy |> tidyr::pivot_longer(-year) |>
+  ggplot(aes(year, value, colour = name)) +
+  geom_line(linewidth = 1) + geom_point(size = 2) +
+  scale_colour_manual(values = c(Places = INK, Applicants = PRI), name = NULL) +
+  scale_y_continuous(labels = comma, limits = c(0, NA)) +
+  scale_x_continuous(breaks = 2016:2026) +
+  labs(x = NULL, y = "Children or places") + theme_bh() + theme(legend.position = "top")
+```
+
+Places fell from `r comma(cy$Places[1])` in 2016 to
+`r comma(tail(cy$Places, 1))` in 2026, and applicants from
+`r comma(cy$Applicants[1])` to `r comma(tail(cy$Applicants, 1))`, so the
+city's spare places went from `r comma(cy$Places[1] - cy$Applicants[1])`
+to `r comma(tail(cy$Places, 1) - tail(cy$Applicants, 1))` even as places
+were cut.
+
+# The schools that closed {#sec-closures}
+
+St Peter's Community Primary and St Bartholomew's CE Primary took their
+last Reception intake in 2023, and St Joseph's Catholic Primary in 2024.
+
+```{r}
+#| label: fig-closed
+#| fig-cap: "Share of places filled at the three schools that closed, published (solid) and modelled (dashed), by entry year, with the range of every other school's modelled fill behind them (middle half shaded, median line)."
+#| fig-height: 4.2
+others <- X$retro |> filter(!urn %in% X$closed$urn) |> group_by(year) |>
+  summarise(lo = quantile(fill_mod, 0.25), mid = median(fill_mod), hi = quantile(fill_mod, 0.75), .groups = "drop")
+cl <- X$retro |> filter(urn %in% X$closed$urn) |>
+  select(year, School, Published = fill_obs, Modelled = fill_mod) |>
+  tidyr::pivot_longer(c(Published, Modelled))
+ggplot() +
+  geom_ribbon(data = others, aes(year, ymin = lo, ymax = hi), fill = GREY, alpha = 0.3) +
+  geom_line(data = others, aes(year, mid), colour = GREY) +
+  geom_line(data = cl, aes(year, value, colour = School, linetype = name), linewidth = 0.9) +
+  scale_linetype_manual(values = c(Published = "solid", Modelled = "22"), name = NULL) +
+  scale_y_continuous(labels = percent, limits = c(0, 1.05)) +
+  scale_x_continuous(breaks = 2016:2026) +
+  labs(x = NULL, y = "Share of places filled", colour = NULL) +
+  theme_bh() + theme(legend.position = "top", legend.box = "vertical")
+```
+
+```{r}
+#| include: false
+last_rank <- X$retro |> group_by(year) |> mutate(rank = rank(fill_mod), n = n()) |> ungroup() |>
+  filter(urn %in% X$closed$urn) |> group_by(School) |> slice_max(year, n = 1) |> ungroup()
+```
+
+- **The model saw them coming.** In each school's last year, the model
+  put it at `r paste(sprintf("%s: %s of %d", sub(" (Community|CE|Catholic) Primary", "", last_rank$School), scales::ordinal(last_rank$rank), last_rank$n), collapse = "; ")`
+  on modelled fill (1 is emptiest). Modelled and published fill track
+  each other closely for all three across the decade.
+- **Had they stayed open,** the model fills them at
+  `r percent(X$closure_cf$reopened_fill, 1)` in
+  `r paste(X$closure_cf$year, collapse = ", ")` respectively, adding
+  `r paste(comma(X$closure_cf$places_cf - X$closure_cf$places), collapse = ", ")`
+  places to a city already
+  `r comma(tail(cy$Places, 1) - tail(cy$Applicants, 1))` places in surplus.
+- **The journeys barely change.** With them open, the average straight-line
+  distance from home to the school offered changes by
+  `r paste(sprintf("%+.0f m", X$closure_cf$dep_m_cf - X$closure_cf$dep_m), collapse = ", ")`
+  in those years for children in the city's most deprived third of
+  neighbourhoods, and by
+  `r paste(sprintf("%+.0f m", X$closure_cf$other_m_cf - X$closure_cf$other_m), collapse = ", ")`
+  for everyone else: no more than about
+  `r sprintf("%.0f", 5 * ceiling(max(abs(c(X$closure_cf$dep_m_cf - X$closure_cf$dep_m, X$closure_cf$other_m_cf - X$closure_cf$other_m))) / 5))` m
+  either way, which is within the simulation's run-to-run noise.
+
+```{r}
+#| label: tbl-closure-cf
+#| tbl-cap: "Each year after the first closures, with the closed schools kept open at their last admission number and attractiveness: their modelled fill, the city's places, and the average straight-line distance to the school offered, by neighbourhood deprivation."
+X$closure_cf |>
+  transmute(Year = year, `Kept open` = reopened, `Their modelled fill` = percent(reopened_fill, 1),
+            `Places, as was` = comma(places), `Places, kept open` = comma(places_cf),
+            `Deprived third, as was (m)` = f0(dep_m), `Kept open (m)` = f0(dep_m_cf),
+            `Everyone else, as was (m)` = f0(other_m), `Kept open (m) ` = f0(other_m_cf)) |>
+  knitr::kable(align = "rlrrrrrrr")
+```
+
+On this evidence the closures removed places the city was not using, at a
+cost in journeys of tens of metres. It cannot say what else was weighed:
+finances, buildings, staffing and the schools' own circumstances are
+outside the model.
+
+# The admission number cuts {#sec-cuts}
+
+```{r}
+#| label: fig-cuts
+#| fig-cap: "Each admission number cut, 2017 to 2026: the old and new number, and the modelled offers had the old number stayed (the year of the cut). A dot well short of the old number means the places cut were ones the model would have left empty."
+#| fig-height: 6.2
+X$cuts |> mutate(lab = sprintf("%s %d", sub(" (Primary|Infant)$", "", School), year),
+                 lab = reorder(lab, fill_mod_old_pan)) |>
+  ggplot(aes(y = lab)) +
+  geom_segment(aes(x = to, xend = from, yend = lab), colour = GREY, linewidth = 2.2, alpha = 0.5) +
+  geom_point(aes(x = from), shape = 124, size = 5, colour = INK) +
+  geom_point(aes(x = to), shape = 124, size = 5, colour = GREY) +
+  geom_point(aes(x = offers_mod_old_pan), colour = SEC, size = 3) +
+  labs(x = "Places (bar: from the new number to the old) and modelled offers at the old number (dot)", y = NULL) +
+  theme_bh(10)
+```
+
+```{r}
+#| label: tbl-cuts
+#| tbl-cap: "Each cut reversed in the year it was made: modelled offers and fill had the old admission number stayed, and the places it would have left empty."
+X$cuts |> arrange(year) |>
+  transmute(School, Year = year, `From` = from, `To` = to, `Published offers` = offers_obs,
+            `Modelled offers at the old number` = sprintf("%.0f", offers_mod_old_pan),
+            `Modelled fill at the old number` = percent(fill_mod_old_pan, 1),
+            `Places left empty` = sprintf("%.0f", spare_old_pan)) |>
+  knitr::kable(align = "lrrrrrrr")
+```
+
+```{r}
+#| include: false
+cc <- X$cuts
+justified <- sum(cc$fill_mod_old_pan < 0.85)
+```
+
+In `r justified` of the `r nrow(cc)` cuts, the model would have left at
+least 15% of the old places empty in the year of the cut, which is what a
+cut to remove unused places should look like. The rest were made at
+schools the model expected to be nearly full at the old number: those are
+cuts that move children elsewhere rather than remove empty places, and
+are the ones worth a second look.
+
+# What this can and cannot say {#sec-limits}
+
+- **It is fitted to the past it describes.** Each year's attractiveness is
+  balanced to that year's published preferences, so the offers are a test
+  of the allocation, not a forecast. Forecasting needs attractiveness held
+  from earlier years, which is the next step.
+- **Church schools and own-admission criteria** are approximated by
+  siblings and distance.
+- **No disadvantage split** is published for primary preferences or
+  offers. The deprived-neighbourhood journeys come from where children
+  live, not from published group figures.
+- **Offers, not September rolls.** Everything here is the national offer
+  day picture; late applications, appeals and moves change the September
+  numbers.
+- **Not published:** a ranking of every school by modelled fill exists for
+  discussion but is not on this page, because it would name schools at
+  risk that have not been named publicly.
