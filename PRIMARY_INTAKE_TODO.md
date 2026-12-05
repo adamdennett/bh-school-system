@@ -54,8 +54,8 @@ happened, and use it to ask two questions:
 - St Peter's Community Primary: last intake 2023, closed August 2024.
 - St Bartholomew's CE Primary: last intake 2023, closed December 2024.
 - St Joseph's Catholic Primary: last intake 2024, closed August 2025.
-- Middle Street Primary: proposed for closure August 2026; 2 offers for
-  30 places in 2026.
+- Middle Street Primary: closed August 2026, after 2 offers for 30
+  places in its last round.
 
 **Admission number cuts:**
 

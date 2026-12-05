@@ -170,6 +170,8 @@ were cut.
 
 St Peter's Community Primary and St Bartholomew's CE Primary took their
 last Reception intake in 2023, and St Joseph's Catholic Primary in 2024.
+Middle Street Primary closed in August 2026; it is covered separately
+below, because its last round came after the closure was proposed.
 
 ```{r}
 #| label: fig-closed
@@ -232,6 +234,24 @@ On this evidence the closures removed places the city was not using, at a
 cost in journeys of tens of metres. It cannot say what else was weighed:
 finances, buildings, staffing and the schools' own circumstances are
 outside the model.
+
+```{r}
+#| include: false
+ms <- X$retro |> filter(year == max(year)) |> mutate(rank = rank(fill_mod), n = n()) |>
+  filter(School == "Middle Street Primary")
+ms_prev <- X$retro |> filter(School == "Middle Street Primary", year < max(year)) |>
+  summarise(fill = mean(fill_obs), first = min(year), last = max(year))
+```
+
+**Middle Street Primary** closed in August 2026. In its last round, after
+the closure had been proposed, it received `r ms$offers` offers for
+`r ms$pan` places. The model, which knows nothing of the proposal, put
+it at `r percent(ms$fill_mod, 1)` full and
+`r scales::ordinal(ms$rank)` emptiest of `r ms$n`. Across
+`r ms_prev$first` to `r ms_prev$last` it filled
+`r percent(ms_prev$fill, 1)` of its places on average. So it was already
+among the emptiest schools before the proposal, and the proposal itself
+then emptied it. The forecasts in @sec-forecast run without it.
 
 # The admission number cuts {#sec-cuts}
 
@@ -370,7 +390,7 @@ ggplot() +
 ```{r}
 #| include: false
 fc <- F$fwd |> filter(variant == "central")
-f_open <- fc |> filter(scenario == "Middle Street open")
+f_open <- fc |> filter(scenario == "Middle Street kept open")
 f_closed <- fc |> filter(scenario == "Middle Street closed")
 ```
 
@@ -379,14 +399,14 @@ f_closed <- fc |> filter(scenario == "Middle Street closed")
   `r paste(F$fwd_apps$year, collapse = ", ")`, because births have
   levelled off since 2022. The steep fall of the last decade is behind
   the city for now.
-- **The surplus stays large.** With 2026's places, the city would have
-  about `r paste(comma(round(f_open$surplus, -1)), collapse = ", ")` more
-  places than applicants in those years, or
-  `r paste(comma(round(f_closed$surplus, -1)), collapse = ", ")` if
-  Middle Street closes as proposed. That is a fifth or more of all
-  places.
-- **Several schools would be well under half full.** With Middle Street
-  closed, the model has `r paste(f_closed$under_half, collapse = ", ")`
+- **The surplus stays large.** With 2026's places, less Middle Street's
+  30 now it has closed, the city would have about
+  `r paste(comma(round(f_closed$surplus, -1)), collapse = ", ")` more
+  places than applicants in those years: a fifth of all places. Had
+  Middle Street stayed open it would have been
+  `r paste(comma(round(f_open$surplus, -1)), collapse = ", ")`.
+- **Several schools would be well under half full.** The model has
+  `r paste(f_closed$under_half, collapse = ", ")`
   schools under half full in those years, and
   `r paste(f_closed$under_two_thirds, collapse = ", ")` under two-thirds
   full. Given the test above, which schools those are is less certain

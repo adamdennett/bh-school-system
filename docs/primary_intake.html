@@ -422,7 +422,7 @@ Figure&nbsp;4: The city’s Reception places and applicants (first preferences),
 </section>
 <section id="sec-closures" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> The schools that closed</h1>
-<p>St Peter’s Community Primary and St Bartholomew’s CE Primary took their last Reception intake in 2023, and St Joseph’s Catholic Primary in 2024.</p>
+<p>St Peter’s Community Primary and St Bartholomew’s CE Primary took their last Reception intake in 2023, and St Joseph’s Catholic Primary in 2024. Middle Street Primary closed in August 2026; it is covered separately below, because its last round came after the closure was proposed.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-closed" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -517,6 +517,7 @@ Table&nbsp;2: Each year after the first closures, with the closed schools kept o
 </div>
 </div>
 <p>On this evidence the closures removed places the city was not using, at a cost in journeys of tens of metres. It cannot say what else was weighed: finances, buildings, staffing and the schools’ own circumstances are outside the model.</p>
+<p><strong>Middle Street Primary</strong> closed in August 2026. In its last round, after the closure had been proposed, it received 2 offers for 30 places. The model, which knows nothing of the proposal, put it at 48% full and 4th emptiest of 44. Across 2016 to 2025 it filled 92% of its places on average. So it was already among the emptiest schools before the proposal, and the proposal itself then emptied it. The forecasts in <a href="#sec-forecast" class="quarto-xref">Section&nbsp;6</a> run without it.</p>
 </section>
 <section id="sec-cuts" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> The admission number cuts</h1>
@@ -938,8 +939,8 @@ Figure&nbsp;8: Reception places and applicants (first preferences), published to
 </div>
 <ul>
 <li><strong>Applicants flatten out</strong> at about 1,870, 1,880, 1,910 in 2027, 2028, 2029, because births have levelled off since 2022. The steep fall of the last decade is behind the city for now.</li>
-<li><strong>The surplus stays large.</strong> With 2026’s places, the city would have about 560, 550, 520 more places than applicants in those years, or 530, 520, 490 if Middle Street closes as proposed. That is a fifth or more of all places.</li>
-<li><strong>Several schools would be well under half full.</strong> With Middle Street closed, the model has 5, 4, 4 schools under half full in those years, and 14, 15, 13 under two-thirds full. Given the test above, which schools those are is less certain than how many: the named list is kept for discussion and not published.</li>
+<li><strong>The surplus stays large.</strong> With 2026’s places, less Middle Street’s 30 now it has closed, the city would have about 530, 520, 490 more places than applicants in those years: a fifth of all places. Had Middle Street stayed open it would have been 560, 550, 520.</li>
+<li><strong>Several schools would be well under half full.</strong> The model has 5, 4, 4 schools under half full in those years, and 14, 15, 13 under two-thirds full. Given the test above, which schools those are is less certain than how many: the named list is kept for discussion and not published.</li>
 </ul>
 </section>
 </section>
@@ -1587,245 +1588,265 @@ Figure&nbsp;8: Reception places and applicants (first preferences), published to
 <span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>St Peter's Community Primary and St Bartholomew's CE Primary took their</span>
 <span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>last Reception intake in 2023, and St Joseph's Catholic Primary in 2024.</span>
-<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-closed</span></span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Share of places filled at the three schools that closed, published (solid) and modelled (dashed), by entry year, with the range of every other school's modelled fill behind them (middle half shaded, median line)."</span></span>
-<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.2</span></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>others <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>urn <span class="sc">%in%</span> X<span class="sc">$</span>closed<span class="sc">$</span>urn) <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">lo =</span> <span class="fu">quantile</span>(fill_mod, <span class="fl">0.25</span>), <span class="at">mid =</span> <span class="fu">median</span>(fill_mod), <span class="at">hi =</span> <span class="fu">quantile</span>(fill_mod, <span class="fl">0.75</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">filter</span>(urn <span class="sc">%in%</span> X<span class="sc">$</span>closed<span class="sc">$</span>urn) <span class="sc">|&gt;</span></span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, School, <span class="at">Published =</span> fill_obs, <span class="at">Modelled =</span> fill_mod) <span class="sc">|&gt;</span></span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(Published, Modelled))</span>
-<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> others, <span class="fu">aes</span>(year, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">fill =</span> GREY, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> others, <span class="fu">aes</span>(year, mid), <span class="at">colour =</span> GREY) <span class="sc">+</span></span>
-<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> cl, <span class="fu">aes</span>(year, value, <span class="at">colour =</span> School, <span class="at">linetype =</span> name), <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Published =</span> <span class="st">"solid"</span>, <span class="at">Modelled =</span> <span class="st">"22"</span>), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.05</span>)) <span class="sc">+</span></span>
-<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2016</span><span class="sc">:</span><span class="dv">2026</span>) <span class="sc">+</span></span>
-<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Share of places filled"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span>
-<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>last_rank <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">rank</span>(fill_mod), <span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(urn <span class="sc">%in%</span> X<span class="sc">$</span>closed<span class="sc">$</span>urn) <span class="sc">|&gt;</span> <span class="fu">group_by</span>(School) <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(year, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
-<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The model saw them coming.** In each school's last year, the model</span>
-<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>  put it at <span class="in">`r paste(sprintf("%s: %s of %d", sub(" (Community|CE|Catholic) Primary", "", last_rank$School), scales::ordinal(last_rank$rank), last_rank$n), collapse = "; ")`</span></span>
-<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>  on modelled fill (1 is emptiest). Modelled and published fill track</span>
-<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>  each other closely for all three across the decade.</span>
-<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Had they stayed open,** the model fills them at</span>
-<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r percent(X$closure_cf$reopened_fill, 1)`</span> in</span>
-<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(X$closure_cf$year, collapse = ", ")`</span> respectively, adding</span>
-<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(X$closure_cf$places_cf - X$closure_cf$places), collapse = ", ")`</span></span>
-<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>  places to a city already</span>
-<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r comma(tail(cy$Places, 1) - tail(cy$Applicants, 1))`</span> places in surplus.</span>
-<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The journeys barely change.** With them open, the average straight-line</span>
-<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>  distance from home to the school offered changes by</span>
-<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(sprintf("%+.0f m", X$closure_cf$dep_m_cf - X$closure_cf$dep_m), collapse = ", ")`</span></span>
-<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>  in those years for children in the city's most deprived third of</span>
-<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>  neighbourhoods, and by</span>
-<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(sprintf("%+.0f m", X$closure_cf$other_m_cf - X$closure_cf$other_m), collapse = ", ")`</span></span>
-<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>  for everyone else: no more than about</span>
-<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r sprintf("%.0f", 5 * ceiling(max(abs(c(X$closure_cf$dep_m_cf - X$closure_cf$dep_m, X$closure_cf$other_m_cf - X$closure_cf$other_m))) / 5))`</span> m</span>
-<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>  either way, which is within the simulation's run-to-run noise.</span>
-<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-closure-cf</span></span>
-<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Each year after the first closures, with the closed schools kept open at their last admission number and attractiveness: their modelled fill, the city's places, and the average straight-line distance to the school offered, by neighbourhood deprivation."</span></span>
-<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>X<span class="sc">$</span>closure_cf <span class="sc">|&gt;</span></span>
-<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Year =</span> year, <span class="st">`</span><span class="at">Kept open</span><span class="st">`</span> <span class="ot">=</span> reopened, <span class="st">`</span><span class="at">Their modelled fill</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">percent</span>(reopened_fill, <span class="dv">1</span>),</span>
-<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Places, as was</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">comma</span>(places), <span class="st">`</span><span class="at">Places, kept open</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">comma</span>(places_cf),</span>
-<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Deprived third, as was (m)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(dep_m), <span class="st">`</span><span class="at">Kept open (m)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(dep_m_cf),</span>
-<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Everyone else, as was (m)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(other_m), <span class="st">`</span><span class="at">Kept open (m) </span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(other_m_cf)) <span class="sc">|&gt;</span></span>
-<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"rlrrrrrrr"</span>)</span>
-<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a>On this evidence the closures removed places the city was not using, at a</span>
-<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a>cost in journeys of tens of metres. It cannot say what else was weighed:</span>
-<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>finances, buildings, staffing and the schools' own circumstances are</span>
-<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>outside the model.</span>
-<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a><span class="fu"># The admission number cuts {#sec-cuts}</span></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>Middle Street Primary closed in August 2026; it is covered separately</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>below, because its last round came after the closure was proposed.</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-closed</span></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Share of places filled at the three schools that closed, published (solid) and modelled (dashed), by entry year, with the range of every other school's modelled fill behind them (middle half shaded, median line)."</span></span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.2</span></span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>others <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span>urn <span class="sc">%in%</span> X<span class="sc">$</span>closed<span class="sc">$</span>urn) <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">lo =</span> <span class="fu">quantile</span>(fill_mod, <span class="fl">0.25</span>), <span class="at">mid =</span> <span class="fu">median</span>(fill_mod), <span class="at">hi =</span> <span class="fu">quantile</span>(fill_mod, <span class="fl">0.75</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">filter</span>(urn <span class="sc">%in%</span> X<span class="sc">$</span>closed<span class="sc">$</span>urn) <span class="sc">|&gt;</span></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, School, <span class="at">Published =</span> fill_obs, <span class="at">Modelled =</span> fill_mod) <span class="sc">|&gt;</span></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(Published, Modelled))</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> others, <span class="fu">aes</span>(year, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">fill =</span> GREY, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> others, <span class="fu">aes</span>(year, mid), <span class="at">colour =</span> GREY) <span class="sc">+</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> cl, <span class="fu">aes</span>(year, value, <span class="at">colour =</span> School, <span class="at">linetype =</span> name), <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Published =</span> <span class="st">"solid"</span>, <span class="at">Modelled =</span> <span class="st">"22"</span>), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.05</span>)) <span class="sc">+</span></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2016</span><span class="sc">:</span><span class="dv">2026</span>) <span class="sc">+</span></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Share of places filled"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>last_rank <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">rank</span>(fill_mod), <span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(urn <span class="sc">%in%</span> X<span class="sc">$</span>closed<span class="sc">$</span>urn) <span class="sc">|&gt;</span> <span class="fu">group_by</span>(School) <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(year, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The model saw them coming.** In each school's last year, the model</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>  put it at <span class="in">`r paste(sprintf("%s: %s of %d", sub(" (Community|CE|Catholic) Primary", "", last_rank$School), scales::ordinal(last_rank$rank), last_rank$n), collapse = "; ")`</span></span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>  on modelled fill (1 is emptiest). Modelled and published fill track</span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>  each other closely for all three across the decade.</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Had they stayed open,** the model fills them at</span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r percent(X$closure_cf$reopened_fill, 1)`</span> in</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(X$closure_cf$year, collapse = ", ")`</span> respectively, adding</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(X$closure_cf$places_cf - X$closure_cf$places), collapse = ", ")`</span></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>  places to a city already</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r comma(tail(cy$Places, 1) - tail(cy$Applicants, 1))`</span> places in surplus.</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The journeys barely change.** With them open, the average straight-line</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>  distance from home to the school offered changes by</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(sprintf("%+.0f m", X$closure_cf$dep_m_cf - X$closure_cf$dep_m), collapse = ", ")`</span></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>  in those years for children in the city's most deprived third of</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>  neighbourhoods, and by</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(sprintf("%+.0f m", X$closure_cf$other_m_cf - X$closure_cf$other_m), collapse = ", ")`</span></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>  for everyone else: no more than about</span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r sprintf("%.0f", 5 * ceiling(max(abs(c(X$closure_cf$dep_m_cf - X$closure_cf$dep_m, X$closure_cf$other_m_cf - X$closure_cf$other_m))) / 5))`</span> m</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>  either way, which is within the simulation's run-to-run noise.</span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-closure-cf</span></span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Each year after the first closures, with the closed schools kept open at their last admission number and attractiveness: their modelled fill, the city's places, and the average straight-line distance to the school offered, by neighbourhood deprivation."</span></span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>X<span class="sc">$</span>closure_cf <span class="sc">|&gt;</span></span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Year =</span> year, <span class="st">`</span><span class="at">Kept open</span><span class="st">`</span> <span class="ot">=</span> reopened, <span class="st">`</span><span class="at">Their modelled fill</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">percent</span>(reopened_fill, <span class="dv">1</span>),</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Places, as was</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">comma</span>(places), <span class="st">`</span><span class="at">Places, kept open</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">comma</span>(places_cf),</span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Deprived third, as was (m)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(dep_m), <span class="st">`</span><span class="at">Kept open (m)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(dep_m_cf),</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Everyone else, as was (m)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(other_m), <span class="st">`</span><span class="at">Kept open (m) </span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f0</span>(other_m_cf)) <span class="sc">|&gt;</span></span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"rlrrrrrrr"</span>)</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>On this evidence the closures removed places the city was not using, at a</span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>cost in journeys of tens of metres. It cannot say what else was weighed:</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>finances, buildings, staffing and the schools' own circumstances are</span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>outside the model.</span>
 <span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-cuts</span></span>
-<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Each admission number cut, 2017 to 2026: the old and new number, and the modelled offers had the old number stayed (the year of the cut). A dot well short of the old number means the places cut were ones the model would have left empty."</span></span>
-<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6.2</span></span>
-<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>X<span class="sc">$</span>cuts <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">lab =</span> <span class="fu">sprintf</span>(<span class="st">"%s %d"</span>, <span class="fu">sub</span>(<span class="st">" (Primary|Infant)$"</span>, <span class="st">""</span>, School), year),</span>
-<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lab =</span> <span class="fu">reorder</span>(lab, fill_mod_old_pan)) <span class="sc">|&gt;</span></span>
-<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> lab)) <span class="sc">+</span></span>
-<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> to, <span class="at">xend =</span> from, <span class="at">yend =</span> lab), <span class="at">colour =</span> GREY, <span class="at">linewidth =</span> <span class="fl">2.2</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> from), <span class="at">shape =</span> <span class="dv">124</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">colour =</span> INK) <span class="sc">+</span></span>
-<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> to), <span class="at">shape =</span> <span class="dv">124</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">colour =</span> GREY) <span class="sc">+</span></span>
-<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> offers_mod_old_pan), <span class="at">colour =</span> SEC, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Places (bar: from the new number to the old) and modelled offers at the old number (dot)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>(<span class="dv">10</span>)</span>
-<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cuts</span></span>
-<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Each cut reversed in the year it was made: modelled offers and fill had the old admission number stayed, and the places it would have left empty."</span></span>
-<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a>X<span class="sc">$</span>cuts <span class="sc">|&gt;</span> <span class="fu">arrange</span>(year) <span class="sc">|&gt;</span></span>
-<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(School, <span class="at">Year =</span> year, <span class="st">`</span><span class="at">From</span><span class="st">`</span> <span class="ot">=</span> from, <span class="st">`</span><span class="at">To</span><span class="st">`</span> <span class="ot">=</span> to, <span class="st">`</span><span class="at">Published offers</span><span class="st">`</span> <span class="ot">=</span> offers_obs,</span>
-<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Modelled offers at the old number</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.0f"</span>, offers_mod_old_pan),</span>
-<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Modelled fill at the old number</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">percent</span>(fill_mod_old_pan, <span class="dv">1</span>),</span>
-<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Places left empty</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.0f"</span>, spare_old_pan)) <span class="sc">|&gt;</span></span>
-<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrrrrrrr"</span>)</span>
-<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>cc <span class="ot">&lt;-</span> X<span class="sc">$</span>cuts</span>
-<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>justified <span class="ot">&lt;-</span> <span class="fu">sum</span>(cc<span class="sc">$</span>fill_mod_old_pan <span class="sc">&lt;</span> <span class="fl">0.85</span>)</span>
-<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>In <span class="in">`r justified`</span> of the <span class="in">`r nrow(cc)`</span> cuts, the model would have left at</span>
-<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>least 15% of the old places empty in the year of the cut, which is what a</span>
-<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a>cut to remove unused places should look like. The rest were made at</span>
-<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>schools the model expected to be nearly full at the old number: those are</span>
-<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>cuts that move children elsewhere rather than remove empty places, and</span>
-<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>are the ones worth a second look.</span>
-<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a><span class="fu"># Can it forecast? {#sec-forecast}</span></span>
-<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>Everything above balances each school's attractiveness to that year's</span>
-<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>own preferences, so it recreates the past rather than predicting it. To</span>
-<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>forecast, attractiveness has to be held from earlier years. The code is</span>
-<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a><span class="in">`R/34_primary_forecast.R`</span>.</span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a>ms <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="fu">max</span>(year)) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">rank</span>(fill_mod), <span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(School <span class="sc">==</span> <span class="st">"Middle Street Primary"</span>)</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>ms_prev <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">filter</span>(School <span class="sc">==</span> <span class="st">"Middle Street Primary"</span>, year <span class="sc">&lt;</span> <span class="fu">max</span>(year)) <span class="sc">|&gt;</span></span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">fill =</span> <span class="fu">mean</span>(fill_obs), <span class="at">first =</span> <span class="fu">min</span>(year), <span class="at">last =</span> <span class="fu">max</span>(year))</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>**Middle Street Primary** closed in August 2026. In its last round, after</span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>the closure had been proposed, it received <span class="in">`r ms$offers`</span> offers for</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a><span class="in">`r ms$pan`</span> places. The model, which knows nothing of the proposal, put</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>it at <span class="in">`r percent(ms$fill_mod, 1)`</span> full and</span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a><span class="in">`r scales::ordinal(ms$rank)`</span> emptiest of <span class="in">`r ms$n`</span>. Across</span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a><span class="in">`r ms_prev$first`</span> to <span class="in">`r ms_prev$last`</span> it filled</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a><span class="in">`r percent(ms_prev$fill, 1)`</span> of its places on average. So it was already</span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a>among the emptiest schools before the proposal, and the proposal itself</span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a>then emptied it. The forecasts in @sec-forecast run without it.</span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a><span class="fu"># The admission number cuts {#sec-cuts}</span></span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-cuts</span></span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Each admission number cut, 2017 to 2026: the old and new number, and the modelled offers had the old number stayed (the year of the cut). A dot well short of the old number means the places cut were ones the model would have left empty."</span></span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 6.2</span></span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>X<span class="sc">$</span>cuts <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">lab =</span> <span class="fu">sprintf</span>(<span class="st">"%s %d"</span>, <span class="fu">sub</span>(<span class="st">" (Primary|Infant)$"</span>, <span class="st">""</span>, School), year),</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lab =</span> <span class="fu">reorder</span>(lab, fill_mod_old_pan)) <span class="sc">|&gt;</span></span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> lab)) <span class="sc">+</span></span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> to, <span class="at">xend =</span> from, <span class="at">yend =</span> lab), <span class="at">colour =</span> GREY, <span class="at">linewidth =</span> <span class="fl">2.2</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> from), <span class="at">shape =</span> <span class="dv">124</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">colour =</span> INK) <span class="sc">+</span></span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> to), <span class="at">shape =</span> <span class="dv">124</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">colour =</span> GREY) <span class="sc">+</span></span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> offers_mod_old_pan), <span class="at">colour =</span> SEC, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Places (bar: from the new number to the old) and modelled offers at the old number (dot)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bh</span>(<span class="dv">10</span>)</span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cuts</span></span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Each cut reversed in the year it was made: modelled offers and fill had the old admission number stayed, and the places it would have left empty."</span></span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>X<span class="sc">$</span>cuts <span class="sc">|&gt;</span> <span class="fu">arrange</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(School, <span class="at">Year =</span> year, <span class="st">`</span><span class="at">From</span><span class="st">`</span> <span class="ot">=</span> from, <span class="st">`</span><span class="at">To</span><span class="st">`</span> <span class="ot">=</span> to, <span class="st">`</span><span class="at">Published offers</span><span class="st">`</span> <span class="ot">=</span> offers_obs,</span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Modelled offers at the old number</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.0f"</span>, offers_mod_old_pan),</span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Modelled fill at the old number</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">percent</span>(fill_mod_old_pan, <span class="dv">1</span>),</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Places left empty</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.0f"</span>, spare_old_pan)) <span class="sc">|&gt;</span></span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrrrrrrr"</span>)</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a><span class="fu">## Testing on years it has not seen</span></span>
-<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>Attractiveness was held at its average over earlier years, and 2024, 2025</span>
-<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>and 2026 were simulated with their actual schools, admission numbers and</span>
-<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>number of applicants. The comparison is the simplest forecast there is:</span>
-<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>each school gets what it got before.</span>
-<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-oos</span></span>
-<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Forecasting each school's on-time offers for 2024, 2025 and 2026. 'Where something changed' is school-years with a new admission number, or a school within 1.5 km that closed the year before. The last row of each block is not a forecast: it balances attractiveness to the year being predicted, and is there as a ceiling."</span></span>
-<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a>F<span class="sc">$</span>oos_score <span class="sc">|&gt;</span></span>
-<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Schools =</span> schools, <span class="at">Method =</span> method, <span class="st">`</span><span class="at">R², offers</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(r2),</span>
-<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean absolute error</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.1f"</span>, mae), <span class="st">`</span><span class="at">R², share filled</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(fill_r2),</span>
-<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">School-years</span><span class="st">`</span> <span class="ot">=</span> n) <span class="sc">|&gt;</span></span>
-<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"llrrrr"</span>)</span>
-<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-oos</span></span>
-<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The same comparison: typical error in each school's offers, by method. Lower is better."</span></span>
-<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>F<span class="sc">$</span>oos_score <span class="sc">|&gt;</span></span>
-<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">method =</span> <span class="fu">factor</span>(method, <span class="fu">rev</span>(<span class="fu">unique</span>(method))),</span>
-<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>         <span class="at">forecast =</span> <span class="sc">!</span><span class="fu">grepl</span>(<span class="st">"not a forecast"</span>, method)) <span class="sc">|&gt;</span></span>
-<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(mae, method, <span class="at">colour =</span> forecast)) <span class="sc">+</span></span>
-<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> mae, <span class="at">yend =</span> method), <span class="at">colour =</span> GREY) <span class="sc">+</span></span>
-<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> schools, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">TRUE</span><span class="st">`</span> <span class="ot">=</span> PRI, <span class="st">`</span><span class="at">FALSE</span><span class="st">`</span> <span class="ot">=</span> GREY), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean absolute error in offers (children)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>(<span class="dv">10</span>)</span>
-<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>sc <span class="ot">&lt;-</span> <span class="cf">function</span>(s, m) F<span class="sc">$</span>oos_score <span class="sc">|&gt;</span> <span class="fu">filter</span>(schools <span class="sc">==</span> s, method <span class="sc">==</span> m)</span>
-<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">sc</span>(<span class="st">"All schools"</span>, <span class="st">"Same as last year"</span>)</span>
-<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a>held <span class="ot">&lt;-</span> <span class="fu">sc</span>(<span class="st">"All schools"</span>, <span class="st">"Model, attractiveness held from 2021-2023"</span>)</span>
-<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a>**Carrying forward each school's recent offers beats the model.** A year</span>
-<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>ahead, "same as last year" is wrong by <span class="in">`r sprintf("%.1f", naive$mae)`</span></span>
-<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>children on average, and the model with attractiveness held from the</span>
-<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a>three years before by <span class="in">`r sprintf("%.1f", held$mae)`</span>. The model does no</span>
-<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>better where something changed, nor three years ahead. Adding its</span>
-<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a>predicted change to last year's offers only matches carrying them</span>
-<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a>forward</span>
-<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>(<span class="in">`r sprintf("%.1f", sc("All schools", "Last year plus the model's change")$mae)`</span>). Schools' popularity</span>
-<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>moves from year to year in ways that one fixed attractiveness per school</span>
-<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>cannot follow, and last year's figure already contains most of that.</span>
-<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>So the model is **not a tool for forecasting a named school's intake**.</span>
-<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a>What it can do that carrying figures forward cannot is answer questions</span>
-<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a>about changes that have not happened: a closure, a new admission number,</span>
-<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>a school moved. Those are the questions in @sec-closures and @sec-cuts.</span>
-<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a><span class="fu">## The city to 2029</span></span>
-<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>The number of applicants is the part that can be projected with some</span>
-<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>confidence, because the children are already born. A school year runs</span>
-<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a>from September to August, so entry in year $t$ takes four months of the</span>
-<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a>births of $t-5$ and eight of $t-4$ (ONS births, 2013 to 2025). Applicants</span>
-<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a>have run at between <span class="in">`r percent(F$ratio[["lo"]], 1)`</span> and</span>
-<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a><span class="in">`r percent(F$ratio[["hi"]], 1)`</span> of those births since 2022, as some</span>
-<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a>children go to independent schools, out of the city or arrive later.</span>
-<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-city-proj</span></span>
-<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Reception places and applicants (first preferences), published to 2026 and projected to 2029 from births, with the range from the lowest and highest recent ratio of applicants to births. Places held at their 2026 level."</span></span>
-<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a>past <span class="ot">&lt;-</span> F<span class="sc">$</span>apps <span class="sc">|&gt;</span> <span class="fu">transmute</span>(year, applicants)</span>
-<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a>places <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">places =</span> <span class="fu">sum</span>(pan), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a>proj <span class="ot">&lt;-</span> F<span class="sc">$</span>fwd_apps</span>
-<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> proj, <span class="fu">aes</span>(year, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">fill =</span> PRI, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> past, <span class="fu">aes</span>(year, applicants), <span class="at">colour =</span> PRI, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">bind_rows</span>(past <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="fu">max</span>(year)) <span class="sc">|&gt;</span> <span class="fu">transmute</span>(year, <span class="at">central =</span> applicants), proj),</span>
-<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(year, central), <span class="at">colour =</span> PRI, <span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"22"</span>) <span class="sc">+</span></span>
-<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> places, <span class="fu">aes</span>(year, places), <span class="at">colour =</span> INK, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">year =</span> <span class="fu">c</span>(<span class="dv">2026</span>, <span class="dv">2029</span>), <span class="at">places =</span> <span class="fu">tail</span>(places<span class="sc">$</span>places, <span class="dv">1</span>)),</span>
-<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(year, places), <span class="at">colour =</span> INK, <span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"22"</span>) <span class="sc">+</span></span>
-<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">2016.2</span>, <span class="at">y =</span> places<span class="sc">$</span>places[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">60</span>, <span class="at">label =</span> <span class="st">"Places"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">colour =</span> INK) <span class="sc">+</span></span>
-<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">2016.2</span>, <span class="at">y =</span> past<span class="sc">$</span>applicants[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">80</span>, <span class="at">label =</span> <span class="st">"Applicants"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">colour =</span> PRI) <span class="sc">+</span></span>
-<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> comma, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2016</span><span class="sc">:</span><span class="dv">2029</span>) <span class="sc">+</span></span>
-<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Children or places"</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
-<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>fc <span class="ot">&lt;-</span> F<span class="sc">$</span>fwd <span class="sc">|&gt;</span> <span class="fu">filter</span>(variant <span class="sc">==</span> <span class="st">"central"</span>)</span>
-<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>f_open <span class="ot">&lt;-</span> fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(scenario <span class="sc">==</span> <span class="st">"Middle Street open"</span>)</span>
-<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a>f_closed <span class="ot">&lt;-</span> fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(scenario <span class="sc">==</span> <span class="st">"Middle Street closed"</span>)</span>
-<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applicants flatten out** at about</span>
-<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(round(F$fwd_apps$central, -1)), collapse = ", ")`</span> in</span>
-<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(F$fwd_apps$year, collapse = ", ")`</span>, because births have</span>
-<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a>  levelled off since 2022. The steep fall of the last decade is behind</span>
-<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a>  the city for now.</span>
-<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The surplus stays large.** With 2026's places, the city would have</span>
-<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>  about <span class="in">`r paste(comma(round(f_open$surplus, -1)), collapse = ", ")`</span> more</span>
-<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>  places than applicants in those years, or</span>
-<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(round(f_closed$surplus, -1)), collapse = ", ")`</span> if</span>
-<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a>  Middle Street closes as proposed. That is a fifth or more of all</span>
-<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>  places.</span>
-<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Several schools would be well under half full.** With Middle Street</span>
-<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a>  closed, the model has <span class="in">`r paste(f_closed$under_half, collapse = ", ")`</span></span>
-<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a>  schools under half full in those years, and</span>
-<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(f_closed$under_two_thirds, collapse = ", ")`</span> under two-thirds</span>
-<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a>  full. Given the test above, which schools those are is less certain</span>
-<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a>  than how many: the named list is kept for discussion and not published.</span>
-<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a><span class="fu"># What this can and cannot say {#sec-limits}</span></span>
-<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fitted to the past, and weak at forecasting single schools.** The</span>
-<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>  retrospective sections balance attractiveness to each year's</span>
-<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>  preferences. Held fixed, the model forecasts school-level offers less</span>
-<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>  well than carrying the last figures forward (@sec-forecast).</span>
-<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Church schools and own-admission criteria** are approximated by</span>
-<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>  siblings and distance.</span>
-<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No disadvantage split** is published for primary preferences or</span>
-<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a>  offers. The deprived-neighbourhood journeys come from where children</span>
-<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>  live, not from published group figures.</span>
-<span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Offers, not September rolls.** Everything here is the national offer</span>
-<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>  day picture; late applications, appeals and moves change the September</span>
-<span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a>  numbers.</span>
-<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Not published:** a ranking of every school by modelled fill exists for</span>
-<span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a>  discussion but is not on this page, because it would name schools at</span>
-<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a>  risk that have not been named publicly.</span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>cc <span class="ot">&lt;-</span> X<span class="sc">$</span>cuts</span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>justified <span class="ot">&lt;-</span> <span class="fu">sum</span>(cc<span class="sc">$</span>fill_mod_old_pan <span class="sc">&lt;</span> <span class="fl">0.85</span>)</span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>In <span class="in">`r justified`</span> of the <span class="in">`r nrow(cc)`</span> cuts, the model would have left at</span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>least 15% of the old places empty in the year of the cut, which is what a</span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a>cut to remove unused places should look like. The rest were made at</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a>schools the model expected to be nearly full at the old number: those are</span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a>cuts that move children elsewhere rather than remove empty places, and</span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a>are the ones worth a second look.</span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a><span class="fu"># Can it forecast? {#sec-forecast}</span></span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a>Everything above balances each school's attractiveness to that year's</span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a>own preferences, so it recreates the past rather than predicting it. To</span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a>forecast, attractiveness has to be held from earlier years. The code is</span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a><span class="in">`R/34_primary_forecast.R`</span>.</span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a><span class="fu">## Testing on years it has not seen</span></span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a>Attractiveness was held at its average over earlier years, and 2024, 2025</span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>and 2026 were simulated with their actual schools, admission numbers and</span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>number of applicants. The comparison is the simplest forecast there is:</span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>each school gets what it got before.</span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-oos</span></span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Forecasting each school's on-time offers for 2024, 2025 and 2026. 'Where something changed' is school-years with a new admission number, or a school within 1.5 km that closed the year before. The last row of each block is not a forecast: it balances attractiveness to the year being predicted, and is there as a ceiling."</span></span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a>F<span class="sc">$</span>oos_score <span class="sc">|&gt;</span></span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Schools =</span> schools, <span class="at">Method =</span> method, <span class="st">`</span><span class="at">R², offers</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(r2),</span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Mean absolute error</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.1f"</span>, mae), <span class="st">`</span><span class="at">R², share filled</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(fill_r2),</span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">School-years</span><span class="st">`</span> <span class="ot">=</span> n) <span class="sc">|&gt;</span></span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"llrrrr"</span>)</span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-oos</span></span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The same comparison: typical error in each school's offers, by method. Lower is better."</span></span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>F<span class="sc">$</span>oos_score <span class="sc">|&gt;</span></span>
+<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">method =</span> <span class="fu">factor</span>(method, <span class="fu">rev</span>(<span class="fu">unique</span>(method))),</span>
+<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>         <span class="at">forecast =</span> <span class="sc">!</span><span class="fu">grepl</span>(<span class="st">"not a forecast"</span>, method)) <span class="sc">|&gt;</span></span>
+<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(mae, method, <span class="at">colour =</span> forecast)) <span class="sc">+</span></span>
+<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> mae, <span class="at">yend =</span> method), <span class="at">colour =</span> GREY) <span class="sc">+</span></span>
+<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> schools, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">TRUE</span><span class="st">`</span> <span class="ot">=</span> PRI, <span class="st">`</span><span class="at">FALSE</span><span class="st">`</span> <span class="ot">=</span> GREY), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean absolute error in offers (children)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>(<span class="dv">10</span>)</span>
+<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>sc <span class="ot">&lt;-</span> <span class="cf">function</span>(s, m) F<span class="sc">$</span>oos_score <span class="sc">|&gt;</span> <span class="fu">filter</span>(schools <span class="sc">==</span> s, method <span class="sc">==</span> m)</span>
+<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">sc</span>(<span class="st">"All schools"</span>, <span class="st">"Same as last year"</span>)</span>
+<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>held <span class="ot">&lt;-</span> <span class="fu">sc</span>(<span class="st">"All schools"</span>, <span class="st">"Model, attractiveness held from 2021-2023"</span>)</span>
+<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a>**Carrying forward each school's recent offers beats the model.** A year</span>
+<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a>ahead, "same as last year" is wrong by <span class="in">`r sprintf("%.1f", naive$mae)`</span></span>
+<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a>children on average, and the model with attractiveness held from the</span>
+<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a>three years before by <span class="in">`r sprintf("%.1f", held$mae)`</span>. The model does no</span>
+<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a>better where something changed, nor three years ahead. Adding its</span>
+<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a>predicted change to last year's offers only matches carrying them</span>
+<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a>forward</span>
+<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a>(<span class="in">`r sprintf("%.1f", sc("All schools", "Last year plus the model's change")$mae)`</span>). Schools' popularity</span>
+<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a>moves from year to year in ways that one fixed attractiveness per school</span>
+<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a>cannot follow, and last year's figure already contains most of that.</span>
+<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a>So the model is **not a tool for forecasting a named school's intake**.</span>
+<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a>What it can do that carrying figures forward cannot is answer questions</span>
+<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a>about changes that have not happened: a closure, a new admission number,</span>
+<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a>a school moved. Those are the questions in @sec-closures and @sec-cuts.</span>
+<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a><span class="fu">## The city to 2029</span></span>
+<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>The number of applicants is the part that can be projected with some</span>
+<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a>confidence, because the children are already born. A school year runs</span>
+<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a>from September to August, so entry in year $t$ takes four months of the</span>
+<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a>births of $t-5$ and eight of $t-4$ (ONS births, 2013 to 2025). Applicants</span>
+<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a>have run at between <span class="in">`r percent(F$ratio[["lo"]], 1)`</span> and</span>
+<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a><span class="in">`r percent(F$ratio[["hi"]], 1)`</span> of those births since 2022, as some</span>
+<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>children go to independent schools, out of the city or arrive later.</span>
+<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-city-proj</span></span>
+<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Reception places and applicants (first preferences), published to 2026 and projected to 2029 from births, with the range from the lowest and highest recent ratio of applicants to births. Places held at their 2026 level."</span></span>
+<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>past <span class="ot">&lt;-</span> F<span class="sc">$</span>apps <span class="sc">|&gt;</span> <span class="fu">transmute</span>(year, applicants)</span>
+<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a>places <span class="ot">&lt;-</span> X<span class="sc">$</span>retro <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">places =</span> <span class="fu">sum</span>(pan), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a>proj <span class="ot">&lt;-</span> F<span class="sc">$</span>fwd_apps</span>
+<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> proj, <span class="fu">aes</span>(year, <span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">fill =</span> PRI, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> past, <span class="fu">aes</span>(year, applicants), <span class="at">colour =</span> PRI, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">bind_rows</span>(past <span class="sc">|&gt;</span> <span class="fu">filter</span>(year <span class="sc">==</span> <span class="fu">max</span>(year)) <span class="sc">|&gt;</span> <span class="fu">transmute</span>(year, <span class="at">central =</span> applicants), proj),</span>
+<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(year, central), <span class="at">colour =</span> PRI, <span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"22"</span>) <span class="sc">+</span></span>
+<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> places, <span class="fu">aes</span>(year, places), <span class="at">colour =</span> INK, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">tibble</span>(<span class="at">year =</span> <span class="fu">c</span>(<span class="dv">2026</span>, <span class="dv">2029</span>), <span class="at">places =</span> <span class="fu">tail</span>(places<span class="sc">$</span>places, <span class="dv">1</span>)),</span>
+<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(year, places), <span class="at">colour =</span> INK, <span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"22"</span>) <span class="sc">+</span></span>
+<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">2016.2</span>, <span class="at">y =</span> places<span class="sc">$</span>places[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">60</span>, <span class="at">label =</span> <span class="st">"Places"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">colour =</span> INK) <span class="sc">+</span></span>
+<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">2016.2</span>, <span class="at">y =</span> past<span class="sc">$</span>applicants[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">80</span>, <span class="at">label =</span> <span class="st">"Applicants"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">colour =</span> PRI) <span class="sc">+</span></span>
+<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> comma, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2016</span><span class="sc">:</span><span class="dv">2029</span>) <span class="sc">+</span></span>
+<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Children or places"</span>) <span class="sc">+</span> <span class="fu">theme_bh</span>()</span>
+<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a>fc <span class="ot">&lt;-</span> F<span class="sc">$</span>fwd <span class="sc">|&gt;</span> <span class="fu">filter</span>(variant <span class="sc">==</span> <span class="st">"central"</span>)</span>
+<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>f_open <span class="ot">&lt;-</span> fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(scenario <span class="sc">==</span> <span class="st">"Middle Street kept open"</span>)</span>
+<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a>f_closed <span class="ot">&lt;-</span> fc <span class="sc">|&gt;</span> <span class="fu">filter</span>(scenario <span class="sc">==</span> <span class="st">"Middle Street closed"</span>)</span>
+<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Applicants flatten out** at about</span>
+<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(round(F$fwd_apps$central, -1)), collapse = ", ")`</span> in</span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(F$fwd_apps$year, collapse = ", ")`</span>, because births have</span>
+<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>  levelled off since 2022. The steep fall of the last decade is behind</span>
+<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>  the city for now.</span>
+<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The surplus stays large.** With 2026's places, less Middle Street's</span>
+<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>  30 now it has closed, the city would have about</span>
+<span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(round(f_closed$surplus, -1)), collapse = ", ")`</span> more</span>
+<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>  places than applicants in those years: a fifth of all places. Had</span>
+<span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a>  Middle Street stayed open it would have been</span>
+<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(comma(round(f_open$surplus, -1)), collapse = ", ")`</span>.</span>
+<span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Several schools would be well under half full.** The model has</span>
+<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(f_closed$under_half, collapse = ", ")`</span></span>
+<span id="cb1-444"><a href="#cb1-444" aria-hidden="true" tabindex="-1"></a>  schools under half full in those years, and</span>
+<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a>  <span class="in">`r paste(f_closed$under_two_thirds, collapse = ", ")`</span> under two-thirds</span>
+<span id="cb1-446"><a href="#cb1-446" aria-hidden="true" tabindex="-1"></a>  full. Given the test above, which schools those are is less certain</span>
+<span id="cb1-447"><a href="#cb1-447" aria-hidden="true" tabindex="-1"></a>  than how many: the named list is kept for discussion and not published.</span>
+<span id="cb1-448"><a href="#cb1-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-449"><a href="#cb1-449" aria-hidden="true" tabindex="-1"></a><span class="fu"># What this can and cannot say {#sec-limits}</span></span>
+<span id="cb1-450"><a href="#cb1-450" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-451"><a href="#cb1-451" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Fitted to the past, and weak at forecasting single schools.** The</span>
+<span id="cb1-452"><a href="#cb1-452" aria-hidden="true" tabindex="-1"></a>  retrospective sections balance attractiveness to each year's</span>
+<span id="cb1-453"><a href="#cb1-453" aria-hidden="true" tabindex="-1"></a>  preferences. Held fixed, the model forecasts school-level offers less</span>
+<span id="cb1-454"><a href="#cb1-454" aria-hidden="true" tabindex="-1"></a>  well than carrying the last figures forward (@sec-forecast).</span>
+<span id="cb1-455"><a href="#cb1-455" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Church schools and own-admission criteria** are approximated by</span>
+<span id="cb1-456"><a href="#cb1-456" aria-hidden="true" tabindex="-1"></a>  siblings and distance.</span>
+<span id="cb1-457"><a href="#cb1-457" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No disadvantage split** is published for primary preferences or</span>
+<span id="cb1-458"><a href="#cb1-458" aria-hidden="true" tabindex="-1"></a>  offers. The deprived-neighbourhood journeys come from where children</span>
+<span id="cb1-459"><a href="#cb1-459" aria-hidden="true" tabindex="-1"></a>  live, not from published group figures.</span>
+<span id="cb1-460"><a href="#cb1-460" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Offers, not September rolls.** Everything here is the national offer</span>
+<span id="cb1-461"><a href="#cb1-461" aria-hidden="true" tabindex="-1"></a>  day picture; late applications, appeals and moves change the September</span>
+<span id="cb1-462"><a href="#cb1-462" aria-hidden="true" tabindex="-1"></a>  numbers.</span>
+<span id="cb1-463"><a href="#cb1-463" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Not published:** a ranking of every school by modelled fill exists for</span>
+<span id="cb1-464"><a href="#cb1-464" aria-hidden="true" tabindex="-1"></a>  discussion but is not on this page, because it would name schools at</span>
+<span id="cb1-465"><a href="#cb1-465" aria-hidden="true" tabindex="-1"></a>  risk that have not been named publicly.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

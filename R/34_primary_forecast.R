@@ -20,8 +20,9 @@
 #      left out.
 #
 # Where applicants live in forecast years is the Census 2021 pattern of
-# 0 to 4 year-olds, as for 2025 and 2026 in R/33. Middle Street Primary,
-# proposed for closure in August 2026, is run both open and closed.
+# 0 to 4 year-olds, as for 2025 and 2026 in R/33. Middle Street Primary closed in
+# August 2026, so the forecasts run without it; a second scenario keeps it open,
+# for comparison.
 #
 # A named table of projected fill is written to data-raw/private/
 # (gitignored); the published output is city-level and for schools
@@ -151,7 +152,7 @@ forward_year <- function(y, n_apps, drop = character(0)) {
   run_year(py, W_now[as.character(py$urn)], BETA, RUNS)
 }
 scen <- list(
-  "Middle Street open" = character(0),
+  "Middle Street kept open" = character(0),
   "Middle Street closed" = "Middle Street Primary")
 fwd <- bind_rows(lapply(names(scen), function(s) bind_rows(lapply(fwd_years, function(y) {
   a <- fwd_apps |> filter(year == y)
