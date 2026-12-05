@@ -184,7 +184,11 @@ simulate_year <- function(py, Pm, oy, straight, sib_share, max_list, mean_list) 
        city = tibble(first_pref_share = mean(rank_got == 1, na.rm = TRUE) * mean(on_time),
                      refused_all = length(unplaced),
                      dep_m = mean(dist_got[dep], na.rm = TRUE),
-                     other_m = mean(dist_got[!dep], na.rm = TRUE)))
+                     other_m = mean(dist_got[!dep], na.rm = TRUE)),
+       # each applicant's home and outcome, for the flow maps (R/35)
+       children = tibble(home = home, school = py$urn[held], on_time = on_time,
+                         sibling = sib[cbind(seq_len(n), ifelse(is.na(held), 1L, held))] & !is.na(held),
+                         dist_m = dist_got))
 }
 
 #' Simulate one entry year. `py` is the year's schools (urn, School, pan,

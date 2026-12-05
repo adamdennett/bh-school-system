@@ -294,6 +294,117 @@ schools the model expected to be nearly full at the old number: those are
 cuts that move children elsewhere rather than remove empty places, and
 are the ones worth a second look.
 
+# Where each school's intake comes from {#sec-flow-maps}
+
+```{r}
+#| include: false
+FI <- bh_data("primary_flows_intake.rds")
+fsch <- FI$schools |> mutate(short = sub(" (Primary|Infant)$", "", School))
+r26 <- FI$radius |> filter(year == FI$year) |> select(urn, obs_m, furthest_mod)
+circ <- function(df, rcol) {
+  if (!nrow(df)) return(NULL)
+  pts <- sf::st_as_sf(df, coords = c("e", "n"), crs = 27700)
+  sf::st_transform(sf::st_buffer(pts, dist = df[[rcol]], nQuadSegs = 30), 4326)
+}
+withr <- fsch |> select(-furthest_mod) |> inner_join(r26, by = "urn")
+c_obs <- circ(withr, "obs_m"); c_mod <- circ(withr, "furthest_mod")
+```
+
+The `r FI$year` allocation simulated `r FI$runs` times, keeping each
+applicant's home and the school they were offered. For the community
+schools that turned applicants away, the circles compare the published
+distance of the last child offered a place under the distance rule
+(solid) with the model's (dashed). Siblings and looked-after children can
+come from further away, so some lines reach beyond the circles.
+
+```{r}
+#| label: map-intake
+#| column: page
+fl <- FI$flows |> filter(children >= 0.15) |>
+  left_join(fsch |> select(urn, lon, lat), by = c("school" = "urn"))
+ord_s <- fsch |> arrange(short != "Balfour", short)
+m <- leaflet(options = leafletOptions(preferCanvas = TRUE)) |> add_basemap()
+bins <- c(0.15, 0.5, 1, 2, Inf); wts <- c(1, 2.5, 4, 6)
+for (k in seq_len(nrow(ord_s))) {
+  u <- ord_s$urn[k]; g <- ord_s$short[k]
+  f <- fl |> filter(school == u)
+  for (b in seq_along(wts)) {
+    fb <- f |> filter(children >= bins[b], children < bins[b + 1])
+    if (!nrow(fb)) next
+    m <- m |> addPolylines(lng = as.vector(rbind(fb$olon, fb$lon, NA)),
+                           lat = as.vector(rbind(fb$olat, fb$lat, NA)),
+                           weight = wts[b], color = PRI, opacity = 0.5, group = g)
+  }
+  if (!is.null(c_obs) && u %in% c_obs$urn) {
+    m <- m |>
+      addPolygons(data = c_obs[c_obs$urn == u, ], fill = FALSE, color = INK, weight = 2.5, group = g,
+                  label = sprintf("Published furthest offer: %s m", round(c_obs$obs_m[c_obs$urn == u]))) |>
+      addPolygons(data = c_mod[c_mod$urn == u, ], fill = FALSE, color = SEC, weight = 2.5,
+                  dashArray = "6 5", group = g,
+                  label = sprintf("Modelled furthest offer: %s m", round(c_mod$furthest_mod[c_mod$urn == u])))
+  }
+}
+m |>
+  addCircleMarkers(data = fsch, lng = ~lon, lat = ~lat, radius = 5, color = "white", weight = 1.5,
+                   fillColor = INK, fillOpacity = 1,
+                   label = ~sprintf("%s: %d places, %d offers published, %.0f modelled", School, pan, offers, offers_mod)) |>
+  addLayersControl(baseGroups = ord_s$short, options = layersControlOptions(collapsed = TRUE)) |>
+  setView(lng = -0.14, lat = 50.845, zoom = 12)
+```
+
+```{r}
+#| label: fig-radius-maps
+#| fig-cap: !expr sprintf("Modelled intake of each community school that turned applicants away in %d, by the Output Area children were offered from (dot area), with the published furthest offer (solid circle) and the model's (dashed). Panels are centred on each school and cover 3 km each way; Westdene's published furthest offer in 2026, 5.8 km, lies outside its panel.", FI$year)
+#| fig-height: 9
+# Each panel is centred on its school, in kilometres, so all share one scale.
+oa_en <- bh_data("primary_inputs.rds")$origins |> arrange(oa21cd) |> select(oa21cd, oe = e, on = n)
+ff <- FI$flows |> filter(school %in% withr$urn, children >= 0.05) |>
+  left_join(oa_en, by = "oa21cd") |>
+  left_join(withr |> select(urn, short, se = e, sn = n), by = c("school" = "urn")) |>
+  mutate(x = (oe - se) / 1000, y = (on - sn) / 1000)
+th <- seq(0, 2 * pi, length.out = 120)
+rings <- withr |> select(short, obs_m, furthest_mod) |>
+  tidyr::pivot_longer(c(obs_m, furthest_mod), names_to = "which", values_to = "r") |>
+  tidyr::expand_grid(t = th) |>
+  mutate(x = r / 1000 * cos(t), y = r / 1000 * sin(t),
+         which = ifelse(which == "obs_m", "Published", "Modelled"))
+ggplot() +
+  geom_point(data = ff, aes(x, y, size = children), colour = PRI, alpha = 0.45) +
+  geom_path(data = rings, aes(x, y, linetype = which, colour = which), linewidth = 0.7) +
+  annotate("point", x = 0, y = 0, shape = 4, size = 2.5) +
+  facet_wrap(~ short) + coord_equal(xlim = c(-3, 3), ylim = c(-3, 3)) +
+  scale_colour_manual(values = c(Published = INK, Modelled = SEC), name = "Furthest offer") +
+  scale_linetype_manual(values = c(Published = "solid", Modelled = "22"), name = "Furthest offer") +
+  scale_size_area(max_size = 3.5, name = "Modelled\nchildren") +
+  labs(x = "km east of the school", y = "km north of the school") +
+  theme_bh(10) + theme(panel.grid.minor = element_blank())
+```
+
+```{r}
+#| label: fig-radius-years
+#| fig-cap: "The furthest offer under the distance rule at each community school that has turned applicants away, published (dark) and modelled (orange), every year it was published, 2016 to 2026."
+#| fig-height: 8
+names_now <- X$retro |> group_by(urn) |> slice_max(year, n = 1) |> ungroup() |>
+  transmute(urn, short = sub(" (Primary|Infant)$", "", School))
+X$radius_cmp |> filter(!is.na(furthest_mod)) |>
+  left_join(names_now, by = "urn") |>
+  group_by(short) |> filter(n() >= 2) |> ungroup() |>
+  ggplot(aes(year)) +
+  geom_segment(aes(xend = year, y = obs_m, yend = furthest_mod), colour = GREY) +
+  geom_point(aes(y = obs_m), colour = INK, size = 2) +
+  geom_point(aes(y = furthest_mod), colour = SEC, size = 2) +
+  facet_wrap(~ short, scales = "free_y") +
+  scale_y_continuous(labels = label_comma(suffix = " m")) +
+  scale_x_continuous(breaks = c(2016, 2021, 2026)) +
+  labs(x = NULL, y = "Furthest offer under the distance rule") + theme_bh(9)
+```
+
+Where the dark and orange dots sit together the model is drawing the
+school's intake from the right area. Where the orange sits above, the
+model takes children from further away than the school really did,
+because more families nearby put it first in reality than the model
+allows; where it sits below, the school really reached further.
+
 # Can it forecast? {#sec-forecast}
 
 Everything above balances each school's attractiveness to that year's
