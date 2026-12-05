@@ -193,6 +193,43 @@ wf_profile <- md[!is.na(leave_rate) | !is.na(sick_days), .(
   leave = median(leave_rate, na.rm = TRUE), sick = median(sick_days, na.rm = TRUE),
   tchg = median(teachers_chg, na.rm = TRUE), n = .N), by = .(group = ifelse(y == 1, "Closing within two years", "Other primaries"))]
 
+# ---- 2c. Is high income per pupil just deprivation funding? ---------------------------------
+# Income per pupil is higher where pupils are deprived (pupil premium, FSM and IDACI
+# factors) and where the school is small (the lump sum and sparsity funding are spread
+# over fewer children). Which of the two carries the closure signal?
+#   (a) what explains log income per pupil across England's primaries, 2023-24 and 2024-25;
+#   (b) the workforce model refitted with % FSM added, and with % FSM in place of income per pupil.
+# % FSM is from the GIAS snapshot of June 2026 (closed schools keep their last value),
+# so it is one figure per school, not one per year.
+gfsm <- fread(file.path(SVA, "data-raw", "gias", "edubasealldata20260610.csv"),
+              select = c("URN", "PercentageFSM"), encoding = "Latin-1")
+gfsm <- gfsm[, .(cid = URN, fsm = suppressWarnings(as.numeric(PercentageFSM)))][!is.na(fsm)]
+xs <- merge(fp[year %in% c("2023-24", "2024-25") & pupils >= 10 & income > 0], gfsm, by = "cid")
+xs[, `:=`(lipp = log(income_pp), lp = log(pupils))]
+r2 <- function(f) summary(lm(f, xs))$r.squared
+ipp_lm <- lm(lipp ~ lp + fsm + factor(year), xs)
+xs[, top10 := income_pp >= quantile(income_pp, 0.9), by = year]
+mf <- merge(mm[year %in% TRAIN], gfsm, by = "cid")
+f_noF <- glm(reformulate(c(V_BASE, V_WF), "y"), binomial, data = mf)
+f_F <- glm(reformulate(c(V_BASE, V_WF, "fsm"), "y"), binomial, data = mf)
+f_Fonly <- glm(reformulate(c(setdiff(V_BASE, "ipp"), V_WF, "fsm"), "y"), binomial, data = mf)
+cf <- function(f, v) { s <- coef(summary(f)); if (v %in% rownames(s)) s[v, c(1, 2, 4)] else c(NA, NA, NA) }
+sd_ipp <- sd(mf$ipp)
+ipp_check <- list(
+  rows_xs = nrow(xs), r2_size = r2(lipp ~ lp + factor(year)), r2_fsm = r2(lipp ~ fsm + factor(year)),
+  r2_both = r2(lipp ~ lp + fsm + factor(year)),
+  pct_per_10fsm = 100 * (exp(10 * coef(ipp_lm)[["fsm"]]) - 1),
+  pct_half_size = 100 * (exp(-log(2) * coef(ipp_lm)[["lp"]]) - 1),
+  top10 = xs[, .(n = .N, med_pupils = median(pupils), med_fsm = median(fsm), under150 = mean(pupils < 150)), by = top10],
+  rows_fit = nrow(mf), closures_fit = sum(mf$y),
+  or_sd_noF = exp(cf(f_noF, "ipp")[1] * sd_ipp), or_sd_F = exp(cf(f_F, "ipp")[1] * sd_ipp),
+  p_ipp_F = cf(f_F, "ipp")[3],
+  or_10fsm_F = exp(10 * cf(f_F, "fsm")[1]), p_fsm_F = cf(f_F, "fsm")[3],
+  or_10fsm_only = exp(10 * cf(f_Fonly, "fsm")[1]), p_fsm_only = cf(f_Fonly, "fsm")[3],
+  fsm_mean = mf[, .(fsm = mean(fsm), income_pp = mean(income_pp), pupils = median(pupils)), by = y],
+  formula = "glm(y ~ log_pupils + chg3 + util_c + res + iy + ipp + area_primary_chg + academy + leave + sick + tchg + lead + fsm, family = binomial)")
+print(ipp_check[c("r2_size", "r2_fsm", "r2_both", "pct_per_10fsm", "pct_half_size", "or_sd_noF", "or_sd_F", "or_10fsm_F", "p_fsm_F")])
+
 # ---- 3. Brighton & Hove: every primary, every year -------------------------------------
 bh <- fp[la == "Brighton and Hove" & (is.na(k) | k <= 0)]
 prep(bh)
@@ -312,7 +349,7 @@ saveRDS(list(closers = CLOSERS, national = national, effects = effects, wf_profi
              lead = lead, med_bh = med_bh, middle_street = ms, timeline = timeline,
              others_dist = bh[!(closer) & !(merger), .(year, p_base, p_wf, util, in_year_pct, reserve_pct,
                                                         leave_rate, sick_days, rec_fill, popularity)],
-             ofsted_test = ofsted_test, roc = roc, catch = catch, coefs = coefs,
+             ofsted_test = ofsted_test, ipp_check = ipp_check, roc = roc, catch = catch, coefs = coefs,
              signals = signals, train = TRAIN, test = TEST, built_at = Sys.time()),
         file.path(DATA, "primary_closures.rds"))
 # National percentiles by year, for the warning lights in R/39 (aggregates only)

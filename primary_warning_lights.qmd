@@ -22,6 +22,7 @@ suppressPackageStartupMessages({ library(data.table); library(htmltools); librar
 knitr::opts_chunk$set(dev = "ragg_png", dpi = 150, echo = FALSE)
 W <- bh_data("primary_warning_lights.rds")
 OT <- bh_data("primary_closures.rds")$ofsted_test
+IC <- bh_data("primary_closures.rds")$ipp_check
 L <- W$lights; now <- W$now[order(-score)]; nl <- W$now_lights; lv <- W$levers
 COL <- c(green = "#2e9e5b", amber = "#f0a202", red = "#d7263d", none = "#c8c8c8")
 n_now <- nrow(now)
@@ -106,6 +107,22 @@ families. Others are not. A roll falling with local births, or a high cost per
 pupil in a small school, usually needs a decision about places: a lower admission
 number, sharing a head or business manager, or federating. That is what the council
 and the dioceses can bring.
+
+**Income per pupil is a marker, not a lever.** No school should cut its income to
+turn this light green. A high figure comes from two things: a small roll, with fixed
+costs spread over few children, and deprivation funding. Across England's primaries
+in 2023-24 and 2024-25, size explains `r round(100 * IC$r2_size)`% of the variation in
+income per pupil and the share on free school meals `r round(100 * IC$r2_fsm)`%. Halving
+the roll adds about `r round(IC$pct_half_size)`%, and ten more points of free school meals
+about `r round(IC$pct_per_10fsm)`%. Only the size part went before closure. With the share on
+free school meals added to the national model, the income signal gets stronger (odds ratio
+per standard deviation `r sprintf('%.2f', IC$or_sd_noF)` → `r sprintf('%.2f', IC$or_sd_F)`), and
+each ten points of free school meals goes with *lower* odds of closing (odds ratio
+`r sprintf('%.2f', IC$or_10fsm_F)`). So where a school's figure is mostly deprivation funding,
+as at Whitehawk, Moulsecoomb, St Mark's and West Blatchington, the card says so: the light
+overstates the risk there, and that funding is something to protect, not a sign of trouble.
+R: `r IC$formula`, on `r prettyNum(IC$rows_fit, big.mark = ',')` school-years with
+`r IC$closures_fit` closures; free school meals from the GIAS snapshot of June 2026.
 
 ```{r}
 #| label: card-fn
@@ -274,6 +291,6 @@ small, emptying ones the other lights catch. The test is on
 - **Limits:**
   - The weights come from England as a whole, and a light is a flag rather than a forecast.
   - Small schools' figures swing more from year to year.
-  - Income per pupil lights up for small schools whatever their finances.
+  - Income per pupil lights up for small schools whatever their finances, and for schools with many pupils on free school meals, where it overstates the risk (see [above](#sec-dial)).
   - Church schools' first preferences depend partly on faith criteria.
   - The lever figures move one signal at a time, holding the rest; in practice they interact. For example, more pupils also raises income and lowers cost per pupil.
