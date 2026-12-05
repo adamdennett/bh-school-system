@@ -6,14 +6,16 @@
 # the council's published offers and used to look at closures and
 # admission number cuts. See PRIMARY_INTAKE_TODO.md and primary.qmd.
 #
-# Four-year-olds by year. ONS small-area estimates by single year of age
-# (Nomis, 2011 LSOAs, mid-2011 to mid-2020; BH_Schools_2/data) give
-# children aged 4 in each LSOA up to 2020. 2021 to 2024 age the 2020
-# estimates forward (aged 3 in 2020 are 4 in 2021, and so on), with no
-# migration. 2025 and 2026 use the Census 2021 0 to 4 distribution. Each
-# LSOA's children are spread to its Output Areas by their Census 2021 share
-# of 0 to 4 year-olds. Only the spatial pattern is used: each year's total
-# is the published number of first preferences.
+# Four-year-olds by year. ONS mid-year small-area estimates by single year
+# of age on 2021 LSOAs (Nomis NM_2014_1, mid-2011 to mid-2025;
+# data-raw/census) give children aged 4 in each LSOA for every entry year
+# 2016 to 2025. 2026 to 2029 age the mid-2025 estimates forward (aged 3 in
+# 2025 start in 2026, and so on), with no migration. (Until December 2026
+# this used 2011-LSOA estimates to 2020, aged forward to 2024, and the
+# Census 0 to 4 pattern after.) Each LSOA's children are spread to its
+# Output Areas by their Census 2021 share of 0 to 4 year-olds. Only the
+# spatial pattern is used: each year's total is the published number of
+# first preferences.
 #
 # Why a simulation, not the secondary model's capacity ceiling. The
 # secondary engine (app/R/model.R) rations flows within catchment tiers.
@@ -63,22 +65,23 @@ far <- read_csv(file.path(ROOT, "data-raw", "primary_furthest_offer.csv"), show_
 o <- I$origins |> arrange(oa21cd)
 
 # ---- Four-year-olds by year and Output Area ----------------------------
-nm <- read_parquet(file.path(SIB, "BH_Schools_2", "data", "nomis_LSOA.parquet"),
-                   col_select = c("DATE", "GEOGRAPHY_CODE", "GENDER_NAME", "C_AGE_NAME",
-                                  "MEASURES_NAME", "OBS_VALUE")) |>
-  filter(GENDER_NAME == "Total", C_AGE_NAME %in% paste("Age", 0:4), MEASURES_NAME == "Value") |>
-  transmute(year = DATE, lsoa = GEOGRAPHY_CODE, age = as.integer(sub("Age ", "", C_AGE_NAME)),
-            kids4 = OBS_VALUE) |>
-  distinct(year, lsoa, age, .keep_all = TRUE)
-aged4 <- bind_rows(
-  nm |> filter(age == 4, year >= 2016) |> transmute(entry = year, lsoa, kids4),
-  lapply(1:4, function(k) nm |> filter(year == 2020, age == 4 - k) |>
-           transmute(entry = 2020 + k, lsoa, kids4)) |> bind_rows())
+# ONS mid-year small-area estimates by single year of age on 2021 LSOAs
+# (Nomis NM_2014_1), mid-2011 to mid-2025: data-raw/census. Children aged
+# 4 at mid-year y start Reception in September y. Entry years after 2025
+# age the mid-2025 estimates forward (aged 3 in 2025 start in 2026, aged 0
+# in 2029), with no migration.
+CEN <- file.path(ROOT, "data-raw", "census")
+mye4 <- read_csv(file.path(CEN, "mye_lsoa_age4_all.csv"), show_col_types = FALSE) |>
+  transmute(entry = DATE_NAME, lsoa = GEOGRAPHY_CODE, kids4 = OBS_VALUE)
+mye25 <- read_csv(file.path(CEN, "mye_lsoa_age0_3_2025.csv"), show_col_types = FALSE) |>
+  transmute(entry = 2025 + 4 - as.integer(sub("Age ", "", C_AGE_NAME)), lsoa = GEOGRAPHY_CODE,
+            kids4 = OBS_VALUE)
+aged4 <- bind_rows(mye4 |> filter(entry >= 2016), mye25)
 oa_share <- o |> group_by(lsoa21cd) |> mutate(w = age_0_4 / sum(age_0_4)) |> ungroup() |>
   mutate(w = ifelse(is.finite(w), w, 0))
 lsoa_match <- mean(unique(o$lsoa21cd) %in% unique(aged4$lsoa))
 origins_by_year <- function(y) {
-  if (y >= 2025) return(o$age_0_4 / sum(o$age_0_4))
+  if (!y %in% aged4$entry) return(o$age_0_4 / sum(o$age_0_4))
   a <- aged4 |> filter(entry == y)
   v <- oa_share |> left_join(a, by = c("lsoa21cd" = "lsoa")) |>
     mutate(kids = ifelse(is.na(kids4), age_0_4 * sum(a$kids4) / sum(o$age_0_4), kids4 * w)) |>

@@ -58,10 +58,12 @@ Each year, from 2016 to 2026, the model simulates every on-time applicant
 `r X$runs` times and averages the results.
 
 1. **Where applicants live.** Four-year-olds by Output Area for that year:
-   ONS small-area estimates by single year of age up to 2020 (aged 4, and
-   2020's younger children aged forward to 2024), Census 2021 for 2025 and
-   2026, each spread to Output Areas by their Census 2021 share. The number
-   of applicants is the published number of first preferences.
+   ONS mid-year small-area estimates by single year of age (children aged
+   4 at mid-year, for every year 2016 to 2025; the mid-2025 three-year-olds
+   for 2026, and younger children aged forward for 2027 to 2029), spread
+   from neighbourhoods (LSOAs) to Output Areas by their Census 2021 share
+   of under-5s. The number of applicants is the published number of first
+   preferences.
 2. **What they ask for.** Each applicant names up to three schools (four
    in 2026), as many on average as the published total preferences imply,
    drawn in rank order from the model's choice probabilities. Each
@@ -204,19 +206,22 @@ tr16 <- DY$trend$a + DY$trend$slope * (2016 - 2021); tr26 <- DY$trend$a + DY$tre
 **Each year on its own, the decay is poorly pinned down.** Most years
 publish only 7 to 15 furthest offers, and their 90% intervals run from
 about `r f2(min(by$lo_alone))` to `r f2(max(by$hi_alone))`. The single
-estimates scatter from `r sprintf("%.3f", min(by$beta_alone))` (2023) to
-`r sprintf("%.3f", max(by$beta_alone))` (2020), but that is mostly noise.
+estimates scatter from `r sprintf("%.3f", min(by$beta_alone))`
+(`r by$year[which.min(by$beta_alone)]`) to
+`r sprintf("%.3f", max(by$beta_alone))`
+(`r by$year[which.max(by$beta_alone)]`), but that is mostly noise.
 
 **Pooled with a constant mean, the years hardly differ.** The
-between-year standard deviation is `r sprintf("%.3f", DY$const$tau)`
-around a mean of `r sprintf("%.3f", DY$const$mu)`, and anything from 0
-up to about `r sprintf("%.3f", max(tau_ci))` fits about as well. Every
-year's pooled decay lies between `r sprintf("%.3f", min(by$beta_pooled))`
-and `r sprintf("%.3f", max(by$beta_pooled))`, inside the range the single
-decay was already known to. Treating year as a random effect leaves the
+best-fitting between-year standard deviation is
+`r if (DY$const$tau < 0.001) "effectively zero" else sprintf("%.3f", DY$const$tau)`,
+around a mean of `r sprintf("%.3f", DY$const$mu)`, and anything up to
+about `r sprintf("%.3f", max(tau_ci))` fits about as well. Every year's
+pooled decay comes out at
+`r if (diff(range(by$beta_pooled)) < 0.002) sprintf("about %.3f", mean(by$beta_pooled)) else sprintf("between %.3f and %.3f", min(by$beta_pooled), max(by$beta_pooled))`,
+inside the range the single decay was already known to. Treating year as a random effect leaves the
 single decay of `r f2(X$beta)` essentially unchanged.
 
-**There is a hint of a drift.** With a trend in the mean, the decay falls
+**There may be a drift.** With a trend in the mean, the decay falls
 from about `r sprintf("%.2f", tr16)` in 2016 to `r sprintf("%.2f", tr26)`
 in 2026, and the year-to-year spread around the trend drops to almost
 nothing. The trend improves the likelihood by
@@ -455,9 +460,9 @@ assumption, not data: preferences come from each area in proportion to
 its four-year-olds, scaled so the city total matches the published total
 of preferences that year:
 $O_i = \text{city preferences} \times c_i / \sum_k c_k$, where $c_i$ is
-the area's children aged 4 (ONS small-area estimates by single year of
-age, spread from LSOAs to Output Areas by their Census 2021 share of 0 to
-4 year-olds; see `origins_by_year()` in `R/33_primary_intake.R`). It
+the area's children aged 4 (ONS mid-year small-area estimates by single
+year of age, spread from LSOAs to Output Areas by their Census 2021 share
+of 0 to 4 year-olds; see `origins_by_year()` in `R/33_primary_intake.R`). It
 assumes families everywhere apply at the same rate and name the same
 number of schools, and that the children who go to independent or
 out-of-city schools are spread evenly.
