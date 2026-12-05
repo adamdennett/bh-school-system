@@ -204,6 +204,14 @@ saveRDS(list(closers = CLOSERS, national = national, effects = effects, wf_profi
                                                         leave_rate, sick_days, rec_fill, popularity)],
              signals = signals, train = TRAIN, test = TEST, built_at = Sys.time()),
         file.path(DATA, "primary_closures.rds"))
+# National percentiles by year, for the warning lights in R/39 (aggregates only)
+LIGHT_VARS <- c("leave_rate", "sick_days", "in_year_pct", "reserve_pct", "util", "pupils_chg3", "income_pp")
+cuts <- melt(fp[(is.na(k) | k < 0) & !is.na(pupils) & pupils >= 10, c("year", LIGHT_VARS), with = FALSE],
+             id.vars = "year", variable.name = "var")[!is.na(value), .(
+  n = .N, p10 = quantile(value, 0.10), p25 = quantile(value, 0.25), p50 = median(value),
+  p75 = quantile(value, 0.75), p90 = quantile(value, 0.90)), by = .(var, year)]
+saveRDS(cuts, file.path(DATA, "primary_light_cuts.rds"))
+saveRDS(bh, file.path(ROOT, "data-raw", "private", "primary_closure_panel.rds"))
 fwrite(bh[order(year, r_model), .(year, cid, name, closer, p_base, p_wf, r_model, r_model_wf, util, in_year_pct,
                                   reserve_pct, leave_rate, sick_days, rec_fill, popularity)],
        file.path(ROOT, "data-raw", "private", "primary_closure_scores.csv"))

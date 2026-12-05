@@ -31,3 +31,8 @@ BH Attendance*.xlsx
 
 # Named early-warning tables: not for publication
 data-raw/private/
+
+# Named warning-lights page (private_pages/): render locally, never publish
+/private_pages/*.html
+/private_pages/*_files/
+/private_pages/.quarto/
