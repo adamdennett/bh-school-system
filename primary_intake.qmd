@@ -12,7 +12,9 @@ abstract: |
   preferences for primary schools are strongly local, with demand halving
   every few minutes' walk. The model then looks back at the three schools
   that closed and the admission number cuts, and asks what would have
-  happened otherwise.
+  happened otherwise. Finally it tests whether the model can forecast:
+  for single schools it cannot beat carrying last year's figures
+  forward, but births give a firm view of the city's applicants to 2029.
 ---
 
 ```{r setup}
@@ -28,6 +30,7 @@ fo <- X$fit_offers
 pa <- X$profile_alloc
 band <- pa |> filter(rmse_log <= min(rmse_log) * 1.1)
 pref_beta <- M$joint_est$est[M$joint_est$evidence == "Both together"]
+F <- bh_data("primary_forecast.rds")
 ```
 
 ::: {.callout-important}
@@ -271,12 +274,130 @@ schools the model expected to be nearly full at the old number: those are
 cuts that move children elsewhere rather than remove empty places, and
 are the ones worth a second look.
 
+# Can it forecast? {#sec-forecast}
+
+Everything above balances each school's attractiveness to that year's
+own preferences, so it recreates the past rather than predicting it. To
+forecast, attractiveness has to be held from earlier years. The code is
+`R/34_primary_forecast.R`.
+
+## Testing on years it has not seen
+
+Attractiveness was held at its average over earlier years, and 2024, 2025
+and 2026 were simulated with their actual schools, admission numbers and
+number of applicants. The comparison is the simplest forecast there is:
+each school gets what it got before.
+
+```{r}
+#| label: tbl-oos
+#| tbl-cap: "Forecasting each school's on-time offers for 2024, 2025 and 2026. 'Where something changed' is school-years with a new admission number, or a school within 1.5 km that closed the year before. The last row of each block is not a forecast: it balances attractiveness to the year being predicted, and is there as a ceiling."
+F$oos_score |>
+  transmute(Schools = schools, Method = method, `R², offers` = f2(r2),
+            `Mean absolute error` = sprintf("%.1f", mae), `R², share filled` = f2(fill_r2),
+            `School-years` = n) |>
+  knitr::kable(align = "llrrrr")
+```
+
+```{r}
+#| label: fig-oos
+#| fig-cap: "The same comparison: typical error in each school's offers, by method. Lower is better."
+#| fig-height: 4
+F$oos_score |>
+  mutate(method = factor(method, rev(unique(method))),
+         forecast = !grepl("not a forecast", method)) |>
+  ggplot(aes(mae, method, colour = forecast)) +
+  geom_segment(aes(x = 0, xend = mae, yend = method), colour = GREY) +
+  geom_point(size = 3) +
+  facet_wrap(~ schools, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = c(`TRUE` = PRI, `FALSE` = GREY), guide = "none") +
+  labs(x = "Mean absolute error in offers (children)", y = NULL) + theme_bh(10)
+```
+
+```{r}
+#| include: false
+sc <- function(s, m) F$oos_score |> filter(schools == s, method == m)
+naive <- sc("All schools", "Same as last year")
+held <- sc("All schools", "Model, attractiveness held from 2021-2023")
+```
+
+**Carrying forward each school's recent offers beats the model.** A year
+ahead, "same as last year" is wrong by `r sprintf("%.1f", naive$mae)`
+children on average, and the model with attractiveness held from the
+three years before by `r sprintf("%.1f", held$mae)`. The model does no
+better where something changed, nor three years ahead. Adding its
+predicted change to last year's offers only matches carrying them
+forward
+(`r sprintf("%.1f", sc("All schools", "Last year plus the model's change")$mae)`). Schools' popularity
+moves from year to year in ways that one fixed attractiveness per school
+cannot follow, and last year's figure already contains most of that.
+
+So the model is **not a tool for forecasting a named school's intake**.
+What it can do that carrying figures forward cannot is answer questions
+about changes that have not happened: a closure, a new admission number,
+a school moved. Those are the questions in @sec-closures and @sec-cuts.
+
+## The city to 2029
+
+The number of applicants is the part that can be projected with some
+confidence, because the children are already born. A school year runs
+from September to August, so entry in year $t$ takes four months of the
+births of $t-5$ and eight of $t-4$ (ONS births, 2013 to 2025). Applicants
+have run at between `r percent(F$ratio[["lo"]], 1)` and
+`r percent(F$ratio[["hi"]], 1)` of those births since 2022, as some
+children go to independent schools, out of the city or arrive later.
+
+```{r}
+#| label: fig-city-proj
+#| fig-cap: "Reception places and applicants (first preferences), published to 2026 and projected to 2029 from births, with the range from the lowest and highest recent ratio of applicants to births. Places held at their 2026 level."
+#| fig-height: 4
+past <- F$apps |> transmute(year, applicants)
+places <- X$retro |> group_by(year) |> summarise(places = sum(pan), .groups = "drop")
+proj <- F$fwd_apps
+ggplot() +
+  geom_ribbon(data = proj, aes(year, ymin = lo, ymax = hi), fill = PRI, alpha = 0.2) +
+  geom_line(data = past, aes(year, applicants), colour = PRI, linewidth = 1) +
+  geom_line(data = bind_rows(past |> filter(year == max(year)) |> transmute(year, central = applicants), proj),
+            aes(year, central), colour = PRI, linewidth = 1, linetype = "22") +
+  geom_line(data = places, aes(year, places), colour = INK, linewidth = 1) +
+  geom_line(data = tibble(year = c(2026, 2029), places = tail(places$places, 1)),
+            aes(year, places), colour = INK, linewidth = 1, linetype = "22") +
+  annotate("text", x = 2016.2, y = places$places[1] + 60, label = "Places", hjust = 0, colour = INK) +
+  annotate("text", x = 2016.2, y = past$applicants[1] - 80, label = "Applicants", hjust = 0, colour = PRI) +
+  scale_y_continuous(labels = comma, limits = c(0, NA)) + scale_x_continuous(breaks = 2016:2029) +
+  labs(x = NULL, y = "Children or places") + theme_bh()
+```
+
+```{r}
+#| include: false
+fc <- F$fwd |> filter(variant == "central")
+f_open <- fc |> filter(scenario == "Middle Street open")
+f_closed <- fc |> filter(scenario == "Middle Street closed")
+```
+
+- **Applicants flatten out** at about
+  `r paste(comma(round(F$fwd_apps$central, -1)), collapse = ", ")` in
+  `r paste(F$fwd_apps$year, collapse = ", ")`, because births have
+  levelled off since 2022. The steep fall of the last decade is behind
+  the city for now.
+- **The surplus stays large.** With 2026's places, the city would have
+  about `r paste(comma(round(f_open$surplus, -1)), collapse = ", ")` more
+  places than applicants in those years, or
+  `r paste(comma(round(f_closed$surplus, -1)), collapse = ", ")` if
+  Middle Street closes as proposed. That is a fifth or more of all
+  places.
+- **Several schools would be well under half full.** With Middle Street
+  closed, the model has `r paste(f_closed$under_half, collapse = ", ")`
+  schools under half full in those years, and
+  `r paste(f_closed$under_two_thirds, collapse = ", ")` under two-thirds
+  full. Given the test above, which schools those are is less certain
+  than how many: the named list is kept for discussion and not published.
+
 # What this can and cannot say {#sec-limits}
 
-- **It is fitted to the past it describes.** Each year's attractiveness is
-  balanced to that year's published preferences, so the offers are a test
-  of the allocation, not a forecast. Forecasting needs attractiveness held
-  from earlier years, which is the next step.
+- **Fitted to the past, and weak at forecasting single schools.** The
+  retrospective sections balance attractiveness to each year's
+  preferences. Held fixed, the model forecasts school-level offers less
+  well than carrying the last figures forward (@sec-forecast).
 - **Church schools and own-admission criteria** are approximated by
   siblings and distance.
 - **No disadvantage split** is published for primary preferences or

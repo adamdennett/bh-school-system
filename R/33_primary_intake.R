@@ -128,7 +128,7 @@ pmat_W <- function(beta, py, W) {
 
 # ---- One year, one run --------------------------------------------------
 simulate_year <- function(py, Pm, oy, straight, sib_share, max_list, mean_list) {
-  J <- nrow(py); n <- sum(py$pref1)
+  J <- nrow(py); n <- round(sum(py$pref1))     # forecasts give fractional totals
   home <- sample.int(length(oy), n, replace = TRUE, prob = oy)
   p_extra <- (mean_list - 1) / (max_list - 1)
   k <- 1 + rbinom(n, max_list - 1, min(max(p_extra, 0), 1))

@@ -14,11 +14,18 @@ preference totals; `primary.qmd` and `primary_summary.qmd` say so, and the
 maps use the new decay. A named ranking of modelled fill is in
 `data-raw/private/` (gitignored), not published.
 
+Forecasting done too (`R/34_primary_forecast.R`, "Can it forecast?" on
+`primary_intake.qmd`): with attractiveness held, the model does not beat
+carrying each school's offers forward, a year or three ahead, even where
+something changed. City applicants are projected from births to 2029
+(about 1,880 to 1,910 a year; surplus about 500 places). A named
+projection is in `data-raw/private/`.
+
 Still to do:
 
-- **Forecasting.** Hold each school's attractiveness from earlier years
-  instead of balancing it to the year's own preferences, and test 2024 to
-  2026 out of sample; then project forward with births.
+- **Better school-level forecasts**, if wanted: let attractiveness carry
+  each school's recent trend (for example last year's balanced value),
+  and test again against the naive forecast.
 - **Centre and suburbs.** A decay that differs by area.
 - **Church schools' own criteria**, where the schools publish them.
 - **A primary tab in the simulator**, once the forecast test holds up.
