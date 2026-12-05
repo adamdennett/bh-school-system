@@ -1,6 +1,6 @@
 ---
 title: "Primary demand model: an overview"
-subtitle: "What the first two iterations found, in charts, maps and fit statistics"
+subtitle: "What the model found, in charts, maps and fit statistics, and which schools need support"
 author: "Adam Dennett, UCL Centre for Advanced Spatial Analysis"
 date: today
 ---
@@ -14,6 +14,8 @@ I <- bh_data("primary_inputs.rds")
 M <- bh_data("primary_model.rds")
 FL <- bh_data("primary_flows.rds")
 f2 <- function(x) sprintf("%.2f", x); f3 <- function(x) sprintf("%.3f", x)
+ordn_s <- function(n) paste0(n, ifelse(n %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]))
+library(data.table)
 PRI <- "#2a78d6"; SEC <- "#e0892b"; INK <- "#1f3b57"; GREY <- "#9aa5b1"
 je <- function(e, col) M$joint_est[[col]][M$joint_est$evidence == e]
 fit <- function(m) M$fit[M$fit$model == m, ]
@@ -269,6 +271,61 @@ split their applicants between several schools. This is a picture of
 preferences, not an admissions map: the council allocates by priority and
 then distance, and has no primary catchments.
 
+# Warning lights {#sec-lights}
+
+```{r}
+#| include: false
+W <- bh_data("primary_warning_lights.rds")
+wn <- as.data.table(W$now)[order(-score)]
+wl <- as.data.table(W$levers)
+top_lever <- wl[order(cid, -points)][, .SD[1], by = cid]
+wn[top_lever, on = "cid", lever := i.action]
+wb <- as.data.table(W$back)
+LCOL <- c(green = "#2e9e5b", amber = "#f0a202", red = "#d7263d")
+```
+
+Each of the city's `r nrow(wn)` open primaries is lit green, amber or red on
+ten signals:
+
+- the signs that came before closure among England's primaries: teachers leaving, in-year balance, a falling roll, cost per pupil, empty places, reserves, sickness and Ofsted;
+- two local admissions signals: Reception places filled and popularity.
+
+Each signal is weighted by how strongly it went before closure nationally.
+A red school is not one that will close. Its figures look like those of
+schools that did, so it should be first in line for support.
+
+```{r}
+#| output: asis
+cat('<div class="tiles">',
+    tile(sum(wn$overall == "red"), "Schools red (score 35 or more)"),
+    tile(sum(wn$overall == "amber"), "Schools amber (15 to 35)"),
+    tile(sum(wn$overall == "green"), "Schools green"),
+    tile(ordn_s(wb[short == "St Peter's" & year == "2022-23", rank]),
+         "St Peter's rank in the city a year before its closure was proposed"),
+    '</div>')
+```
+
+```{r}
+#| label: map-lights
+#| column: page
+leaflet(wn) |> add_basemap() |>
+  addCircleMarkers(lng = ~lon, lat = ~lat, radius = ~4 + 0.6 * sqrt(pupils), fillColor = ~unname(LCOL[overall]),
+                   fillOpacity = 0.9, color = "#333", weight = 1,
+                   label = ~lapply(sprintf("<b>%s</b><br>Score %d/100 (%s of %d)%s", name, round(score),
+                                           ordn_s(rank), nrow(wn),
+                                           ifelse(is.na(lever), "", paste0("<br><i>Biggest lever:</i> ", lever))),
+                                   htmltools::HTML)) |>
+  addLegend("bottomleft", colors = unname(LCOL[c("red", "amber", "green")]), labels = c("Red", "Amber", "Green"), opacity = 0.9) |>
+  setView(lng = -0.14, lat = 50.845, zoom = 12)
+```
+
+Hover over a school for its score and the single change worth most to it.
+[Warning lights for every school](primary_warning_lights.qmd) has each
+school's full card, all of its lights and the shortest route out of the risk
+zone. It also checks the lights against the four closures. The national model
+behind the weights is on
+[Could the closures have been seen coming?](primary_closures.qmd).
+
 # What to take from it
 
 - **Primary preferences are strongly local.** Set by the furthest
@@ -283,6 +340,11 @@ then distance, and has no primary catchments.
 - **The allocation model recreates the offers** for every school and year
   from 2016 to 2026 (R² `r f2(X$fit_offers$r2)`), and saw the three
   closures coming. See [From preferences to places](primary_intake.qmd).
+- **Published data pick out the schools that need support.** The warning
+  lights put `r sum(wn$overall == "red")` primaries in red today. The same
+  lights ranked St Peter's and St Bartholomew's in the city's top five for
+  years before their closures were proposed. See
+  [Warning lights for every school](primary_warning_lights.qmd).
 - **There is no split by disadvantage.** The factsheets publish none, so
   this page cannot compare disadvantaged and non-disadvantaged families.
 
