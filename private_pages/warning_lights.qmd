@@ -30,6 +30,9 @@ fmt_val <- function(var, v) {
          else sprintf(f[i], v[i]), "")
 }
 nl[, txt := fmt_val(var, value)]
+nl[var == "ofs_score", `:=`(txt = c("Good or better", "Below good", "Serious concern")[value + 1],
+                           band_text = sub(" \\(grade at 31 Aug\\)", " (year-end grade)", ofs_text))]
+OT <- readRDS(file.path(DATA, "primary_closures.rds"))$ofsted_test
 nl[, label := L$label[match(var, L$var)]]
 nl[, ord := match(var, L$var)]
 ```
@@ -51,6 +54,9 @@ the four closures, Middle Street above all. The light is **green**, **amber** or
   school is in the worst 10%, amber the worst 10–25%.
 - **Reception places filled** and **popularity** have no national figures, so they use fixed lines:
   red below 75% of places offered or a popularity below 0.75, and amber below 90% or below 0.90.
+- **Ofsted** is red for Inadequate, a category of concern or any report-card area needing urgent improvement;
+  amber for Requires improvement, any report-card area that *needs attention*, or a later ungraded visit that raised concerns.
+  Its weight comes from the test in [Does Ofsted add anything?](#sec-ofsted).
 
 Each light's **width is its weight**. The weight is the size of that signal's effect in the national model: how much one standard deviation moves the odds of closing within two years, |log odds ratio|.
 The two admissions signals are not in that model. Each takes the weight of *pupils as % of capacity*, the nearest national measure; that is a choice, not an estimate.
@@ -181,6 +187,52 @@ dy <- as.integer(substr(B$decided_in, 1, 4))
 B[yr >= dy - 2 & yr <= dy][order(short, year),
   .(School = short, Year = year, Score = round(score), `Rank in city` = sprintf("%d of %d", rank, n_sch))] |>
   knitr::kable(caption = "Scores in the two years before the decision and the year itself.")
+```
+
+## Does Ofsted add anything? {#sec-ofsted}
+
+Ofsted's year-end grades (as at 31 August 2018 to 2023) were added to the national model of primary closures, on the same `r format(OT$rows, big.mark = ",")` school-years from `r OT$years[1]` to `r OT$years[2]`. Three fits on identical rows:
+
+- Ofsted alone;
+- rolls, finance and workforce;
+- both together.
+
+```{r}
+#| label: fig-ofsted
+#| fig-cap: "Odds of closing within two years for Requires improvement and Inadequate against Good or better, with 95% intervals. The line at 1 means no difference."
+#| fig-height: 3
+ggplot(OT$or, aes(or, grade, colour = model)) + geom_vline(xintercept = 1, colour = "grey50") +
+  geom_pointrange(aes(xmin = lo, xmax = hi), position = position_dodge(width = 0.5)) +
+  scale_x_log10() + labs(x = "Odds ratio (log scale)", y = NULL, colour = NULL) + theme_bh() + theme(legend.position = "top")
+```
+
+```{r}
+#| label: ofsted-tables
+knitr::kable(OT$or[, .(Model = model, Grade = grade, `Odds ratio` = round(or, 2), `95% interval` = sprintf("%.2f to %.2f", lo, hi), p = signif(p, 2))],
+             caption = "Odds ratios against Good or better.")
+knitr::kable(OT$auc[, .(Model = model, AUC = round(auc, 3), `95% interval` = sprintf("%.3f to %.3f", lo, hi))],
+             caption = sprintf("Out of sample: trained %s to %s, tested %s to %s.", OT$train[1], OT$train[3], OT$test[1], OT$test[3]))
+```
+
+Model with both:
+
+$$\text{logit}\,P(\text{close within 2 yrs}) = \beta_0 + \textstyle\sum_k \beta_k x_k + \gamma_1\,\text{RI} + \gamma_2\,\text{Inadequate}$$
+
+`r paste0("<code>", OT$formula, "</code>")`
+
+What it says:
+
+- **Requires improvement matters, but mostly through the other signals.** On its own it multiplies the odds of closing by `r round(OT$or[model == "Ofsted alone" & grade == "Requires improvement", or], 1)`. With rolls, finance and staff in the model that falls to `r round(OT$or[model != "Ofsted alone" & grade == "Requires improvement", or], 2)`. Schools judged RI tend to be the small, emptying, deficit-running schools the other lights already catch.
+- **Inadequate shows no clear link to closure.** Few schools are rated Inadequate, so the interval is wide. The likely reason is that an Inadequate maintained school is usually made a sponsored academy rather than closed.
+- **Ofsted barely sharpens the forecast.** The likelihood-ratio test for adding the two grades gives p = `r signif(OT$lr[2, "Pr(>Chi)"], 2)`, and the out-of-sample AUC hardly moves.
+- **On the cards, Ofsted carries little weight** (`r sprintf("%.2f", OT$weight)`, against `r sprintf("%.2f", max(L$weight))` for the heaviest light).
+- **City scores barely change.** With and without the Ofsted light they correlate at `r sprintf("%.3f", cor(now$score, now$score_no_ofsted))`, and the four closures rank almost the same either way (table below).
+
+```{r}
+#| label: tbl-ofsted-back
+dy2 <- as.integer(substr(W$back$decided_in, 1, 4)); yy <- as.integer(substr(W$back$year, 1, 4))
+W$back[yy >= dy2 - 2 & yy <= dy2][order(short, year), .(School = short, Year = year, `With Ofsted` = round(score), `Without Ofsted` = round(score_no_ofsted))] |>
+  knitr::kable(caption = "The closures' scores with and without the Ofsted light.")
 ```
 
 ## Method

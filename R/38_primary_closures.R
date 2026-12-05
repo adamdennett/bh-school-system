@@ -132,6 +132,51 @@ effects <- rbindlist(lapply(c(V_BASE, V_WF), function(v) {
   term <- if (is.logical(mm[[v]])) paste0(v, "TRUE") else v; b <- co[term, ]; s <- sds[[v]]
   data.table(term = v, or = exp(b[1] * s), lo = exp((b[1] - 1.96 * b[2]) * s), hi = exp((b[1] + 1.96 * b[2]) * s), p = b[4])
 }))
+# ---- 2b. Does Ofsted add anything? ---------------------------------------------------------
+# Ofsted's year-end management information gives each school's latest graded overall
+# effectiveness as at 31 August 2018 to 2023. It is used for the year that starts the next
+# day: the 31 August 2018 file gives 2018-19.
+# ofs_score: 0 = Good or Outstanding, 1 = Requires improvement, 2 = Inadequate.
+# Three models, all on the same rows:
+#   Ofsted alone;
+#   rolls + finance + workforce;
+#   both together.
+# They show whether the grade adds anything once the other signals are known, and how much
+# of its raw effect they already carry.
+OFS <- file.path(SVA, "data-raw", "ofsted")
+ofs_y <- rbindlist(lapply(2018:2023, function(y0) {
+  x <- fread(file.path(OFS, sprintf("ofsted_as_at_31_aug_%d.csv", y0)), select = c("URN", "Overall effectiveness"), showProgress = FALSE)
+  x[, .(cid = final_of(URN), year = sprintf("%d-%02d", y0, (y0 + 1) %% 100), grade = suppressWarnings(as.numeric(`Overall effectiveness`)))]
+}))[grade %in% 1:4, .(grade = min(grade)), by = .(cid, year)]
+ofs_y[, ofs_score := fcase(grade <= 2, 0L, grade == 3, 1L, default = 2L)]
+fp <- merge(fp, ofs_y[, .(cid, year, ofs_score)], by = c("cid", "year"), all.x = TRUE)
+md <- merge(md, ofs_y[, .(cid, year, ofs_score)], by = c("cid", "year"), all.x = TRUE)
+prep(md)
+mo <- md[!is.na(ofs_score) & complete.cases(md[, c(V_BASE, V_WF), with = FALSE])]
+mo[, `:=`(ofs_ri = as.integer(ofs_score == 1), ofs_inad = as.integer(ofs_score == 2))]
+f_o0 <- glm(reformulate(c(V_BASE, V_WF), "y"), binomial, data = mo)
+f_o1 <- update(f_o0, . ~ . + ofs_ri + ofs_inad)
+f_oraw <- glm(y ~ ofs_ri + ofs_inad, binomial, data = mo)
+f_oord <- update(f_o0, . ~ . + ofs_score)                      # one ordinal term, for the light's weight
+or_tab <- function(f, lab) { s <- summary(f)$coefficients[c("ofs_ri", "ofs_inad"), , drop = FALSE]
+  data.table(model = lab, grade = c("Requires improvement", "Inadequate"), or = exp(s[, 1]),
+             lo = exp(s[, 1] - 1.96 * s[, 2]), hi = exp(s[, 1] + 1.96 * s[, 2]), p = s[, 4]) }
+OTRAIN <- c("2018-19", "2019-20", "2020-21"); OTEST <- c("2021-22", "2022-23", "2023-24")
+ote <- mo[year %in% OTEST]
+ote[, `:=`(p0 = predict(update(f_o0, data = mo[year %in% OTRAIN]), ote, type = "response"),
+           p1 = predict(update(f_o1, data = mo[year %in% OTRAIN]), ote, type = "response"))]
+ofsted_test <- list(
+  or = rbind(or_tab(f_oraw, "Ofsted alone"), or_tab(f_o1, "With rolls, finance and workforce")),
+  lr = anova(f_o0, f_o1, test = "LRT"),
+  auc = data.table(model = c("Rolls, finance and workforce", "Plus Ofsted"), auc = c(auc(ote$p0, ote$y), auc(ote$p1, ote$y)),
+                   rbind(boot_auc(ote, "p0"), boot_auc(ote, "p1"))),
+  share = mo[, .(rows = .N, closures = sum(y), ri = mean(ofs_ri), inad = mean(ofs_inad)), by = .(closing = y == 1)],
+  weight = abs(coef(f_oord)[["ofs_score"]]) * sd(mo$ofs_score),
+  or_ord = exp(coef(f_oord)[["ofs_score"]]),
+  rows = nrow(mo), years = range(mo$year), train = OTRAIN, test = OTEST,
+  formula = "glm(y ~ log_pupils + chg3 + util_c + res + iy + ipp + area_primary_chg + academy + leave + sick + tchg + lead + ofs_ri + ofs_inad, binomial)")
+setnames(ofsted_test$auc, c("V1", "V2"), c("lo", "hi"))
+
 # Closers' workforce against other primaries, the two years before the last year
 wf_profile <- md[!is.na(leave_rate) | !is.na(sick_days), .(
   leave = median(leave_rate, na.rm = TRUE), sick = median(sick_days, na.rm = TRUE),
@@ -146,6 +191,49 @@ bh <- merge(bh, CLOSERS[, .(cid, short, last_taught, decided_in)], by = "cid", a
 bh[, closer := !is.na(short)]
 bh[, merger := grepl("Hertford Junior", name)]
 bh <- bh[!(closer & year > last_taught)]
+
+# Ofsted for the city's primaries.
+# Earlier years: the year-end grade (above).
+# 2025-26: Ofsted's latest-inspection file as at 30 September 2026.
+#   - A school inspected under the new report cards (from November 2025) takes its
+#     worst area: "Urgent improvement" or a category of concern = 2,
+#     "Needs attention" = 1.
+#   - Otherwise it takes its latest graded (OEIF) inspection. Overall effectiveness is
+#     used where given; where it was "Not judged" (graded inspections from September
+#     2024), the worst of the four key judgements is used instead.
+#   - A later ungraded inspection that raised concerns counts as 1.
+gtxt <- c("Good or better", "Requires improvement", "Inadequate")
+bh[!is.na(ofs_score), ofs_text := paste0(gtxt[ofs_score + 1], " (grade at 31 Aug)")]
+o26 <- fread(file.path(OFS, "Management_information_-_state-funded_schools_-_latest_inspections_as_at_30_Sep_2026.csv"),
+             na.strings = c("NULL", ""), showProgress = FALSE)[`Local authority` == "Brighton and Hove"]
+num <- function(x) suppressWarnings(as.numeric(x))
+AREAS <- c("Inclusion", "Curriculum and teaching", "Achievement", "Attendance and behaviour",
+           "Personal development and wellbeing", "Leadership and governance")
+KEYJ <- c("Latest OEIF quality of education", "Latest OEIF behaviour and attitudes", "Latest OEIF personal development",
+          "Latest OEIF effectiveness of leadership and management")
+o26 <- o26[, {
+  rc <- unlist(.SD[, AREAS, with = FALSE]); has_rc <- !is.na(`Inspection start date`) & any(!is.na(rc))
+  oe <- num(`Latest OEIF overall effectiveness`); kj <- suppressWarnings(max(num(unlist(.SD[, KEYJ, with = FALSE])), na.rm = TRUE))
+  g <- if (!is.na(oe) && oe %in% 1:4) oe else if (is.finite(kj) && kj %in% 1:4) kj else NA_real_
+  ung <- `Ungraded inspection overall outcome`
+  if (has_rc) {
+    na_ <- sum(rc == "Needs attention", na.rm = TRUE); ui <- sum(rc == "Urgent improvement", na.rm = TRUE)
+    s <- if (ui > 0 || !is.na(`Category of concern`)) 2L else if (na_ > 0) 1L else 0L
+    tx <- sprintf("Report card %s: %s", format(as.Date(`Inspection start date`, "%d/%m/%Y"), "%b %Y"),
+                  if (ui > 0) sprintf("%d urgent improvement", ui) else if (na_ > 0) sprintf("%d area%s need%s attention", na_, if (na_ > 1) "s" else "", if (na_ > 1) "" else "s")
+                  else "all areas expected or better")
+  } else if (!is.na(g)) {
+    s <- fcase(g <= 2, 0L, g == 3, 1L, default = 2L)
+    if (s == 0L && !is.na(ung) && grepl("Concerns", ung)) s <- 1L
+    tx <- sprintf("%s %s%s", gtxt[s + 1], format(as.Date(`Inspection start date of latest OEIF graded inspection`, "%d/%m/%Y"), "%b %Y"),
+                  if (!is.na(ung) && grepl("Concerns", ung)) "; later ungraded visit raised concerns" else "")
+    if (g <= 2 && !(s == 1L)) tx <- sub("Good or better", if (g == 1) "Outstanding" else "Good", tx)
+  } else { s <- NA_integer_; tx <- NA_character_ }
+  .(ofs_now = s, ofs_now_text = tx)
+}, by = .(cid = final_of(URN))]
+o26 <- unique(o26[!is.na(ofs_now)], by = "cid")
+bh[o26, on = "cid", `:=`(ofs_score = fifelse(year == "2025-26", i.ofs_now, ofs_score),
+                         ofs_text = fifelse(year == "2025-26", i.ofs_now_text, ofs_text))]
 
 # Local admissions signals
 I <- bh_data("primary_inputs.rds")
@@ -202,6 +290,7 @@ saveRDS(list(closers = CLOSERS, national = national, effects = effects, wf_profi
              lead = lead, med_bh = med_bh, middle_street = ms, timeline = timeline,
              others_dist = bh[!(closer) & !(merger), .(year, p_base, p_wf, util, in_year_pct, reserve_pct,
                                                         leave_rate, sick_days, rec_fill, popularity)],
+             ofsted_test = ofsted_test,
              signals = signals, train = TRAIN, test = TEST, built_at = Sys.time()),
         file.path(DATA, "primary_closures.rds"))
 # National percentiles by year, for the warning lights in R/39 (aggregates only)
@@ -222,3 +311,5 @@ print(dcast(closer_ranks[signal %in% c("r_model", "r_model_wf", "r_rec", "r_pop"
 print(lead[, .(short, signal, rank, rank_decision_year, n_sch)][order(signal, short)])
 print(alarms[signal %in% c("r_model", "r_model_wf")][order(signal, year)])
 print(ms, digits = 3)
+print(ofsted_test[c("or", "lr", "auc", "share", "weight", "or_ord", "rows")], digits = 3)
+print(bh[year == "2025-26", .N, by = .(ofs_score)])

@@ -51,17 +51,19 @@ eff <- as.data.table(C$effects)
 
 w_of <- function(t) abs(log(eff$or[match(t, eff$term)]))
 LIGHTS <- data.table(
-  var    = c("leave_rate", "in_year_pct", "pupils_chg3", "income_pp", "util", "reserve_pct", "sick_days", "rec_fill", "popularity"),
+  var    = c("leave_rate", "in_year_pct", "pupils_chg3", "income_pp", "util", "reserve_pct", "sick_days", "rec_fill", "popularity", "ofs_score"),
   label  = c("Teachers leaving", "In-year balance", "Change in pupils (3 yrs)", "Income per pupil", "Pupils vs capacity",
-             "Revenue reserve", "Teacher sickness", "Reception places filled", "Popularity"),
-  short  = c("Staff", "Budget", "Roll", "Cost", "Full", "Reserve", "Sick", "Reception", "Demand"),
-  term   = c("leave", "iy", "chg3", "ipp", "util_c", "res", "sick", NA, NA),
-  source = c(rep("national", 7), "local", "local"),
+             "Revenue reserve", "Teacher sickness", "Reception places filled", "Popularity", "Ofsted"),
+  short  = c("Staff", "Budget", "Roll", "Cost", "Full", "Reserve", "Sick", "Reception", "Demand", "Ofsted"),
+  term   = c("leave", "iy", "chg3", "ipp", "util_c", "res", "sick", NA, NA, NA),
+  source = c(rep("national", 7), "local", "local", "ofsted"),
   fmt    = c("%.0f%% of teachers", "%+.1f%% of income", "%+.0f%%", "£%s", "%.0f%% full", "%+.1f%% of income",
-             "%.1f days per teacher", "%.0f%% of places", "%.2f"))
+             "%.1f days per teacher", "%.0f%% of places", "%.2f", "%s"))
 LIGHTS[, weight := ifelse(is.na(term), w_of("util_c"), sapply(term, function(t) if (is.na(t)) NA_real_ else w_of(t)))]
 LIGHTS[, dir := ifelse(is.na(term), -1, sign(log(eff$or[match(term, eff$term)])))]
 LIGHTS[var == "rec_fill" | var == "popularity", dir := -1]
+# Ofsted: weight of a one-SD step on 0 (Good+), 1 (RI / needs attention), 2 (Inadequate / urgent) in R/38's test
+LIGHTS[var == "ofs_score", `:=`(weight = C$ofsted_test$weight, dir = 1)]
 LIGHTS <- LIGHTS[order(-weight)]
 
 YEARS <- sort(unique(bh$year))
@@ -93,16 +95,23 @@ for (v in unique(cur[source == "national" & is.na(p10), var])) {
 cur[, light := fcase(
   var == "rec_fill",   fcase(value < 75, "red", value < 90, "amber", default = "green"),
   var == "popularity", fcase(value < 0.75, "red", value < 0.90, "amber", default = "green"),
+  var == "ofs_score",  fcase(value >= 2, "red", value >= 1, "amber", default = "green"),
   dir > 0, fcase(value > p90, "red", value > p75, "amber", default = "green"),
   default = fcase(value < p10, "red", value < p25, "amber", default = "green"))]
 cur[, band_text := fcase(
   source == "local", fcase(light == "red", "well below the line", light == "amber", "below the line", default = ""),
+  source == "ofsted", "",
   light == "red", "worst 10% in England", light == "amber", "worst 25% in England", default = "")]
 cur <- merge(cur, LIGHTS[, .(var, weight)], by = "var")
+ofs_txt <- unique(bh[!is.na(ofs_text), .(cid, obs_year = year, ofs_text)], by = c("cid", "obs_year"))
+cur <- merge(cur, ofs_txt, by = c("cid", "obs_year"), all.x = TRUE)
+cur[var != "ofs_score", ofs_text := NA_character_]
 
 score <- cur[, .(score = 100 * sum(weight * fcase(light == "red", 1, light == "amber", 0.5, default = 0)) / sum(weight),
                  n_lights = .N, n_red = sum(light == "red"), n_amber = sum(light == "amber"),
-                 weight_shown = sum(weight)), by = .(cid, year)]
+                 weight_shown = sum(weight),
+                 score_no_ofsted = 100 * sum((var != "ofs_score") * weight * fcase(light == "red", 1, light == "amber", 0.5, default = 0)) /
+                   sum((var != "ofs_score") * weight)), by = .(cid, year)]
 score[, weight_shown := weight_shown / sum(LIGHTS$weight)]
 # School details from its latest row; yearly figures where that year has a row.
 # Academies' accounts come a year later, so a school with no row for the latest year
@@ -119,7 +128,7 @@ score[, overall := fcase(score >= 35, "red", score >= 15, "amber", default = "gr
 
 # Back-test: the four closures, in the years before the decision
 nsch <- score[, .(n_sch = .N), by = year]
-back <- merge(score[closer == TRUE, .(short, year, decided_in, score, rank)], nsch, by = "year")
+back <- merge(score[closer == TRUE, .(short, year, decided_in, score, score_no_ofsted, rank)], nsch, by = "year")
 city <- score[closer == FALSE, .(p50 = median(score), p75 = quantile(score, 0.75),
                                                  p90 = quantile(score, 0.90), n = .N), by = year]
 
@@ -136,7 +145,9 @@ saveRDS(list(lights = LIGHTS, cur = cur, score = score, back = back, city = city
         file.path(ROOT, "data-raw", "private", "primary_warning_lights.rds"))
 message("Saved data-raw/private/primary_warning_lights.rds")
 print(LIGHTS[, .(label, weight = round(weight, 3), dir, source)])
-print(back[order(short, year), .(short, year, decided_in, score = round(score), rank, n_sch)])
+print(back[order(short, year), .(short, year, decided_in, score = round(score), no_ofs = round(score_no_ofsted), rank, n_sch)])
 print(city, digits = 3)
 print(now[order(-score), .(name, score = round(score), overall, n_red, n_amber, n_lights)][1:15])
 print(now[, .N, by = overall])
+print(now[, .(cor_with_without = cor(score, score_no_ofsted))])
+print(cur[year == NOW & var == "ofs_score", .N, by = .(light, obs_year)])
