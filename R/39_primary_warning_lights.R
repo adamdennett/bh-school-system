@@ -16,7 +16,10 @@
 #   finds the signal gets stronger once % FSM is held fixed, and more deprived
 #   schools were, if anything, less likely to close. It is a marker, not a lever: a
 #   school cannot sensibly cut its income, so its lever text points to the roll and
-#   to shared costs.
+#   to shared costs. So the light uses income per pupil allowing for deprivation
+#   (income_pp_adj from R/38: scaled to England's average % FSM), judged against
+#   England's percentiles of the same measure. Its weight is still the income term
+#   from the main model.
 #   The two local admissions signals have no national comparison, so they use
 #   fixed lines:
 #     Reception places offered: red below 75%, amber below 90%;
@@ -55,8 +58,8 @@ eff <- as.data.table(C$effects)
 
 w_of <- function(t) abs(log(eff$or[match(t, eff$term)]))
 LIGHTS <- data.table(
-  var    = c("leave_rate", "in_year_pct", "pupils_chg3", "income_pp", "util", "reserve_pct", "sick_days", "rec_fill", "popularity", "ofs_score"),
-  label  = c("Teachers leaving", "In-year balance", "Change in pupils (3 yrs)", "Income per pupil", "Pupils vs capacity",
+  var    = c("leave_rate", "in_year_pct", "pupils_chg3", "income_pp_adj", "util", "reserve_pct", "sick_days", "rec_fill", "popularity", "ofs_score"),
+  label  = c("Teachers leaving", "In-year balance", "Change in pupils (3 yrs)", "Income per pupil, allowing for deprivation", "Pupils vs capacity",
              "Revenue reserve", "Teacher sickness", "Reception places filled", "Popularity", "Ofsted"),
   short  = c("Staff", "Budget", "Roll", "Cost", "Full", "Reserve", "Sick", "Reception", "Demand", "Ofsted"),
   term   = c("leave", "iy", "chg3", "ipp", "util_c", "res", "sick", NA, NA, NA),
@@ -162,16 +165,13 @@ now_lights <- cur[year == NOW & cid %in% now$cid]
 # below the next line down (red 35 -> amber, amber 15 -> green).
 pop_all <- as.data.table(bh_data("primary_flows_intake.rds")$pop_all)
 pop_last <- pop_all[order(year)][, .SD[.N], by = urn][, .(cid = as.integer(urn), pref_total, expected)]
-ctx <- bh[order(cid, year)][!is.na(income), .SD[.N], by = cid][, .(cid, income, capacity, pupils_fin = pupils)]
+ctx <- bh[order(cid, year)][!is.na(income), .SD[.N], by = cid][, .(cid, income, capacity, pupils_fin = pupils, income_pp_raw = income_pp, fsm)]
 ctx_adm <- bh[order(cid, year)][!is.na(pan), .SD[.N], by = cid][, .(cid, pan, offers = rec_fill * pan / 100)]
 ctx <- merge(merge(merge(now[, .(cid, score, weight_shown_abs = weight_shown * sum(LIGHTS$weight))], ctx, by = "cid", all.x = TRUE),
                    ctx_adm, by = "cid", all.x = TRUE), pop_last, by = "cid", all.x = TRUE)
-# % FSM (GIAS, via primary_inputs.rds): where it is high, much of a high income per pupil is
-# deprivation funding, which R/38 section 2c found did not go before closure.
-FSM_HIGH <- 40
-fsm_now <- as.data.table(bh_data("primary_inputs.rds")$schools)[, .(cid = as.integer(urn), fsm = pct_fsm)]
-ctx <- merge(ctx, unique(fsm_now, by = "cid"), by = "cid", all.x = TRUE)
-ctx[is.na(fsm), fsm := 0]
+# Deprivation adjustment from R/38: income_pp_adj = income_pp * exp(-b_fsm * (fsm - mean fsm)).
+ADJ <- C$ipp_check$adj
+ctx[, dep_factor := exp(ADJ$b_fsm * (fifelse(is.na(fsm), ADJ$fsm_ref, fsm) - ADJ$fsm_ref))]
 lv <- merge(now_lights[light != "green", .(cid, var, value, light, weight, p10, p25, p75, p90, obs_year)],
             LIGHTS[, .(var, label, dir)], by = "var")
 lv <- merge(lv, ctx, by = "cid")
@@ -189,13 +189,10 @@ lv[, action := fcase(
   var == "util", sprintf("Fill %.0f%% of capacity (now %.0f%%): about %d more pupils, or about %d fewer places.",
                          to_green, value, pmax(0L, as.integer(ceiling(to_green / 100 * capacity - pupils_fin))),
                          pmax(0L, as.integer(ceiling(capacity - pupils_fin / (to_green / 100))))),
-  var == "income_pp" & fsm >= FSM_HIGH,
-    sprintf("Not something to cut. Much of this school's income per pupil (now £%s) is deprivation funding: %.0f%% of its pupils are eligible for free school meals. Nationally, that part did not go before closure (more deprived schools were, if anything, less likely to close), so this light overstates the risk here.%s",
-            prettyNum(round(value, -1), big.mark = ","), fsm,
-            fifelse(pupils_fin < 210, " The roll is also small, which is the part that did matter: more pupils, or costs shared with other schools, would bring it down.", "")),
-  var == "income_pp", sprintf("Not something to cut: income per pupil (now £%2$s) is high because fixed costs are spread over few children. It comes back towards £%1$s with more pupils (about %3$d at today's income), or with costs shared with other schools: a shared head or business manager, or federation. That is a question for the council and trust, not the school alone.",
+  var == "income_pp_adj", sprintf("Not something to cut. Even allowing for deprivation funding, income per pupil is high (£%2$s; £%4$s before the allowance), because fixed costs are spread over few children. It comes back towards £%1$s with more pupils (about %3$d at today's income), or with costs shared with other schools: a shared head or business manager, or federation. That is a question for the council and trust, not the school alone.",
                               prettyNum(round(to_green, -1), big.mark = ","), prettyNum(round(value, -1), big.mark = ","),
-                              pmax(0L, as.integer(ceiling(income / to_green - pupils_fin)))),
+                              pmax(0L, as.integer(ceiling(income / (to_green * dep_factor) - pupils_fin))),
+                              prettyNum(round(income_pp_raw, -1), big.mark = ",")),
   var == "pupils_chg3", sprintf("A roll falling no faster than %+.0f%% over three years (now %+.0f%%), which mostly follows the area's birth numbers.", to_green, value),
   var == "rec_fill", sprintf("Offer 90%% of Reception places (now %.0f%%): about %d more offers, or an admission number of %d.",
                              value, pmax(0L, as.integer(ceiling(0.9 * pan - offers))), as.integer(floor(offers / 0.9 / 15) * 15)),

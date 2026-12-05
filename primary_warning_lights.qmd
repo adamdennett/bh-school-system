@@ -29,7 +29,7 @@ n_now <- nrow(now)
 ordn <- function(n) paste0(n, ifelse(n %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[n %% 10 + 1]))
 fmt_val <- function(var, v) {
   f <- L$fmt[match(var, L$var)]
-  vapply(seq_along(v), function(i) if (var[i] == "income_pp") sprintf(f[i], prettyNum(round(v[i], -1), big.mark = ","))
+  vapply(seq_along(v), function(i) if (var[i] %in% c("income_pp", "income_pp_adj")) sprintf(f[i], prettyNum(round(v[i], -1), big.mark = ","))
          else sprintf(f[i], v[i]), "")
 }
 nl[, txt := fmt_val(var, value)]
@@ -56,7 +56,7 @@ Today `r n_red` of the city's `r n_now` open primaries are red, `r n_amber` ambe
 
 Each school has ten lights, each green, amber or red:
 
-- **Seven signals from the national closure model.** These are teachers leaving, in-year balance, the change in pupils over three years, income per pupil, pupils against capacity, revenue reserve and teacher sickness.
+- **Seven signals from the national closure model.** These are teachers leaving, in-year balance, the change in pupils over three years, income per pupil (allowing for deprivation), pupils against capacity, revenue reserve and teacher sickness.
   - Each is judged against all of England's primaries in the same year.
   - Red means the school is in the worst 10% nationally; amber means the worst 10–25%.
   - The model comes from *[Could the closures have been seen coming?](primary_closures.qmd)*.
@@ -118,11 +118,20 @@ about `r round(IC$pct_per_10fsm)`%. Only the size part went before closure. With
 free school meals added to the national model, the income signal gets stronger (odds ratio
 per standard deviation `r sprintf('%.2f', IC$or_sd_noF)` → `r sprintf('%.2f', IC$or_sd_F)`), and
 each ten points of free school meals goes with *lower* odds of closing (odds ratio
-`r sprintf('%.2f', IC$or_10fsm_F)`). So where a school's figure is mostly deprivation funding,
-as at Whitehawk, Moulsecoomb, St Mark's and West Blatchington, the card says so: the light
-overstates the risk there, and that funding is something to protect, not a sign of trouble.
+`r sprintf('%.2f', IC$or_10fsm_F)`). Deprivation funding is something to protect, not a sign of trouble.
 R: `r IC$formula`, on `r prettyNum(IC$rows_fit, big.mark = ',')` school-years with
 `r IC$closures_fit` closures; free school meals from the GIAS snapshot of June 2026.
+
+So the light uses income per pupil **allowing for deprivation**: what the school would
+receive per pupil if its share on free school meals were England's average
+(`r sprintf('%.1f', IC$adj$fsm_ref)`%). At a given size, each point of free school meals adds
+`r sprintf('%.2f', 100 * (exp(IC$adj$b_fsm) - 1))`% to income per pupil, so a school with
+60% on free school meals has its figure scaled down by about
+`r round(100 * (1 - exp(-IC$adj$b_fsm * (60 - IC$adj$fsm_ref))))`%. The adjusted figure is judged
+against England's percentiles of the same adjusted measure, year by year. What is left
+is the size effect, the part that went before closure. The light keeps the weight of
+the income term in the national model. R: `r IC$adj$formula`, on
+`r prettyNum(IC$adj$rows, big.mark = ',')` school-years, 2014-15 onwards.
 
 ```{r}
 #| label: card-fn
@@ -291,6 +300,7 @@ small, emptying ones the other lights catch. The test is on
 - **Limits:**
   - The weights come from England as a whole, and a light is a flag rather than a forecast.
   - Small schools' figures swing more from year to year.
-  - Income per pupil lights up for small schools whatever their finances, and for schools with many pupils on free school meals, where it overstates the risk (see [above](#sec-dial)).
+  - Income per pupil lights up for small schools whatever their finances. It allows for deprivation using one free-school-meals figure per school (GIAS, June 2026), not one per year (see [above](#sec-dial)).
+  - Income also includes any growth or falling-rolls money the council passes on from its [growth and falling rolls fund](https://www.gov.uk/government/publications/pre-16-schools-funding-local-authority-guidance-for-2026-to-2027/growth-and-falling-rolls-fund-guidance-2026-to-2027--2). The published accounts do not show it separately, so it cannot be taken out. Falling-rolls money goes only to schools whose places will be needed again within three years, and running the fund is the council's choice. It will lift income per pupil a little at some shrinking schools, but those are the schools the light is meant to catch anyway.
   - Church schools' first preferences depend partly on faith criteria.
   - The lever figures move one signal at a time, holding the rest; in practice they interact. For example, more pupils also raises income and lowers cost per pupil.

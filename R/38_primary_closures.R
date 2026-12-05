@@ -230,6 +230,21 @@ ipp_check <- list(
   formula = "glm(y ~ log_pupils + chg3 + util_c + res + iy + ipp + area_primary_chg + academy + leave + sick + tchg + lead + fsm, family = binomial)")
 print(ipp_check[c("r2_size", "r2_fsm", "r2_both", "pct_per_10fsm", "pct_half_size", "or_sd_noF", "or_sd_F", "or_10fsm_F", "p_fsm_F")])
 
+# Income per pupil allowing for deprivation, for the warning light in R/39.
+# log(income per pupil) on log(pupils), % FSM and year, across England's open primaries
+# 2014-15 onwards. The FSM term is the deprivation premium at a given size. Each school's
+# income per pupil is then scaled to what it would be at England's average % FSM:
+#   income_pp_adj = income_pp * exp(-b_fsm * (fsm - mean fsm)).
+# Schools with no % FSM are left unadjusted.
+fp <- merge(fp, gfsm, by = "cid", all.x = TRUE)
+adj_rows <- fp[(is.na(k) | k < 0) & !is.na(pupils) & pupils >= 10 & income > 0 & is.finite(income_pp) & !is.na(fsm)]
+adj_fit <- lm(log(income_pp) ~ log(pupils) + fsm + factor(year), adj_rows)
+B_FSM <- coef(adj_fit)[["fsm"]]; FSM_REF <- mean(adj_rows$fsm)
+fp[, income_pp_adj := income_pp * exp(-B_FSM * (fifelse(is.na(fsm), FSM_REF, fsm) - FSM_REF))]
+ipp_check$adj <- list(b_fsm = B_FSM, fsm_ref = FSM_REF, rows = nrow(adj_rows),
+                      formula = "lm(log(income_pp) ~ log(pupils) + fsm + factor(year))")
+cat("Deprivation adjustment: b_fsm =", round(B_FSM, 5), " mean FSM =", round(FSM_REF, 1), "\n")
+
 # ---- 3. Brighton & Hove: every primary, every year -------------------------------------
 bh <- fp[la == "Brighton and Hove" & (is.na(k) | k <= 0)]
 prep(bh)
@@ -353,7 +368,7 @@ saveRDS(list(closers = CLOSERS, national = national, effects = effects, wf_profi
              signals = signals, train = TRAIN, test = TEST, built_at = Sys.time()),
         file.path(DATA, "primary_closures.rds"))
 # National percentiles by year, for the warning lights in R/39 (aggregates only)
-LIGHT_VARS <- c("leave_rate", "sick_days", "in_year_pct", "reserve_pct", "util", "pupils_chg3", "income_pp")
+LIGHT_VARS <- c("leave_rate", "sick_days", "in_year_pct", "reserve_pct", "util", "pupils_chg3", "income_pp", "income_pp_adj")
 cuts <- melt(fp[(is.na(k) | k < 0) & !is.na(pupils) & pupils >= 10, c("year", LIGHT_VARS), with = FALSE],
              id.vars = "year", variable.name = "var")[!is.na(value), .(
   n = .N, p10 = quantile(value, 0.10), p25 = quantile(value, 0.25), p50 = median(value),
