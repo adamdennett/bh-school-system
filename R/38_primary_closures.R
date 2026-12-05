@@ -239,10 +239,21 @@ o26 <- o26[, {
     tx <- sprintf("%s %s%s", gtxt[s + 1], format(as.Date(`Inspection start date of latest OEIF graded inspection`, "%d/%m/%Y"), "%b %Y"),
                   if (!is.na(ung) && grepl("Concerns", ung)) "; later ungraded visit raised concerns" else "")
     if (g <= 2 && !(s == 1L)) tx <- sub("Good or better", if (g == 1) "Outstanding" else "Good", tx)
+  } else if (!is.na(ung)) {
+    # Only an ungraded (section 8) visit on file: it confirms or questions the last grade.
+    prev <- ofs_y[cid == .BY$cid][order(year)][.N, grade]
+    pg <- if (length(prev) && !is.na(prev)) prev else NA_real_
+    s <- if (grepl("Concerns", ung)) 1L else if (grepl("remains (Good|Outstanding)|Improved", ung)) 0L
+         else if (!is.na(pg)) fcase(pg <= 2, 0L, pg == 3, 1L, default = 2L) else NA_integer_
+    base <- if (grepl("remains Outstanding", ung) || (!is.na(pg) && pg == 1 && !grepl("remains Good", ung))) "Outstanding"
+            else if (s %in% 0L) "Good" else if (!is.na(s)) gtxt[s + 1] else NA_character_
+    tx <- if (is.na(s)) NA_character_ else sprintf("%s; ungraded visit %s: %s", base,
+            format(as.Date(`Date of latest ungraded inspection`, "%d/%m/%Y"), "%b %Y"), sub(" - S5 Next", "", ung))
   } else { s <- NA_integer_; tx <- NA_character_ }
   .(ofs_now = s, ofs_now_text = tx)
 }, by = .(cid = final_of(URN))]
 o26 <- unique(o26[!is.na(ofs_now)], by = "cid")
+saveRDS(o26, file.path(DATA, "primary_ofsted_2026.rds"))   # latest Ofsted status per school (public data), for R/39
 bh[o26, on = "cid", `:=`(ofs_score = fifelse(year == "2025-26", i.ofs_now, ofs_score),
                          ofs_text = fifelse(year == "2025-26", i.ofs_now_text, ofs_text))]
 

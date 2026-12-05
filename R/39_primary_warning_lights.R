@@ -80,6 +80,14 @@ grid[, oyi := yi]
 cur <- obs[grid, .(cid, var, yi = i.yi, oyi = x.oyi, value), on = .(cid, var, oyi), roll = 2]
 cur <- cur[!is.na(value)]
 cur[, `:=`(year = YEARS[yi], obs_year = YEARS[oyi])]
+# Current Ofsted status (as at 30 September 2026) for the latest year, for every school.
+# R/38 can only attach it to schools with a finance row for that year; academies, whose
+# accounts come a year later, would otherwise keep their 31 August 2023 grade.
+O26 <- as.data.table(readRDS(file.path(DATA, "primary_ofsted_2026.rds")))
+NOWY <- YEARS[length(YEARS)]
+cur <- cur[!(var == "ofs_score" & year == NOWY & cid %in% O26$cid)]
+cur <- rbind(cur, O26[cid %in% bh$cid, .(cid, var = "ofs_score", yi = length(YEARS), oyi = length(YEARS), value = ofs_now,
+                                          year = NOWY, obs_year = NOWY)])
 
 # Colour each light
 cur <- merge(cur, LIGHTS[, .(var, dir, source)], by = "var")
@@ -106,6 +114,7 @@ cur <- merge(cur, LIGHTS[, .(var, weight)], by = "var")
 ofs_txt <- unique(bh[!is.na(ofs_text), .(cid, obs_year = year, ofs_text)], by = c("cid", "obs_year"))
 cur <- merge(cur, ofs_txt, by = c("cid", "obs_year"), all.x = TRUE)
 cur[var != "ofs_score", ofs_text := NA_character_]
+cur[O26, on = .(cid), ofs_text := fifelse(var == "ofs_score" & year == NOWY, i.ofs_now_text, ofs_text)]
 
 score <- cur[, .(score = 100 * sum(weight * fcase(light == "red", 1, light == "amber", 0.5, default = 0)) / sum(weight),
                  n_lights = .N, n_red = sum(light == "red"), n_amber = sum(light == "amber"),
