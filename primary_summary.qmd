@@ -287,7 +287,7 @@ LCOL <- c(green = "#2e9e5b", amber = "#f0a202", red = "#d7263d")
 Each of the city's `r nrow(wn)` open primaries is lit green, amber or red on
 ten signals:
 
-- the signs that came before closure among England's primaries: teachers leaving, in-year balance, a falling roll, cost per pupil, empty places, reserves, sickness and Ofsted;
+- the signs that came before closure among England's primaries: teachers leaving, in-year balance, a falling roll, income per pupil (allowing for deprivation), empty places, reserves, sickness and Ofsted;
 - two local admissions signals: Reception places filled and popularity.
 
 Each signal is weighted by how strongly it went before closure nationally.
@@ -308,21 +308,25 @@ cat('<div class="tiles">',
 ```{r}
 #| label: map-lights
 #| column: page
-leaflet(wn) |> add_basemap() |>
-  addCircleMarkers(lng = ~lon, lat = ~lat, radius = ~4 + 0.6 * sqrt(pupils), fillColor = ~unname(LCOL[overall]),
-                   fillOpacity = 0.9, color = "#333", weight = 1,
-                   label = ~lapply(sprintf("<b>%s</b><br>Score %d/100 (%s of %d)%s", name, round(score),
-                                           ordn_s(rank), nrow(wn),
-                                           ifelse(is.na(lever), "", paste0("<br><i>Biggest lever:</i> ", lever))),
-                                   htmltools::HTML)) |>
-  addLegend("bottomleft", colors = unname(LCOL[c("red", "amber", "green")]), labels = c("Red", "Amber", "Green"), opacity = 0.9) |>
-  setView(lng = -0.14, lat = 50.845, zoom = 12)
+# the same cards as the warning-lights page (R/lights_cards.R)
+source(here::here("R", "lights_cards.R"))
+K <- make_light_cards(W)
+cards <- lapply(wn$cid, function(id) htmltools::HTML(as.character(K$card(id))))
+htmltools::tagList(
+  K$css,
+  leaflet(wn, width = "100%", height = "85vh") |> add_basemap() |>
+    addCircleMarkers(lng = ~lon, lat = ~lat, radius = ~4 + 0.6 * sqrt(pupils), fillColor = ~unname(LCOL[overall]),
+                     fillOpacity = 0.9, color = "#333", weight = 1, label = cards, popup = cards,
+                     labelOptions = labelOptions(className = "tt", direction = "auto", offset = c(12, 0)),
+                     popupOptions = popupOptions(maxWidth = 350, minWidth = 280, maxHeight = 480, autoPanPadding = c(10, 10))) |>
+    addLegend("bottomleft", colors = unname(LCOL[c("red", "amber", "green")]), labels = c("Red", "Amber", "Green"), opacity = 0.9) |>
+    setView(lng = -0.14, lat = 50.845, zoom = 12.5))
 ```
 
-Hover over a school for its score and the single change worth most to it.
+Hover over a school for its card: its score, every light and the shortest route out of the risk zone. On a touch screen, tap it.
 [Warning lights for every school](primary_warning_lights.qmd) has each
-school's full card, all of its lights and the shortest route out of the risk
-zone. It also checks the lights against the four closures. The national model
+school's card in full, with every lever and how far each would move the score.
+It also checks the lights against the four closures. The national model
 behind the weights is on
 [Could the closures have been seen coming?](primary_closures.qmd).
 
